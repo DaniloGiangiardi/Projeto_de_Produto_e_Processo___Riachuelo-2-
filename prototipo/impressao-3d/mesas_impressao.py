@@ -58,6 +58,23 @@ def mesa(nome, pecas):
     print(f'  {nome:42s} {t.extents[0]:6.1f} x {t.extents[1]:5.1f} x {t.extents[2]:5.1f} mm  {t.volume / 1000:5.1f} cm3')
 
 
+def dxf(svg, altura, caminho):
+    """Mesmo desenho do SVG em DXF (R12, mm): retângulos viram 4 linhas, círculos viram CIRCLE. y invertido (DXF cresce para cima)."""
+    ents = []
+
+    def linha(x0, y0, x1, y1):
+        ents.append(f'0\nLINE\n8\nCORTE\n10\n{x0:.3f}\n20\n{altura - y0:.3f}\n30\n0\n11\n{x1:.3f}\n21\n{altura - y1:.3f}\n31\n0\n')
+    for tx, ty, corpo in re.findall(r'<g transform="translate\(([\d.]+),([\d.]+)\)">(.*?)</g>', svg, re.S):
+        tx, ty = float(tx), float(ty)
+        for x, y, w, h in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', corpo):
+            x, y, w, h = tx + float(x), ty + float(y), float(w), float(h)
+            linha(x, y, x + w, y); linha(x + w, y, x + w, y + h); linha(x + w, y + h, x, y + h); linha(x, y + h, x, y)
+        for cx, cy, r in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', corpo):
+            ents.append(f'0\nCIRCLE\n8\nCORTE\n10\n{tx + float(cx):.3f}\n20\n{altura - ty - float(cy):.3f}\n30\n0\n40\n{float(r):.3f}\n')
+    txt = '0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n' + ''.join(ents) + '0\nENDSEC\n0\nEOF\n'
+    io.open(caminho, 'w', encoding='ascii', newline='\r\n').write(txt)
+
+
 def laser():
     s = io.open(os.path.join(AQUI, 'mdf', 'caixa_v3_A.svg'), encoding='utf-8').read()
     gs = re.findall(r'<g transform="translate\(([\d.]+),([\d.]+)\)"><title>([^<]*)</title>(.*?)</g>', s, re.S)
@@ -85,6 +102,7 @@ def laser():
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{y}mm" viewBox="0 0 {W} {y}">\n'
                '<!-- MDF 3 mm. Só linhas de corte. -->\n' + '\n'.join(els) + '\n</svg>')
         io.open(os.path.join(LASER, arq.replace('laser', '', 1) + '.svg'), 'w', encoding='utf-8').write(svg)
+        dxf(svg, y, os.path.join(LASER, arq.replace('laser', '', 1) + '.dxf'))
         print(f'  {arq:42s} {W:.0f} x {y:.0f} mm, {len(els)} peças, {svg.count("<rect") + svg.count("<circle")} cortes')
 
 

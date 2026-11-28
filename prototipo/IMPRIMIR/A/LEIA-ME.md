@@ -59,6 +59,10 @@ Passo a passo da impressora (Ender-3 Pro do laboratório): [COMO_USAR_A_IMPRESSO
 | `2_prateleira_e_fundo.svg` | prateleira (com o furo do cabo e o furo do servo) e fundo |
 | `3_paredes.svg` | 4 paredes. A curta 1 tem o furo do USB do power bank; a longa 2, o furo do botão. |
 
+Cada arquivo existe em `.dxf` (em mm, camada "CORTE") e em `.svg`: use o que o laser aceitar.
+
+**Espessura:** o desenho é para MDF de **3 mm** (até 3,2). Se no laboratório só houver chapa de 6 ou 9 mm, não corte: o mecanismo depende da tampa ter 3 chapas de 3 mm. Avise para refazer os arquivos.
+
 **Escala:** confira no programa do laser. A tampa tem que medir 230 × 92 mm.
 
 **Posição da dobradiça** (não há gravação para marcar):
