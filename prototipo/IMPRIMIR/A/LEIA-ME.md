@@ -47,6 +47,7 @@ Passo a passo da impressora (Ender-3 Pro do laboratório): [COMO_USAR_A_IMPRESSO
 
 **Configuração do Cura** (impressora "Creality Ender-3 Pro"): PLA, camada de 0,2 mm, 3 paredes, 20% de preenchimento, aderência "saia" (skirt). Ajuste por lote:
 
+- **Lotes 2 e 3** (peças que fazem força): 5 paredes, 40% de preenchimento "giroide" (gyroid), bico a 210 °C, ventoinha a 50% e velocidade 40 mm/s. As medidas por fora não mudam e as peças ficam bem mais fortes.
 - **Lote 5:** 4 paredes.
 - **Lote 6:** 100% de preenchimento.
 
