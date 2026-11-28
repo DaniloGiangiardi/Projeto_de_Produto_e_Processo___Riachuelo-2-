@@ -36,7 +36,38 @@ Meta: do clique em "Pagar" ao servo se mexer em **no máximo 3 s**.
 
 ## 3. Quem faz o quê
 
-### Pessoa A: aplicativo de pagamento (nome: Matheus Ono)
+A divisão é entre **front-end** e **back-end**:
+
+| | Front-end (Pessoa A) | Back-end (Pessoa B) |
+|---|---|---|
+| O que é | As páginas que o cliente e o vendedor **veem e tocam** | O que **responde** por trás: rotas da API, regras dos estados e banco |
+| Onde roda | No **navegador** do celular e do notebook. Os arquivos ficam guardados no notebook, em `templates/` e `static/`, mas são executados no navegador | No **notebook**, em Python |
+| Linguagens | HTML, CSS e JavaScript | Python (Flask e SQLite) e C++ no ESP32 |
+
+A Pessoa B também faz o **firmware** do ESP32, que é um programa **embarcado** (roda dentro do aparelho) e é outro cliente da mesma API.
+
+As duas partes se ligam **só pela API da seção 4**: a página faz um pedido (`fetch`) para uma rota `/api/...`, e o servidor responde em JSON. O único ponto em que os arquivos se encostam é a rota que entrega cada página (seção 4.1).
+
+Atenção ao nome "app": neste plano, o **aplicativo de pagamento** é o front-end (as páginas). Já no código Python, `app = Flask(__name__)` é a **aplicação Flask**, que faz parte do back-end.
+
+```
+   CELULAR DO CLIENTE                        NOTEBOOK
+ ┌───────────────────────┐          ┌──────────────────────────┐
+ │ pagar.html (A)        │ request  │ Servidor + aplicação     │
+ │ - mostra produto      │ ───────► │ Flask (B)                │
+ │ - botão "Pagar"       │          │ - rotas /api/...         │
+ │ - JavaScript faz o    │ ◄─────── │ - regras dos estados     │
+ │   fetch e mostra o    │ response │ - banco SQLite           │
+ │   resultado           │  (JSON)  │                          │
+ └───────────────────────┘          └──────────────────────────┘
+                                               ▲
+                                               │ request a cada 1 s
+                                        ┌──────┴──────┐
+                                        │ ESP32 (B)   │
+                                        └─────────────┘
+```
+
+### Pessoa A: front-end, o aplicativo de pagamento (nome: Matheus Ono)
 
 Entrega as páginas em HTML, CSS e JavaScript puro, sem framework e sem etapa de build. Os arquivos ficam em `servidor/templates/` e `servidor/static/`.
 
@@ -49,7 +80,7 @@ Entrega as páginas em HTML, CSS e JavaScript puro, sem framework e sem etapa de
 
 Esforço estimado: **10 a 17 h** (app de 6 a 12 h, painel de 3 a 5 h).
 
-### Pessoa B: servidor, banco de dados e ESP32 (nome: Pedro Tinoco)
+### Pessoa B: back-end (servidor e banco de dados) e firmware do ESP32 (nome: Pedro Tinoco)
 
 | Entrega                                     | Detalhe                                                                                     |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -409,7 +440,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/etiquetas/TAG-01/r
 
 | Marco                     | Data        | Pronto quando                                                                                                                                                                                               |
 | ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M0. Contrato fechado      | __/__ | As duas pessoas leram este arquivo e concordaram com a seção 4                                                                                                                                            |
+| M0. Contrato fechado      | __/__ | As duas pessoas leram este arquivo, concordaram com a seção 4 e resolveram as pendências da seção 13                                                                                                                                            |
 | M1. Esqueleto do servidor | __/__ | Todas as rotas da seção 4 respondem no formato certo; `simular_esp32.py` funciona                                                                                                                       |
 | M2. Cada lado sozinho     | __/__ | **A:** fluxo completo no celular contra o servidor real com o simulador. **B:** ESP32 na bancada (protoboard) troca LED com a chave e move o servo quando um pagamento é feito pelo PowerShell |
 | M3. Integração          | __/__ | Celular paga e o servo do ESP32 real se mexe em até 3 s                                                                                                                                                    |
@@ -498,3 +529,36 @@ No objeto Produto passam a vir também `modelo`, `categoria` e `quantidade_estoq
 5. Ordenar pela pontuação e devolver os `limite` primeiros.
 
 Como a demonstração começa sem histórico, carregar no banco de exemplo umas 50 leituras falsas de 10 clientes fictícios, para a sugestão ter o que mostrar. Na página, a Pessoa A mostra as sugestões abaixo do produto e na tela de sucesso ("Você também pode gostar").
+
+## 13. Pendências a resolver antes do M0
+
+Problemas encontrados na leitura da versão 0.1. Nada foi testado. As pendências 1 e 2 mudam o contrato (seção 4): a correção escolhida entra primeiro neste arquivo, com aviso à outra pessoa e nova versão. A pendência 3 só muda o firmware (seção 7).
+
+### 13.1 Comando pendente sobrevive à retirada da peça (pode liberar sem pagamento)
+
+**Problema.** Na seção 4.5, se o pino sai com o estado `paga` (antes do servo agir), o servidor vai para `livre`, mas nada manda cancelar o comando `liberar` pendente. Como o servidor reenvia o comando pendente em toda consulta, ele pode chegar ao ESP32 depois que **outra peça** já foi presa, e a etiqueta libera sem pagamento.
+
+**Correção proposta.** Na transição `paga` → `livre`, cancelar os comandos pendentes (status `cancelado`), como já acontece no `resetar`. Atualizar a tabela da seção 4.5 e a última regra de robustez.
+
+### 13.2 IDs de comando repetidos depois do `--reset`
+
+**Problema.** `python app.py --reset` apaga o banco, e os ids dos comandos recomeçam do 1. Se o ESP32 continuar ligado, ele ainda guarda o `ultimo_comando_executado` antigo (por exemplo, 1). O primeiro comando novo também tem id 1: o ESP32 acha que já o executou e **não move o servo**, mas envia esse id como confirmação. O servidor então marca `liberada` **sem a etiqueta ter aberto**.
+
+**Correções possíveis (escolher uma).**
+- Id baseado no horário: `int(time.time())`, em segundos. Nunca se repete entre execuções e cabe num inteiro de 32 bits. Dois comandos no mesmo segundo não acontecem, porque cada pagamento exige o estado `travada`.
+- Regra de operação: sempre reiniciar o ESP32 (e o simulador) depois de um `--reset`. É mais simples, mas depende de alguém lembrar no dia.
+
+### 13.3 O servo volta a travar antes de o cliente retirar a peça
+
+**Problema.** O passo 4 da seção 7 manda o servo ir a 90°, esperar 2 s e **voltar a 0°**, e o ESP32 só confirma depois disso. Assim:
+- a página mostra "Pode retirar a peça" quando a janela de 2 s **já acabou**;
+- na versão A, o servo trava a lingueta de novo. O `LIGACOES.md` avisa: depois de liberar, o servo deve **ficar** em 90° até a garra abrir e fechar de novo;
+- os ângulos da versão A são **40° (trava) e 90° (solta)**, e a checagem de colisão só cobriu o servo de 40° a 90° (`IMPRIMIR/A/VERIFICACAO.md`). Ir a 0° sai da faixa conferida;
+- na versão A, a trava depende do servo ir a 40°, mas o plano não manda o servo travar quando o pino entra.
+
+**Correção proposta (firmware).** Usar constantes `ANG_TRAVA` e `ANG_SOLTA` em vez de 0° e 90°, e fazer o servo **seguir o estado**:
+- pino entra → `ANG_TRAVA`;
+- comando `liberar` → `ANG_SOLTA`, e confirmar assim que chegar lá (a página mostra "Pode retirar" com a etiqueta aberta);
+- fica em `ANG_SOLTA` até a chave indicar que a peça saiu; só volta a travar quando um pino entrar de novo.
+
+Conferir na bancada se, com o servo desligado (`detach`) em `ANG_SOLTA`, a lingueta fica no lugar. Para a versão B (ímãs), conferir os ângulos no `impressao-3d/LEIA-ME-v3.md`.
