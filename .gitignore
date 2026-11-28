@@ -21,3 +21,6 @@ desktop.ini
 __pycache__/
 *.pyc
 desenhos/para-overleaf.zip
+
+# notebook pessoal de aprendizado
+prototipo/software/notebook-aprendizado.ipynb
