@@ -43,7 +43,9 @@ Cada pasta tem o arquivo `.stl` com as peças já arrumadas e viradas, e um `O_Q
 | `Lote6_reposicao_100porcento` | peças de reserva das que quebram primeiro | não |
 | `Extra_calcos_so_se_precisar` | 12 pastilhas para baixo das orelhas do servo | não |
 
-**Configuração do Cura:** PLA, camada de 0,2 mm, 3 paredes, 20% de preenchimento, aderência "saia" (skirt). Ajuste por lote:
+Passo a passo da impressora (Ender-3 Pro do laboratório): [COMO_USAR_A_IMPRESSORA.md](COMO_USAR_A_IMPRESSORA.md).
+
+**Configuração do Cura** (impressora "Creality Ender-3 Pro"): PLA, camada de 0,2 mm, 3 paredes, 20% de preenchimento, aderência "saia" (skirt). Ajuste por lote:
 
 - **Lote 5:** 4 paredes.
 - **Lote 6:** 100% de preenchimento.
