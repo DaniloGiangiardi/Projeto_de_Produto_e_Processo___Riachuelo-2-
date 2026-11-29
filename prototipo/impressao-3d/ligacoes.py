@@ -47,13 +47,12 @@ def fio(pts, cor, d=1.4):
 
 
 def semaforo(tz):
-    """Semáforo parafusado EM CIMA da tampa, LEDs para cima; os 4 pinos saem pela ponta (lado -x)."""
+    """Semáforo EM CIMA da tampa, encaixado no trilho C10, LEDs para cima; os 4 pinos saem pela ponta (lado -x)."""
     x0, y0 = C.POS_SEM
     L, W, _ = M.SEMAFORO
     pcb = cubo(x0, y0, tz + 0.01, x0 + L, y0 + W, tz + 1.6)
     for hx, hy in C.SEM_FUROS:
         pcb = pcb - cil(hx, hy, tz - 1, tz + 3, 3.0)
-    paraf = uniao([cil(hx, hy, tz + 1.6, tz + 3.4, 5.4) for hx, hy in C.SEM_FUROS])
     leds = []
     for k, cor in enumerate(('#ef4444', '#facc15', '#22c55e')):
         cx = x0 + L / 2 + (k - 1) * 12.5
@@ -62,7 +61,7 @@ def semaforo(tz):
         leds.append((cor, cil(cx, cy, tz + 1.6, tz + 7.0, 8.0) + dome))
     base_pin = cubo(x0 - 2.5, y0 + W / 2 - 5.1, tz + 0.01, x0, y0 + W / 2 + 5.1, tz + 2.5)
     pinos = uniao([cubo(x0 - 8.5, y0 + W / 2 - 3.81 + j * 2.54 - 0.32, tz + 0.93, x0 - 2.5, y0 + W / 2 - 3.81 + j * 2.54 + 0.32, tz + 1.57) for j in range(4)])
-    return [('#0f172a', pcb), ('#111827', base_pin), ('#d4a017', pinos), ('#94a3b8', paraf)] + leds
+    return [('#0f172a', pcb), ('#111827', base_pin), ('#d4a017', pinos)] + leds
 
 
 def semaforo_fios(tz):
@@ -88,23 +87,17 @@ def _fios_chave(pino_xyz, rota):
     out = []
     for i_pino, cor, fl in ((1, '#111827', 'G'), (2, '#38bdf8', 'S')):
         xs, ys, zs = pino_xyz(i_pino)
-        out.append(('#111827', cubo(xs - 1.25, ys - 1.25, zs - 8, xs + 1.25, ys + 1.25, zs + 6)))
+        out.append(('#111827', cubo(xs - 14.0, ys - 1.25, zs - 1.25, xs, ys + 1.25, zs + 1.25)))        # conector deitado
         px, py, pz = pino(27, fl)
         zc = pz - 6 + Z_CAPA
         out.append(('#111827', capa(px, py, pz)))
-        out.append(fio([(xs, ys, zs - 8)] + rota(xs, ys, zs, i_pino) + [(px, py, zc + 8), (px, py, zc)], cor))
+        out.append(fio([(xs, ys, zs)] + rota(xs, ys, zs, i_pino) + [(px, py, zc + 8), (px, py, zc)], cor))
     return out
 
 
 def chave_a_fios():
     import chave as K
-    return _fios_chave(K.A_pino, lambda xs, ys, zs, i: [(xs + 4, ys, zs - 10), (xs + 6, 30 + i * 1.4, C.ZS + 28), (pino(27, 'S')[0] - 8, 30 + i * 1.4, C.ZS + 28)])
-
-
-def chave_b_fios():
-    """Os pinos descem pelo rasgo da tampa; os fios correm encostados no lado de trás até o expansor."""
-    import chave as K
-    return _fios_chave(K.B_pino, lambda xs, ys, zs, i: [(xs + 4, ys, zs - 10), (xs + 10, 78 + i * 1.4, C.ZS + 30), (pino(27, 'S')[0] - 6, 78 + i * 1.4, C.ZS + 30)])
+    return _fios_chave(K.A_pino, lambda xs, ys, zs, i: [(xs + 5, ys, zs + 2), (xs + 9, 30 + i * 1.4, C.ZS + 28), (pino(27, 'S')[0] - 8, 30 + i * 1.4, C.ZS + 28)])
 
 
 def servo_cabo(z_or=None):

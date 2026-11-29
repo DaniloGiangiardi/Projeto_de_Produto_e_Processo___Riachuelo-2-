@@ -1,9 +1,15 @@
-"""Chave fim de curso YL-99 (Curto Circuito), desenhada como a foto da loja:
-placa azul de 25 x 13,7 mm; o micro-switch preto fica NA PONTA da placa; a alavanca de metal
-sai do micro-switch e passa da borda da placa; os 3 pinos (VCC, GND, OUT) saem retos na outra ponta.
+"""Chave fim de curso YL-99 (Curto Circuito), refeita pelas fotos da loja em 29/11/2026.
 
-Referencial local: placa de x=0 a 25, centrada em y, fundo em z=0. A alavanca aponta para -x.
-Medidas da placa [L]: 25 x 13,7. Micro-switch KW11 ~12,8 x 5,8 x 6,5. Alavanca ~19 mm (conferir).
+Na peça real, a micro chave fica ATRAVESSADA na ponta da placa e a alavanca se move no sentido do comprimento
+da placa, para longe dos pinos. Por isso a placa fica EM PÉ embaixo do gancho: alavanca para cima, pinos para baixo.
+Os pinos OUT e GND são dobrados 90° para o lado da placa sem componentes (senão o conector bate na prateleira).
+
+Referencial local: x = largura da placa (centro em 0), y = espessura (0 = meio da micro chave; componentes em -y),
+z = comprimento (0 = borda de baixo, a dos pinos). A dobradiça da alavanca fica em +x e a ponta solta em -x
+(olhando pelo lado dos componentes, com a alavanca para cima, a ponta solta fica à esquerda).
+
+Medidas: 25 x 13,7 de placa + chave [loja]; micro chave 12,8 x 5,8 x 6,5 [ficha Würth do mesmo padrão];
+alavanca de ~13,5 mm [foto]. O suporte C13 é separado e sai em 3 alturas, porque falta medir a peça real.
 """
 import numpy as np
 from manifold3d import Manifold
@@ -11,151 +17,108 @@ import tagandgo_v2 as M
 import tagandgo_v3 as C
 from tagandgo_v2 import cubo, cil, uniao
 
-PLACA = (25.0, 13.7, 1.6)
-HINGE = (11.0, 8.3)              # dobradiça da alavanca (x, z), em cima do micro-switch, na ponta de dentro
-PONTA = -8.0                     # ponta da alavanca, além da borda da placa
-PONTA_TOPO = 8.9                 # topo da ponta, solta
-PINOS_Y = (-2.54, 0.0, 2.54)     # VCC, GND, OUT
+COMP = 25.0                      # borda de baixo da placa até o topo do corpo da micro chave [loja]
+LARG, ESP = 13.7, 1.6            # placa
+CORPO = (12.8, 5.8, 6.5)         # micro chave
+PCB_Y = (0.25, 0.25 + ESP)       # a chave é soldada com as pernas na face dos componentes
+DOBR = (6.0, COMP + 0.4)         # dobradiça da alavanca (x, z)
+PONTA = (-7.5, COMP + 4.3)       # ponta solta da alavanca
+PINOS_X = (-2.54, 0.0, 2.54)     # VCC, GND, OUT
+XC = M.HOOK[0] + 2.8             # centro da placa: a ponta da alavanca fica embaixo da quina do gancho e a placa sobe sem bater no trilho
+ALTURAS = (12.8, 13.5, 14.2)     # onde a placa apoia em cada suporte C13 (baixo, médio, alto)
+ZB = ALTURAS[1]
+X_TOQUE = M.HOOK[0] - M.GANCHO_X - XC          # quina do gancho que aperta a alavanca (local)
 
 
-def ang_para(curso, ponta):
-    return -np.degrees(np.arcsin(curso / (HINGE[0] - ponta)))
+def vao_gancho(zb):
+    """Distância do fundo do gancho (garra fechada, com o pano previsto) até o topo do corpo da micro chave."""
+    return M.Z_GANCHO_BAIXO - (zb + COMP)
 
 
-CURSO_A = 4.4                          # aperto na ponta da alavanca de ~19 mm (a micro chave aciona com ~3 mm numa haste de 12,8) [medidas.md]
-ANG_A = ang_para(CURSO_A + 0.6, PONTA)
+def z_livre(x):
+    return DOBR[1] + (DOBR[0] - x) * (PONTA[1] - DOBR[1]) / (DOBR[0] - PONTA[0])
+
+
+ANG_LIVRE = np.degrees(np.arctan2(PONTA[1] - DOBR[1], DOBR[0] - PONTA[0]))
+ANG_APERT = np.degrees(np.arctan2(COMP + vao_gancho(ZB) - 0.25 - DOBR[1], DOBR[0] - X_TOQUE))
+ANG_A = float(ANG_APERT - ANG_LIVRE)           # negativo: a ponta (-x) desce
+
+
+def curso(zb):
+    """Quanto o gancho empurra a alavanca, no ponto em que encosta nela."""
+    return z_livre(X_TOQUE) - COMP - vao_gancho(zb)
 
 
 def partes_locais():
-    L, W, T = PLACA
-    pcb = cubo(0, -W / 2, 0, L, W / 2, T) - cil(17.0, 0, -1, T + 1, 3.0)
-    corpo = cubo(-1.0, -2.9, T, 11.8, 2.9, T + 6.5)                         # micro-switch na ponta da placa
-    rebite = uniao([cubo(x - 1.1, 2.9, T + 2.2, x + 1.1, 3.05, T + 4.4) for x in (1.5, 8.5)])
-    botao = cubo(1.0, -1.0, T + 6.5, 2.6, 1.0, T + 7.0)
-    smd = cubo(13.5, 3.0, T, 15.5, 4.3, T + 0.5) + cubo(13.5, -4.3, T, 15.5, -3.0, T + 0.5) + cubo(19.5, 3.2, T, 21.0, 4.6, T + 0.5)
-    led = cubo(19.5, -4.6, T, 21.0, -3.2, T + 0.7)
-    espacador = cubo(23.0, -3.8, 0, 25.5, 3.8, T + 2.5)
-    pinos = uniao([cubo(23.0, y - 0.32, T / 2 + 0.88, 31.0, y + 0.32, T / 2 + 1.52) for y in PINOS_Y])
-    estaticas = [('#1d4ed8', pcb), ('#111827', corpo + espacador), ('#9ca3af', rebite), ('#ef4444', botao),
+    zc = COMP - CORPO[2]
+    pcb = cubo(-LARG / 2, PCB_Y[0], 0, LARG / 2, PCB_Y[1], zc) - cil(0, 0, 0, 1, 3.2).rotate([90, 0, 0]).translate([4.0, 2.5, 4.5]) \
+        - cil(0, 0, 0, 1, 3.2).rotate([90, 0, 0]).translate([4.0, 1.5, 4.5])
+    corpo = cubo(-CORPO[0] / 2, -CORPO[1] / 2, zc, CORPO[0] / 2, CORPO[1] / 2, COMP)
+    pernas = uniao([cubo(x - 0.6, -0.5, zc - 4.0, x + 0.6, PCB_Y[0], zc) for x in (-5.08, 0.0, 5.08)])
+    botao = cubo(2.0, -1.0, COMP, 3.4, 1.0, COMP + 0.2)
+    smd = cubo(-2.5, -0.4, 9.0, -0.5, PCB_Y[0], 10.2) + cubo(0.8, -0.4, 6.5, 2.0, PCB_Y[0], 8.5)
+    led = cubo(-5.0, -0.5, 8.0, -3.8, PCB_Y[0], 10.0)
+    base = cubo(-3.9, -2.3, 0.0, 3.9, PCB_Y[0], 2.5)
+    # pinos: descem 3 mm e viram 90° para +y (VCC fica reto, sem conector)
+    pinos = uniao([cubo(x - 0.32, -1.35, -3.0, x + 0.32, -0.71, 0.1) + cubo(x - 0.32, -1.35, -3.0, x + 0.32, 4.5, -2.36) for x in PINOS_X[1:]])
+    pinos = pinos + cubo(PINOS_X[0] - 0.32, -1.35, -3.0, PINOS_X[0] + 0.32, -0.71, 0.1)          # VCC cortado curto
+    estaticas = [('#1d4ed8', pcb), ('#111827', corpo + base), ('#9ca3af', pernas), ('#ef4444', botao),
                  ('#0f172a', smd), ('#f87171', led), ('#d4a017', pinos)]
-    hx, hz = HINGE
-    alav = Manifold.batch_hull([cubo(hx - 0.6, -1.5, hz - 0.15, hx + 0.6, 1.5, hz + 0.15),
-                                cubo(PONTA + 1.5, -1.5, PONTA_TOPO - 0.3, PONTA + 2.5, 1.5, PONTA_TOPO)])
-    dobra = Manifold.batch_hull([cubo(PONTA + 1.5, -1.5, PONTA_TOPO - 0.3, PONTA + 2.5, 1.5, PONTA_TOPO),
-                                 cubo(PONTA, -1.5, PONTA_TOPO - 1.6, PONTA + 0.6, 1.5, PONTA_TOPO - 1.3)])
-    return estaticas, [('#d1d5db', alav + dobra)]
+    hx, hz = DOBR
+    alav = Manifold.batch_hull([cubo(hx - 0.3, -2.0, hz - 0.15, hx + 0.3, 2.0, hz + 0.15),
+                                cubo(PONTA[0], -2.0, PONTA[1] - 0.15, PONTA[0] + 0.3, 2.0, PONTA[1] + 0.15)])
+    return estaticas, [('#d1d5db', alav)]
 
 
 def alavanca_girada(alav_local, ang):
-    hx, hz = HINGE
+    hx, hz = DOBR
     return [(c, m.translate([-hx, 0, -hz]).rotate([0, ang, 0]).translate([hx, 0, hz])) for c, m in alav_local]
 
 
-# ---------------- versão A: sobre um suporte da A1, alavanca embaixo do gancho ----------------
-def A_origem():
-    """No referencial do módulo v2. A placa fica atrás do trilho (ao longo de +y); a alavanca vai até o gancho."""
-    x, y = M.HOOK
-    z0 = M.Z_GANCHO_BAIXO + CURSO_A - PONTA_TOPO   # ponta solta acima do fundo do gancho fechado (papelão embaixo da placa acerta)
-    return x, y - PONTA, z0
+def para_A(m, zb=ZB):
+    return C.P(m.translate([XC, M.HOOK[1], zb]))
 
 
-def para_A(m):
-    x, y, z0 = A_origem()
-    return C.P(m.rotate([0, 0, 90]).translate([x, y, z0]))
-
-
-def A_estaticas():
-    e, _ = partes_locais()
-    return [(c, para_A(m)) for c, m in e]
+def A_estaticas(zb=ZB):
+    return [(c, para_A(m, zb)) for c, m in partes_locais()[0]]
 
 
 def A_alavanca(apertada=False):
-    _, a = partes_locais()
+    a = partes_locais()[1]
     if apertada:
         a = alavanca_girada(a, ANG_A)
     return [(c, para_A(m)) for c, m in a]
 
 
 def A_pivo():
-    x, y, z0 = A_origem()
-    return C.P_pt(x, y + HINGE[0], z0 + HINGE[1]), [0.0, 1.0, 0.0]
+    return C.P_pt(XC + DOBR[0], M.HOOK[1], ZB + DOBR[1]), [1.0, 0.0, 0.0]
 
 
 def A_pino(i):
-    x, y, z0 = A_origem()
-    return C.P_pt(x - PINOS_Y[i], y + 31.0, z0 + 2.0)
+    """Ponta do conector (14 mm, deitado) do pino i, na caixa."""
+    return C.P_pt(XC + PINOS_X[i], M.HOOK[1] + 3.0 + 14.0, ZB - 2.7)
 
 
-def A_suporte_modulo():
-    """Coluna do suporte (vai junto com a peça A1), no referencial do módulo v2."""
-    x, y, z0 = A_origem()
-    s = cubo(x - 8.25, y + 13.0, 0, x + 8.25, y + 22.0, z0)
-    s = s + cubo(x - 8.25, y + 13.0, z0, x + 8.25, y + 22.0, z0 + 1.2) - cubo(x - 7.15, y + 12.0, z0, x + 7.15, y + 23.0, z0 + 2)   # abas: placa de 13,7 com 0,3 de folga
-    s = s + cil(x, y + 17.0, z0 - 0.1, z0 + 2.4, 2.6)          # pino no furo da placa (Ø3): a placa não tomba; colar com cola quente
+# ---------------- suporte C13: peça separada, presa na prateleira com 2 pinos C9 ----------------
+RANHURA_Y = (PCB_Y[0] - 0.15, PCB_Y[1] + 0.15)      # 1,9 mm para a placa de 1,6
+ALT_RANHURA = 11.0
+
+
+def suporte(zb=ZB):
+    """No referencial do módulo. 2 postes com ranhura: a placa desce por cima e apoia em zb. Marcas na base: 1, 2 ou 3 furinhos."""
+    import caixa_encaixe as E
+    y0 = M.HOOK[1]
+    ya, yb = y0 - 3.5, y0 + RANHURA_Y[1] + 1.6
+    s = cubo(XC - 9.4, ya, 0, XC + 9.4, yb + 0.5, 2) + cubo(XC - 9.4, yb, 0, XC + 11.7, y0 + 18.5, 2)
+    for sg in (-1, 1):
+        a, b = sorted((XC + sg * 5.2, XC + sg * 9.4))
+        s = s + cubo(a, ya, 0, b, yb, zb)                                        # apoio da placa
+        a, b = sorted((XC + sg * 5.95, XC + sg * 9.4))
+        g0, g1 = sorted((XC + sg * 5.0, XC + sg * 7.15))
+        s = s + (cubo(a, ya, zb - 0.1, b, yb, zb + ALT_RANHURA) - cubo(g0, y0 + RANHURA_Y[0], zb, g1, y0 + RANHURA_Y[1], zb + ALT_RANHURA + 1))
+    s = s + cubo(XC - 9.4, ya, 0, XC + 9.4, ya + 1.4, zb - 5.0)                  # travessa atrás, abaixo dos pinos
+    for px, py in E.PINO_CH:
+        s = s - cil(194.0 - py, px + 9.0, -1, 3, E.D_PLAST)
+    for k in range(ALTURAS.index(zb) + 1):
+        s = s - cil(XC - 6.5, y0 + 8.0 + 3.0 * k, 1.0, 3, 1.8)
     return s
-
-
-# ---------------- versão B: por dentro, alavanca entra pela fenda da cápsula ----------------
-PONTA_B = -14.0                         # ponteira B7 alonga a alavanca até o centro da cápsula
-ANG_B = ang_para(2.1, PONTA_B)          # a ponta (afiada) do pino empurra ~1,8 mm
-
-
-def ponteira_local():
-    """B7: encaixa na ponta da alavanca e alonga até o centro da cápsula, onde a ponta do pino aperta."""
-    z1 = PONTA_TOPO + 0.2
-    corpo = cubo(PONTA_B - 0.5, -1.9, z1 - 1.0, PONTA + 3.5, 1.9, z1)
-    return corpo - cubo(PONTA - 0.3, -1.6, PONTA_TOPO - 1.8, PONTA + 3.6, 1.6, PONTA_TOPO + 0.05)
-
-
-def B_frame():
-    cx, cy, _ = C.P_pt(*M.CAPS, 0)
-    sx, sy, _ = C.P_pt(M.SX, M.SY, 0)
-    u = np.array([cx - sx, cy - sy])
-    u /= np.linalg.norm(u)
-    teta = float(np.degrees(np.arctan2(u[1], u[0])))
-    z_ponta = C.ZS + M.B_PONTA_PINO + 1.0         # ponta solta 1 mm acima de onde a ponta do pino chega
-    z0 = z_ponta - (PONTA_TOPO + 0.2)
-    ox, oy = cx - PONTA_B * u[0], cy - PONTA_B * u[1]
-    return ox, oy, z0, teta, u
-
-
-def para_B(m):
-    ox, oy, z0, teta, _ = B_frame()
-    return m.rotate([0, 0, teta]).translate([ox, oy, z0])
-
-
-def B_estaticas():
-    e, _ = partes_locais()
-    return [(c, para_B(m)) for c, m in e]
-
-
-def B_alavanca(apertada=False):
-    _, a = partes_locais()
-    a = a + [('#a16207', ponteira_local())]
-    if apertada:
-        a = alavanca_girada(a, ANG_B)
-    return [(c, para_B(m)) for c, m in a]
-
-
-def B_pivo():
-    ox, oy, z0, teta, u = B_frame()
-    t = np.radians(teta)
-    hx = HINGE[0]
-    return (ox + hx * np.cos(t), oy + hx * np.sin(t), z0 + HINGE[1]), [float(-np.sin(t)), float(np.cos(t)), 0.0]
-
-
-def B_pino(i):
-    ox, oy, z0, teta, _ = B_frame()
-    t = np.radians(teta)
-    lx, ly = 31.0, PINOS_Y[i]
-    return (ox + lx * np.cos(t) - ly * np.sin(t), oy + lx * np.sin(t) + ly * np.cos(t), z0 + 2.0)
-
-
-def B_suporte():
-    """B6: coluna colada na prateleira; a placa da chave encaixa em cima (abas dos lados)."""
-    ox, oy, z0, teta, _ = B_frame()
-    s = cubo(13.0, -6.0, C.ZS - z0, 22.0, 6.0, 0)
-    for sy in (-1, 1):
-        a, b = sy * 6.95, sy * 7.85
-        s = s + cubo(13.0, min(a, b), -2.0, 22.0, max(a, b), 1.2)
-    return s.rotate([0, 0, teta]).translate([ox, oy, z0])

@@ -58,6 +58,7 @@ def braco_plastico():
     braco = Manifold.batch_hull([cil(0, 0, -1.6, 0, 6.0), cil(15.5, 0, -1.6, 0, 3.8)])
     for d in (6.0, 9.0, 12.0, 15.0):
         braco = braco - cil(d, 0, -2, 1, 1.1)
+    braco = braco - cubo(13.0, -5, -3, 25, 5, 3)          # cortado a 13 mm do centro do eixo (inteiro ele bate na chave)
     return [('#f8fafc', hub + braco)]
 
 

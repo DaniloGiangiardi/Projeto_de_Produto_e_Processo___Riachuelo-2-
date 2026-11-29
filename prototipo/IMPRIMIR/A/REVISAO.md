@@ -1,6 +1,23 @@
-# Revisão de qualidade da versão A (28/11/2026, 2 revisões)
+# Revisão de qualidade da versão A (28 e 29/11/2026, 3 revisões)
 
 A revisão foi feita em duas frentes: um revisor independente leu o projeto do zero, e eu conferi com cálculo e checagem de colisão. A checagem final de colisão da versão A (peças compradas, fios, garra de 0 a 60° e servo de 40 a 90°) **não acusou nenhum problema**. A montagem da lingueta também foi simulada peça por peça, e todas entram pelo caminho previsto.
+
+## Versão de encaixe (29/11/2026): vale esta
+
+A caixa passou a montar por encaixe e cunhas. Uma terceira revisão independente conferiu esse projeto novo. Onde as tabelas mais abaixo disserem outra coisa (C3, C4, C5, carcaça de PLA, cola quente, braço com 15 mm), **vale esta seção**.
+
+| Problema | O que mudou |
+|---|---|
+| **A chave fim de curso do desenho não era a comprada.** Na foto da loja, ela fica atravessada na ponta da placa, e o gancho empurraria a alavanca de lado: não ia clicar. | A placa agora fica em pé embaixo do gancho. O suporte (C13) é uma peça separada, em 3 alturas. |
+| O braço plástico do servo, inteiro, batia na chave na nova posição. | Cortar a 13 mm do centro do eixo. A folga até a chave fica em 3,5 mm. |
+| Os pinos cônicos quase não prendiam, porque o laser abre o furo. | Furo de 4,8 mm no MDF e de 6,0 mm no plástico. |
+| A trava em U do eixo podia pular para fora. | A fenda afina de 2,6 para 1,9 mm e morde o eixo. |
+| O ESP32 escorregava no suporte. | Mais 2 cantos: ele fica preso para os 4 lados. |
+| A placa do semáforo é em T, e a ponta dela levantava. | Pino de aba larga (C14) e apoio embaixo da faixa dos LEDs. |
+| Ao puxar a garra travada, a força podia ir para a junta colada da lingueta. | A lingueta encosta na tampa com 0,4 mm, e o garfo só encostaria no trilho com 0,9 mm. |
+| O pino do braço podia não entrar no furo impresso. | Furo de 3,4 mm (a junta é colada). |
+| As paredes ao lado do furo da lingueta eram finas (0,65 mm). | Corpo com 6,2 mm de largura: as paredes passaram para 0,95 mm. |
+| Sobrava pouco MDF nas pontas da tampa. | As espigas das pontas entraram 1 mm. |
 
 ## Corrigido
 
@@ -39,12 +56,16 @@ A revisão foi feita em duas frentes: um revisor independente leu o projeto do z
 | O botão do power bank ficava inacessível. | Furo na parede longa de trás para apertar com uma caneta. |
 | A peça de teste não tinha pino deitado. | O teste ganhou um pino de 3,2 deitado, igual ao eixo. |
 
-## Ainda depende de vocês (não dá para resolver só no desenho)
+## Ainda depende de vocês
 
-1. **Medir o servo** antes do lote 3: a altura do braço plástico até a orelha. O desenho reserva 19 mm; com menos que isso, usem os calços.
-2. **Sentido do servo.** Antes de colocar o garfo, testem com o firmware: o comando `t` (40°) tem que levar o pino do braço na direção do gancho. Se for para o outro lado, troquem no firmware para `ANG_TRAVA = 140` e `ANG_SOLTA = 90`.
-3. **Chave fim de curso.** Com a garra fechada, ela tem que clicar. Se não clicar, ponham papelão embaixo da placa. Se a lingueta encostar no gancho ao travar, ajustem `ANG_TRAVA` no firmware: cada grau move a lingueta 0,07 mm.
-4. **Rabicho do receptor Qi:** precisa alcançar uns 25 a 30 mm até o micro-USB do power bank. Medir.
-5. **Power bank:** testar 1 hora com o ESP32 ligado. Alguns power banks desligam sozinhos quando a corrente é baixa.
-6. **Destravar sem bateria:** ligue um cabo USB no power bank pelo furo da parede e mande liberar pelo app ou pelo monitor serial.
-7. **Versão B:** continua parada até chegar a etiqueta e passar no teste do ímã.
+1. **Testes primeiro:** Lote 1 e arquivo 0 do laser. Eles mostram se os encaixes funcionam nessa impressora e nesse laser.
+2. **Espessura do MDF:** de 2,8 a 3,2 mm.
+3. **Servo:** medir antes do lote 3 (o desenho reserva 19 mm).
+4. **Chave fim de curso:** medir antes do lote 6 e, depois de montar, confirmar o clique com a garra fechada.
+5. **Semáforo:** conferir se a placa tem cerca de 56 × 21 mm antes de imprimir o lote 4. As medidas vêm de placas do mesmo tipo, de outras lojas.
+6. **Sentido do servo:** antes de pôr o garfo, testar com o firmware. O comando `t` (40°) tem que levar o pino do braço na direção do gancho. Se for para o outro lado, usar `ANG_TRAVA = 140` e `ANG_SOLTA = 90`. Se a lingueta encostar no fundo do entalhe, ajustar `ANG_TRAVA`: cada grau move 0,07 mm.
+7. **Rabicho do receptor Qi:** precisa alcançar uns 25 a 30 mm até o micro-USB do power bank.
+8. **Power bank:** testar 1 hora com o ESP32 ligado, porque alguns desligam sozinhos com pouca corrente.
+9. **Destravar sem bateria:** ligar um cabo USB no power bank pelo furo da parede e mandar liberar.
+10. **Força:** só dá para saber quanto a garra e as cunhas aguentam puxando com a peça pronta. Puxem aos poucos.
+11. **Versão B:** continua parada. As chapas dela ainda não foram refeitas para a caixa de encaixe.

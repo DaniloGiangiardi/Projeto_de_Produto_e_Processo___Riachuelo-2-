@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85.0mm" height="37.3mm" viewBox="0 0 85.0 37.3">
+<!-- MDF 3 mm. Só linhas de corte. -->
+<path d="M35.000,17.300 L27.000,17.300 L27.000,5.000 L13.000,5.000 L13.000,17.300 L5.000,17.300 L5.000,32.300 L35.000,32.300 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M17.100,15.300 L17.100,9.500 L22.900,9.500 L22.900,15.300 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M80.000,7.300 L40.000,7.300 L40.000,32.300 L80.000,32.300 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M44.850,22.500 L44.850,19.100 L59.150,19.100 L59.150,22.500 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="71.000" cy="20.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+</svg>

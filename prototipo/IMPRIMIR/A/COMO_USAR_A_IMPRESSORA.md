@@ -9,9 +9,8 @@ Pela etiqueta: Ender-3 Pro, área de impressão 220 × 220 × 250 mm, FDM. Todas
 3. Abra o `.stl` do lote. As peças já vêm arrumadas e viradas: não gire nem mova.
 4. Configure:
    - material PLA;
-   - camada 0,2 mm;
-   - 3 paredes e 20% de preenchimento;
-   - aderência "saia" (skirt).
+   - camada 0,2 mm e aderência "saia" (skirt);
+   - paredes e preenchimento: siga a tabela de cada lote no [LEIA-ME](LEIA-ME.md).
 5. Use o suporte só no lote 3 ("em todo lugar").
 6. Clique em **Fatiar** e confira o tempo estimado.
 7. Salve o `.gcode` no cartão microSD da impressora.
@@ -41,11 +40,10 @@ A tela tem um botão só: girar move o cursor, apertar escolhe.
 
 ## 3. Ordem sugerida
 
-1. **Lote 1** (teste, 10 min): serve também para conferir se a mesa está nivelada. Só siga se os pinos encaixarem.
-2. **Lote 2.**
-3. **Lote 3** (o mais longo, com suporte).
-4. **Lote 4.**
-5. **Lote 6** (reposição).
-6. **Lote 5**, só se a carcaça for de PLA (4 mesas grandes, horas cada).
+1. **Lote 1** (teste), junto com o teste do laser. Só siga se tudo encaixar.
+2. **Lotes 2, 4 e 5.**
+3. **Lote 3** (o mais longo, com suporte). Meça o servo antes.
+4. **Lote 6** (suporte da chave). Meça a chave antes.
+5. **Lote 7** (reposição).
 
 Se algo descolar no meio ou sair "espaguete", desligue a impressão pela tela (**Stop print**), limpe a chapa com álcool isopropílico e nivele de novo.

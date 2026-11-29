@@ -1,70 +1,105 @@
 # Versão A: o que imprimir e cortar
 
-Duas pastas:
+A caixa de MDF agora monta **por encaixe, sem cola**. As espigas de uma chapa passam pelos rasgos da outra, e uma cunha impressa aperta cada espiga. Os rasgos são um pouco folgados de propósito, e a cunha tira a folga.
 
-- **`PLA/`**: a impressora 3D, separada em lotes na ordem de impressão.
-- **`MDF_laser/`**: a carcaça de MDF, numerada de 1 a 3, só com linhas de corte.
+| O que | Como prende |
+|---|---|
+| Paredes | 8 cunhas |
+| Fundo e prateleira | abas nos rasgos das 4 paredes |
+| Tampa (3 chapas) | 6 espigas com cunha |
+| Dobradiça | 2 pés que atravessam a tampa, com uma cunha em cada um, por baixo |
+| Base do servo, suporte do ESP32, suporte da chave e trilho do semáforo | pinos cônicos |
+| Batentes do power bank | presos entre o fundo e a prateleira |
+| Placa da chave | em pé, em 2 ranhuras; com a tampa fechada ela não sai |
+| ESP32 | a moldura prende para os 4 lados; para cima, só o peso e os cabos |
+| Eixo da garra | cabeça de um lado e trava em U do outro |
 
-A carcaça é de PLA (lote 5) **ou** de MDF (laser). O resto é sempre PLA.
+**O que sobrou:**
+- **Cola:** super bonder em gel só em 2 pontos: a haste da lingueta (no garfo e no corpo) e o pino do braço. São peças pequenas, que se mexem toda hora.
+- **Parafusos:** só os 3 que já vêm com o servo.
 
-Para montar, você precisa de:
+Outros arquivos:
+- [COMO_USAR_A_IMPRESSORA.md](COMO_USAR_A_IMPRESSORA.md): passo a passo da Ender-3 Pro.
+- [VERIFICACAO.md](VERIFICACAO.md): testes automáticos no computador.
+- [REVISAO.md](REVISAO.md): o que foi corrigido.
+- A maquete tem a montagem animada, na aba "Montar passo a passo".
 
-- cola: super bonder em gel ou epóxi no PLA, cola branca no MDF;
-- cola quente para o semáforo e a placa da chave;
-- os parafusos que vêm com o servo.
+## Amanhã, nesta ordem
 
-Nenhum prego.
+1. **Meça a chapa de MDF** com paquímetro, em 3 pontos. Serve **de 2,8 a 3,2 mm**. Fora disso, não corte e me avise.
+2. **Faça os dois testes:** imprima o `Lote1_teste` e corte `0_TESTE_cortar_primeiro.dxf`.
+3. **Confira os testes:**
+   - a espiga passa no rasgo com a mão;
+   - a cunha entra no furo da espiga e aperta as duas peças, sem sair pelo outro lado;
+   - o pino cônico passa no furo do plástico e trava no furo redondo do MDF;
+   - o eixo curto gira no furo, e a trava em U entra no rebaixo dele e fica presa.
+4. **Se passou tudo**, corte os arquivos 1, 2 e 3 e imprima os lotes 2 a 5 e o 7. **Se algo falhou, pare** e me mande uma foto e as medidas.
+5. **Antes do lote 3, meça o servo:** do topo do braço plástico até a face de baixo da orelha. O desenho reserva 19 mm. Se der menos, use os calços da pasta Extra até o topo do braço ficar a 35 mm da prateleira.
 
-Arquivos de apoio:
+6. **Antes do lote 6, meça a chave fim de curso:**
+   - **comprimento:** da borda da placa (lado dos pinos) até o topo do corpo preto, sem contar a alavanca. O desenho usa **25 mm**;
+   - **placa:** **13,7 mm** de largura e **1,6 mm** de espessura;
+   - **lado da alavanca:** segure a placa com os componentes virados para você e a alavanca para cima. A ponta solta tem que ficar **à esquerda**.
 
-- [VERIFICACAO.md](VERIFICACAO.md): os 7 testes automáticos (todos passando).
-- [REVISAO.md](REVISAO.md): o que foi corrigido nas 2 revisões.
-- A maquete mostra a montagem animada e os testes rodando.
+   Se alguma medida der mais de 0,5 mm de diferença na largura ou no comprimento (0,2 na espessura), ou se a ponta ficar à direita, não imprima o lote 6. Me mande as medidas e uma foto. Só o suporte da chave muda, e ele é pequeno.
 
-## Antes de começar
+## Laser (`MDF_laser/`)
 
-1. **Medir o servo** (antes do lote 3). Meça a altura do topo do braço plástico até a face de baixo da orelha.
-   - O desenho reserva 19 mm.
-   - Se der menos, use os calços (pasta Extra) até o topo do braço plástico ficar a 35 mm da prateleira.
-2. **Medir o MDF** (só se a carcaça for de MDF). O desenho usa chapa de 3,0 mm e aceita até 3,2.
-3. **Medir onde a chave fim de curso clica.** Aperte a ponta da alavanca com o dedo e meça quanto ela desce até o clique. O desenho aperta 4,4 mm.
+| Arquivo | O que tem | Tamanho do desenho |
+|---|---|---|
+| `0_TESTE_cortar_primeiro` | 2 pedaços de teste | 75 × 28 mm |
+| `1_tampas_3_chapas` | as 3 chapas da tampa: a 1 fica em cima e a 3 embaixo | 246 × 322 mm |
+| `2_prateleira_e_fundo` | prateleira (com os furos redondos) e fundo | 230 × 189 mm |
+| `3_paredes` | 4 paredes: as longas têm 3 espigas em cima; as curtas têm espigas dos lados | 246 × 274 mm |
 
-## Pasta `PLA/`: um lote por vez
+- Use o `.dxf` (em milímetros, camada CORTE). O `.svg` é o mesmo desenho, de reserva. Tudo é linha de corte.
+- **Escala:** cada chapa da tampa tem que medir **246 × 104 mm**.
+- **Não corrija a largura do corte (kerf):** o desenho já conta com ela.
+- **Corte os furos de dentro antes do contorno** e marque cada chapa a lápis logo que sair. As 3 chapas da tampa são parecidas. No arquivo, de baixo para cima, elas são a 1 (de cima), a 2 (do meio) e a 3 (de baixo).
 
-Cada pasta tem o arquivo `.stl` com as peças já arrumadas e viradas, e um `O_QUE_CONFERIR.txt`. Abra o STL no Cura, fatie e imprima. Depois confira as peças antes de passar para o lote seguinte.
+## Impressora (`PLA/`)
+
+Cada pasta tem um `.stl` com as peças já viradas e arrumadas, e um `O_QUE_CONFERIR.txt`.
 
 | Lote | O que tem | Suporte |
 |---|---|---|
-| `Lote1_teste_10min` | furos e pinos de teste, em pé e deitados | não |
-| `Lote2_pecas_pequenas` | lingueta (corpo, garfo e haste), braço do servo e pino, dobradiça, eixo da garra, cantos da tampa | não |
-| `Lote3_garra_e_base_do_servo` | garra com dentes; base do servo com o trilho e a coluna da chave | **sim, "em todo lugar"** |
-| `Lote4_pes_batentes_suporte_pinos` | suporte do expansor do ESP32, 4 pés da prateleira, 5 batentes do power bank, 2 pinos da tampa | não |
-| `Lote5_carcaca_PLA_so_se_for_PLA` | 4 mesas: caixa, tampa e prateleira em metades (pule se a carcaça for de MDF) | não |
-| `Lote6_reposicao_100porcento` | peças de reserva das que quebram primeiro | não |
+| `Lote1_teste` | teste do eixo, da trava em U, da cunha e do pino | não |
+| `Lote2_pecas_pequenas` | lingueta (3 peças), braço e pino, dobradiça, eixo, travas em U | não |
+| `Lote3_garra_e_base_do_servo` | garra com dentes; base do servo com o trilho da lingueta | **sim, "em todo lugar"** |
+| `Lote4_suportes_batentes_pinos` | suporte do ESP32, trilho do semáforo, 5 batentes, 14 pinos cônicos (3 de reserva), 2 pinos de aba larga do semáforo (1 de reserva) | não |
+| `Lote5_cunhas` | 20 cunhas (4 de reserva) | não |
+| `Lote6_suporte_da_chave_3_alturas` | o mesmo suporte em 3 alturas: 1 furinho = baixo, 2 = médio, 3 = alto. **Medir a chave antes** | não |
+| `Lote7_reposicao_100porcento` | reserva das peças que quebram primeiro | não |
 | `Extra_calcos_so_se_precisar` | 12 pastilhas para baixo das orelhas do servo | não |
 
-Passo a passo da impressora (Ender-3 Pro do laboratório): [COMO_USAR_A_IMPRESSORA.md](COMO_USAR_A_IMPRESSORA.md).
+**Cura:** impressora "Creality Ender-3 Pro", PLA, camada de 0,2 mm e aderência "saia" (skirt).
 
-**Configuração do Cura** (impressora "Creality Ender-3 Pro"): PLA, camada de 0,2 mm, 3 paredes, 20% de preenchimento, aderência "saia" (skirt). Ajuste por lote:
+| Lotes | Paredes | Preenchimento | Outros |
+|---|---|---|---|
+| 1 e 4 | 3 | 20% | padrão |
+| 2, 3, 5 e 6 (fazem força) | 5 | 40% giroide (gyroid) | bico a 210 °C, ventoinha a 50%, 40 mm/s |
+| 7 | 3 | 100% | igual aos lotes 2, 3, 5 e 6 |
 
-- **Lotes 2 e 3** (peças que fazem força): 5 paredes, 40% de preenchimento "giroide" (gyroid), bico a 210 °C, ventoinha a 50% e velocidade 40 mm/s. As medidas por fora não mudam e as peças ficam bem mais fortes.
-- **Lote 5:** 4 paredes.
-- **Lote 6:** 100% de preenchimento.
+- **Pé de elefante:** se a primeira camada sair alargada, ligue no Cura a "Expansão horizontal da camada inicial" (Initial Layer Horizontal Expansion) em −0,2 mm.
 
-## Pasta `MDF_laser/`
+## Montagem
 
-| Arquivo | O que tem |
-|---|---|
-| `1_tampas_3_chapas.svg` | as 3 chapas da tampa. Cole na ordem 3, 2, 1, de baixo para cima, com os furos alinhados. |
-| `2_prateleira_e_fundo.svg` | prateleira (com o furo do cabo e o furo do servo) e fundo |
-| `3_paredes.svg` | 4 paredes. A curta 1 tem o furo do USB do power bank; a longa 2, o furo do botão. |
+1. Encaixe os 5 batentes nos rasgos do fundo.
+2. Encaixe a parede esquerda (a do furo do USB) nas abas do fundo.
+3. Deite o receptor Qi e, por cima dele, o power bank. Ligue os dois cabos.
+4. Passe o cabo USB pelo furo da prateleira. Encaixe a prateleira na parede esquerda e depois a parede direita.
+5. Encaixe a parede da frente e a de trás (a do furo do botão).
+6. Ponha as 8 cunhas das paredes com o lado fino primeiro. Aperte **com o dedo**, alternando os cantos. Martelo racha o MDF.
+7. Prenda o suporte do ESP32 (3 pinos) e a base do servo (4 pinos). Coloque o ESP32, o capacitor e o servo.
+8. Monte a chave:
+   - com um alicate, dobre os pinos OUT e GND em 90°, a uns 3 mm da placa, **para o lado sem componentes**. Segure o pé do pino com outro alicate, para não soltar a solda. O VCC não é usado: corte curto;
+   - pegue o **suporte médio** (2 furinhos), desça ao lado do trilho e deslize por baixo dele. Prenda com 2 pinos;
+   - com a lingueta recuada, desça a placa em pé nas ranhuras. A alavanca fica para cima e os componentes ficam virados para o servo.
+9. Corte o braço plástico do servo **a 13 mm do centro do eixo**, porque inteiro ele bate na chave. Monte o braço e a lingueta nesta ordem: corpo, garfo, haste, pino. Pingue a cola nos 2 pontos, sem deixar escorrer para o trilho.
+10. Ligue os fios e **teste a trava com o firmware antes de fechar**.
+11. Na bancada, empilhe as 3 chapas da tampa e passe os pés da dobradiça. Ponha as 2 cunhas por baixo, **entrando pelo lado dos furos dos dentes, com a ponta fina virada para a borda curta**. Monte a garra, o eixo (pela frente) e a trava em U.
+12. Com a garra aberta, desça a tampa nas 6 espigas e ponha as 6 cunhas.
+13. Prenda o trilho do semáforo com 2 pinos, deslize a placa pela direita e feche com o pino de aba larga. Ligue os fios.
+14. Feche a garra e escute o clique. Se não clicar, troque pelo suporte alto. Se a garra não fechar até o fim, troque pelo baixo.
 
-Cada arquivo existe em `.dxf` (em mm, camada "CORTE") e em `.svg`: use o que o laser aceitar.
-
-**Espessura:** o desenho é para MDF de **3 mm** (até 3,2). Se no laboratório só houver chapa de 6 ou 9 mm, não corte: o mecanismo depende da tampa ter 3 chapas de 3 mm. Avise para refazer os arquivos.
-
-**Escala:** confira no programa do laser. A tampa tem que medir 230 × 92 mm.
-
-**Posição da dobradiça** (não há gravação para marcar):
-- a base (14 × 37 mm) fica na mesma linha dos 4 furos dos dentes, 10 mm antes do primeiro furo;
-- ela começa a 6 mm da borda curta e a 4,5 mm da borda longa.
+**Para abrir a caixa:** tire as 6 cunhas da tampa e levante. Se alguma cunha afrouxar com o uso, empurre de novo.

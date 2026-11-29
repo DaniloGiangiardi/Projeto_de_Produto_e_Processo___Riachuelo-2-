@@ -6,6 +6,7 @@ import tagandgo_v3 as C
 import comprados_detalhados as K
 import ligacoes as L
 import chave as CH
+import caixa_encaixe as E
 from tagandgo_v2 import cubo, cil
 from tagandgo_v2 import uniao
 
@@ -39,9 +40,9 @@ hornB = [(c, loc(P(M.servo_T(m.translate([M.SX, M.SY, M.Z_BRACO_B]))), pbB)) for
 TZ_A = TZ_B = C.H + M.CAMADAS_A * M.MDF                      # as duas versões têm a tampa de 3 chapas
 comuns_det = [('Base de carga Qi HyperX', K.base_qi()), ('Power bank ELG 149 × 69 × 15', K.power_bank()), ('Receptor Qi', K.receptor_qi()), ('ESP32 no expansor', K.esp32_expansor()),
               ('Cabo USB (power bank → micro-USB do expansor)', L.cabo_usb()), ('Capacitor 1000 µF (V/G do GPIO 12)', L.capacitor())]
-so_A = [('Servo SG90', servo), ('Cabo do servo (GPIO 13)', L.servo_cabo()), ('Semáforo LED (em cima da tampa)', L.semaforo(TZ_A)), ('Fios do semáforo (26, 33, 25, GND)', L.semaforo_fios(TZ_A)),
+so_A = [('Servo SG90', servo), ('Cabo do servo (GPIO 13)', L.servo_cabo()), ('Semáforo LED (em cima da tampa)', L.semaforo(TZ_A + E.SEM_ALT)), ('Fios do semáforo (26, 33, 25, GND)', L.semaforo_fios(TZ_A + E.SEM_ALT)),
         ('Chave fim de curso', CH.A_estaticas()), ('Fios da chave (OUT 27, GND)', L.chave_a_fios())]
-so_B = [('Servo SG90', servoB), ('Cabo do servo (GPIO 13)', L.servo_cabo_B()), ('Semáforo LED (em cima da tampa)', L.semaforo(TZ_B)), ('Fios do semáforo (26, 33, 25, GND)', L.semaforo_fios(TZ_B)),
+so_B = [('Servo SG90', servoB), ('Cabo do servo (GPIO 13)', L.servo_cabo_B()), ('Semáforo LED (em cima da tampa)', L.semaforo(TZ_B + E.SEM_ALT)), ('Fios do semáforo (26, 33, 25, GND)', L.semaforo_fios(TZ_B + E.SEM_ALT)),
         ('Etiqueta de loja (casca)', K.etiqueta_loja()), ('Chave fim de curso', CH.A_estaticas()), ('Fios da chave (OUT 27, GND)', L.chave_a_fios())]
 FIOS = ('Cabo', 'Fios', 'Capacitor')
 LIBERADO = {('Cabo USB (power bank → micro-USB do expansor)', 'prateleira'), ('Cabo USB (power bank → micro-USB do expansor)', 'ESP32 no expansor'),
@@ -52,14 +53,13 @@ LIBERADO = {('Cabo USB (power bank → micro-USB do expansor)', 'prateleira'), (
 
 if __name__ == '__main__':
     erros = []
-    cantos = uniao([C.canto_tampa(x, y) for x, y in C.PARAF])
-    est_comum = {'caixa': C.caixa(), 'prateleira': C.prateleira(), 'pés': C.pes(), 'cantos': cantos}
+    est_comum = {'caixa': C.caixa(), 'prateleira': C.prateleira(), **C.travas()}
     est_comum.update({'batentes PB': C.batentes_pb(), 'suporte expansor': C.suporte_expansor()})
     est_A = dict(est_comum, **{'tampa A': C.a_tampa(), 'base mecanismo': P(M.a_base_mecanismo()), 'dobradiça': P(M.a_dobradica()),
                                  'lingueta travada': P(M.a_lingueta(0)),
                                  'lingueta solta': P(M.a_lingueta(M.ling_off(M.ANG_SOLTA)))})
     est_B = dict(est_comum, **{'prateleira': C.prateleira(True), 'tampa B': C.b_tampa(), 'base servo': P(M.b_base()), 'berço': P(M.b_berco()),
-                                 'dobradiça B': P(M.a_dobradica()), 'suporte da chave B': P(M.b_suporte_chave()),
+                                 'dobradiça B': P(M.a_dobradica()),
                                  'embreagem': uniao([m for _, m in K.embreagem_partes()[1]])})
     det = {n: uniao([m for _, m in ps]) for n, ps in comuns_det}
     det_A = dict(det, **{n: uniao([m for _, m in ps]) for n, ps in so_A})
@@ -160,8 +160,19 @@ if __name__ == '__main__':
         return {'nome': nome, 'grupo': grupo, 'mov': mov, 'cor': pecas[0][0], 'pecas': [dict(cor=c, **pack(m)) for c, m in pecas]}
 
     comum = [parte('Caixa (MDF)', 'casca', [('#c8a77a', C.caixa())]),
-             parte('Pés da prateleira', 'impressa', [('#a16207', C.pes())]), parte('Batentes do power bank (C2)', 'impressa', [('#a16207', C.batentes_pb())]),
-             parte('Suporte do expansor (C7)', 'impressa', [('#a16207', C.suporte_expansor())])] + [parte(n, 'comprada', ps) for n, ps in comuns_det] + \
+             parte('Batentes do power bank (C2)', 'impressa', [('#a16207', C.batentes_pb())]),
+             parte('Suporte do expansor (C7)', 'impressa', [('#a16207', C.suporte_expansor())]),
+             parte('Suporte do semáforo (C10)', 'impressa', [('#a16207', E.suporte_semaforo())]),
+             parte('Pinos da base do servo (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_A1]),
+             parte('Pinos do suporte do ESP32 (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_C7]),
+             parte('Pinos do semáforo (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, TZ_A)) for x, y in E.PINO_SEM[:2]] + [('#16a34a', E.pino_semaforo_posto())]),
+             parte('Suporte da chave (C13)', 'impressa', [('#a16207', P(CH.suporte()))]),
+             parte('Pinos do suporte da chave (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_CH]),
+             parte('Cunhas das paredes (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_paredes()]),
+             parte('Cunhas da tampa (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_tampa()]),
+             parte('Cunhas da dobradiça (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_dobradica()]),
+             parte('Eixo da garra (A7)', 'impressa', [('#be185d', P(M.a_eixo().translate([M.A_GX, M.A_EIXO_Y, M.A_GZ0 + M.A_EIXO_DZ])))]),
+             parte('Trava do eixo (C11)', 'impressa', [('#16a34a', E.trava_eixo_posta())])] + [parte(n, 'comprada', ps) for n, ps in comuns_det] + \
             []
     pa, ea = CH.A_pivo()
     comum_A = comum + [parte('Braço plástico do servo', 'comprada', horn, 'braco')] + [parte(n, 'comprada', ps) for n, ps in so_A] + \
@@ -186,7 +197,6 @@ if __name__ == '__main__':
                  parte('Dobradiça', 'impressa', [('#be185d', P(M.a_dobradica()))]),
                  parte('Berço da etiqueta (B3)', 'impressa', [('#f59e0b', P(M.b_berco()))]),
                  parte('Torre do servo (B1)', 'impressa', [('#ea580c', P(M.b_base()))]),
-                 parte('Suporte da chave (B6)', 'impressa', [('#a16207', P(M.b_suporte_chave()))]),
                  parte('Braço dos ímãs (B2)', 'impressa', [('#0284c7', loc(P(M.b_braco(0)[0]), pbB))], 'braco'),
                  parte('Ímãs 15 × 5 (2)', 'comprada', K.imas_local(pbB), 'braco')]
     furos0 = C.a_furos_global()[0][2][:4]

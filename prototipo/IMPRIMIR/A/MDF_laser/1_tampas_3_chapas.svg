@@ -1,6 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="299.0mm" viewBox="0 0 240 299.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="256.0mm" height="332.0mm" viewBox="0 0 256.0 332.0">
 <!-- MDF 3 mm. Só linhas de corte. -->
-<g transform="translate(5,5.0)"><title>Tampa 1 (de cima)</title><rect x="0.00" y="0.00" width="230.00" height="92.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="7.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="223.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="11.00" y="67.00" width="7.00" height="13.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="30.25" y="9.00" width="12.20" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="44.25" y="9.00" width="10.56" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="58.25" y="9.00" width="9.73" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="72.25" y="9.00" width="9.26" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="108.40" y="18.40" width="9.71" height="9.20" fill="none" stroke="#ff0000" stroke-width="0.1"/></g>
-<g transform="translate(5,103.0)"><title>Tampa 2 (meio)</title><rect x="0.00" y="0.00" width="230.00" height="92.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="7.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="223.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="11.00" y="67.00" width="7.00" height="13.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="30.25" y="9.00" width="11.44" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="44.25" y="9.00" width="10.04" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="58.25" y="9.00" width="9.32" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="72.25" y="9.00" width="8.97" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="108.40" y="18.40" width="9.53" height="9.20" fill="none" stroke="#ff0000" stroke-width="0.1"/></g>
-<g transform="translate(5,201.0)"><title>Tampa 3 (de baixo)</title><rect x="0.00" y="0.00" width="230.00" height="92.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="7.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><circle cx="223.00" cy="73.00" r="1.60" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="11.00" y="67.00" width="7.00" height="13.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="30.25" y="9.00" width="10.35" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="44.25" y="9.00" width="9.28" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="58.25" y="9.00" width="8.80" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="72.25" y="9.00" width="8.46" height="28.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="108.40" y="18.40" width="9.19" height="9.20" fill="none" stroke="#ff0000" stroke-width="0.1"/></g>
+<path d="M251.000,223.000 L5.000,223.000 L5.000,327.000 L251.000,327.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,228.800 L22.150,228.800 L22.150,232.200 L7.850,232.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M171.850,228.800 L186.150,228.800 L186.150,232.200 L171.850,232.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,228.800 L248.150,228.800 L248.150,232.200 L233.850,232.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.000,241.000 L31.000,241.000 L31.000,254.000 L24.000,254.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,279.250 L33.250,279.250 L33.250,291.750 L24.750,291.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M43.250,284.000 L55.451,284.000 L55.451,312.000 L43.250,312.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M57.250,284.000 L67.812,284.000 L67.812,312.000 L57.250,312.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M71.250,284.000 L80.984,284.000 L80.984,312.000 L71.250,312.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M85.250,284.000 L94.513,284.000 L94.513,312.000 L85.250,312.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M121.400,302.600 L121.400,293.400 L131.112,293.400 L131.112,302.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,304.250 L33.250,304.250 L33.250,316.750 L24.750,316.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,317.800 L22.150,317.800 L22.150,321.200 L7.850,321.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M152.850,317.800 L167.150,317.800 L167.150,321.200 L152.850,321.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,317.800 L248.150,317.800 L248.150,321.200 L233.850,321.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M251.000,114.000 L5.000,114.000 L5.000,218.000 L251.000,218.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,119.800 L22.150,119.800 L22.150,123.200 L7.850,123.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M171.850,119.800 L186.150,119.800 L186.150,123.200 L171.850,123.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,119.800 L248.150,119.800 L248.150,123.200 L233.850,123.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.000,132.000 L31.000,132.000 L31.000,145.000 L24.000,145.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,170.250 L33.250,170.250 L33.250,182.750 L24.750,182.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M43.250,175.000 L54.690,175.000 L54.690,203.000 L43.250,203.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M57.250,175.000 L67.290,175.000 L67.290,203.000 L57.250,203.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M71.250,175.000 L80.566,175.000 L80.566,203.000 L71.250,203.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M85.250,175.000 L94.223,175.000 L94.223,203.000 L85.250,203.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M121.400,193.600 L121.400,184.400 L130.935,184.400 L130.935,193.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,195.250 L33.250,195.250 L33.250,207.750 L24.750,207.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,208.800 L22.150,208.800 L22.150,212.200 L7.850,212.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M152.850,208.800 L167.150,208.800 L167.150,212.200 L152.850,212.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,208.800 L248.150,208.800 L248.150,212.200 L233.850,212.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M251.000,5.000 L5.000,5.000 L5.000,109.000 L251.000,109.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,10.800 L22.150,10.800 L22.150,14.200 L7.850,14.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M171.850,10.800 L186.150,10.800 L186.150,14.200 L171.850,14.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,10.800 L248.150,10.800 L248.150,14.200 L233.850,14.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.000,23.000 L31.000,23.000 L31.000,36.000 L24.000,36.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,61.250 L33.250,61.250 L33.250,73.750 L24.750,73.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M43.250,66.000 L53.596,66.000 L53.596,94.000 L43.250,94.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M57.250,66.000 L66.530,66.000 L66.530,94.000 L57.250,94.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M71.250,66.000 L80.053,66.000 L80.053,94.000 L71.250,94.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M85.250,66.000 L93.710,66.000 L93.710,94.000 L85.250,94.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M121.400,84.600 L121.400,75.400 L130.588,75.400 L130.588,84.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M24.750,86.250 L33.250,86.250 L33.250,98.750 L24.750,98.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M7.850,99.800 L22.150,99.800 L22.150,103.200 L7.850,103.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M152.850,99.800 L167.150,99.800 L167.150,103.200 L152.850,103.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M233.850,99.800 L248.150,99.800 L248.150,103.200 L233.850,103.200 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="44.000" cy="265.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="80.000" cy="265.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="95.200" cy="247.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="44.000" cy="156.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="80.000" cy="156.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="95.200" cy="138.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="44.000" cy="47.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="80.000" cy="47.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="95.200" cy="29.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
 </svg>

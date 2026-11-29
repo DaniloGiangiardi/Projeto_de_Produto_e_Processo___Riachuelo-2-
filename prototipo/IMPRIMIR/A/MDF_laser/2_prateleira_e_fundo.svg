@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="234mm" height="189.0mm" viewBox="0 0 234 189.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="240.0mm" height="199.0mm" viewBox="0 0 240.0 199.0">
 <!-- MDF 3 mm. Só linhas de corte. -->
-<g transform="translate(5,5.0)"><title>Prateleira (fica sobre os pés)</title><rect x="0.30" y="0.30" width="223.40" height="85.40" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="6.00" y="24.00" width="28.00" height="34.00" fill="none" stroke="#ff0000" stroke-width="0.1"/><rect x="85.80" y="15.50" width="14.40" height="24.70" fill="none" stroke="#ff0000" stroke-width="0.1"/></g>
-<g transform="translate(5,97.0)"><title>Fundo</title><rect x="0.30" y="0.30" width="223.40" height="85.40" fill="none" stroke="#ff0000" stroke-width="0.1"/></g>
+<path d="M42.000,190.700 L113.000,190.700 L113.000,194.000 L127.000,194.000 L127.000,190.700 L198.000,190.700 L198.000,194.000 L212.000,194.000 L212.000,190.700 L231.700,190.700 L231.700,176.000 L235.000,176.000 L235.000,162.000 L231.700,162.000 L231.700,134.000 L235.000,134.000 L235.000,120.000 L231.700,120.000 L231.700,105.300 L212.000,105.300 L212.000,102.000 L198.000,102.000 L198.000,105.300 L127.000,105.300 L127.000,102.000 L113.000,102.000 L113.000,105.300 L42.000,105.300 L42.000,102.000 L28.000,102.000 L28.000,105.300 L8.300,105.300 L8.300,120.000 L5.000,120.000 L5.000,134.000 L8.300,134.000 L8.300,162.000 L5.000,162.000 L5.000,176.000 L8.300,176.000 L8.300,190.700 L28.000,190.700 L28.000,194.000 L42.000,194.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M14.000,133.000 L42.000,133.000 L42.000,167.000 L14.000,167.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M93.800,175.500 L93.800,150.800 L108.200,150.800 L108.200,175.500 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M42.000,93.700 L198.000,93.700 L198.000,97.000 L212.000,97.000 L212.000,93.700 L231.700,93.700 L231.700,79.000 L235.000,79.000 L235.000,65.000 L231.700,65.000 L231.700,37.000 L235.000,37.000 L235.000,23.000 L231.700,23.000 L231.700,8.300 L212.000,8.300 L212.000,5.000 L198.000,5.000 L198.000,8.300 L42.000,8.300 L42.000,5.000 L28.000,5.000 L28.000,8.300 L8.300,8.300 L8.300,23.000 L5.000,23.000 L5.000,37.000 L8.300,37.000 L8.300,65.000 L5.000,65.000 L5.000,79.000 L8.300,79.000 L8.300,93.700 L28.000,93.700 L28.000,97.000 L42.000,97.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M198.350,15.850 L201.150,15.850 L201.150,22.150 L198.350,22.150 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M198.350,63.850 L201.150,63.850 L201.150,70.150 L198.350,70.150 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M44.850,69.350 L47.650,69.350 L47.650,75.650 L44.850,75.650 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M134.850,79.350 L141.150,79.350 L141.150,82.150 L134.850,82.150 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M174.850,82.150 L174.850,79.350 L181.150,79.350 L181.150,82.150 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="101.000" cy="140.800" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="129.000" cy="158.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="120.000" cy="131.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="87.000" cy="163.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="173.000" cy="181.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="213.000" cy="181.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="216.000" cy="114.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="130.000" cy="180.200" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="130.000" cy="169.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
 </svg>

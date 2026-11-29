@@ -25,8 +25,6 @@ DX, DY = -9.0, 194.0
 POS_ESP = (150.0, 16.0, 150.0 + M.EXP[0] + 1, 16.0 + M.EXP[1] + 1)
 POS_SEM = (18.0, 60.0)                      # semáforo embaixo da tampa (canto)
 QR = (122.0, 54.0, 30.0)                    # QR na tampa (x, y, lado)
-PARAF = [(4.0, 70.0), (LX - 4.0, 70.0)]
-PES = [(2, 2), (2, 72), (106, 1), (180, 1)]  # pés da prateleira (12 x 12), fora do power bank e do plugue
 FURO_CABO = (6.0, 24.0, 34.0, 58.0)
 # Base HyperX ChargePlay: pílula de 215 x 91 com 2 áreas de carga e um ressalto no meio (por onde entra o cabo).
 # A caixa fica ATRAVESSADA sobre UMA área de carga, com o receptor Qi no centro do power bank em cima da bobina.
@@ -50,10 +48,9 @@ FURO_BOTAO = (POS_PB[0] + 29.0, POS_PB[0] + 39.5, 5.0, 12.0)   # parede longa de
 
 
 def caixa():
-    u = FURO_USB
-    b = FURO_BOTAO
-    return (cubo(-MDF, -MDF, -MDF, LX + MDF, LY + MDF, H) - cubo(0, 0, 0, LX, LY, H + 1) - cubo(-MDF - 1, u[0], u[2], 0.5, u[1], u[3])
-            - cubo(b[0], LY - 0.5, b[2], b[1], LY + MDF + 1, b[3]))
+    """As 4 paredes e o fundo, encaixados (as espigas e os rasgos estão em caixa_encaixe.py)."""
+    import caixa_encaixe as E
+    return uniao([c.solido() for c in E.paredes() + [E.fundo()]])
 
 
 def furo_servo_B():
@@ -72,23 +69,27 @@ def furo_servo_A():
 
 
 def prateleira(furo_b=False):
-    p = cubo(0.3, 0.3, Z_PRAT, LX - 0.3, LY - 0.3, ZS)          # 0,3 mm de folga em cada lado
-    p = p - cubo(FURO_CABO[0], FURO_CABO[1], Z_PRAT - 1, FURO_CABO[2], FURO_CABO[3], ZS + 1)
-    fa = furo_servo_A()
-    p = p - cubo(fa[0], fa[1], Z_PRAT - 1, fa[2], fa[3], ZS + 1)
-    if furo_b:
-        f = furo_servo_B()
-        p = p - cubo(f[0], f[1], Z_PRAT - 1, f[2], f[3], ZS + 1)
-    return p
+    import caixa_encaixe as E
+    return E.prateleira(furo_b).solido()
 
 
 BATENTES_PB = [(POS_PB[0] - 3.0, 16.5, 'x'), (POS_PB[2] + 0.5, 22.0, 'x'), (POS_PB[2] + 0.5, 70.0, 'x'),
                (125.0, POS_PB[1] - 3.0, 'y'), (165.0, POS_PB[1] - 3.0, 'y')]
 
 
+BAT_H = Z_PRAT - 0.4                        # vai até quase a prateleira: preso entre o fundo e ela, sem cola
+
+
 def batente_pb(x, y, eixo):
-    """C2: calço de 2,5 x 10 x 8 colado no fundo, encostado no power bank para ele não escorregar."""
-    return cubo(x, y, 0, x + 2.5, y + 10, 8) if eixo == 'x' else cubo(x, y, 0, x + 10, y + 2.5, 8)
+    """C2: placa em T de 2,5 mm. O pé (6 mm) entra num rasgo do fundo e a prateleira não deixa subir."""
+    if eixo == 'x':
+        return cubo(x, y, 0, x + 2.5, y + 10, BAT_H) + cubo(x, y + 2, -2.8, x + 2.5, y + 8, 0.1)
+    return cubo(x, y, 0, x + 10, y + 2.5, BAT_H) + cubo(x + 2, y, -2.8, x + 8, y + 2.5, 0.1)
+
+
+def batente_rasgo(x, y, eixo):
+    f = 0.15
+    return (x - f, y + 2 - f, x + 2.5 + f, y + 8 + f) if eixo == 'x' else (x + 2 - f, y - f, x + 8 + f, y + 2.5 + f)
 
 
 def batentes_pb():
@@ -96,7 +97,7 @@ def batentes_pb():
 
 
 def suporte_expansor():
-    """C7: moldura colada na prateleira. A placa do expansor apoia na borda (2 mm acima da prateleira, livre das soldas)
+    """C7: moldura presa na prateleira com 3 pinos C9. A placa do expansor apoia na borda (2 mm acima da prateleira, livre das soldas)
     e fica presa pelas paredes baixas. O lado dos conectores fica aberto. Sem parafuso."""
     x0, y0 = POS_ESP[0] + 0.5, POS_ESP[1] + 0.5
     L, W = M.EXP
@@ -104,15 +105,15 @@ def suporte_expansor():
     f, p = 0.3, 1.2
     anel = cubo(x0 + 1.5, y0 - f - p, ZS, x1 + f + p, y1 + f + p, ZS + 2.0) - cubo(x0 + 4.0, y0 + 3.0, ZS - 1, x1 - 3.0, y1 - 3.0, ZS + 3)
     paredes = cubo(x0 + 1.5, y0 - f - p, ZS + 2.0, x1 + f + p, y1 + f + p, ZS + 4.5) - cubo(x0 - 5, y0 - f, ZS + 1, x1 + f, y1 + f, ZS + 6)
-    return anel + paredes
-
-
-def pes():
-    return uniao([cubo(x, y, 0, x + 12, y + 12, Z_PRAT) for x, y in PES])
-
-
-def pe_unico():
-    return cubo(0, 0, 0, 12, 12, Z_PRAT)
+    import caixa_encaixe as E
+    m = anel + paredes
+    for px, py in E.PINO_C7:
+        m = m + (cubo(px - 5.5, py - 5.5, ZS, px + 5.5, y0 - f, ZS + 2) if py < y0 else cubo(px - 5.5, y1 + f, ZS, px + 5.5, py + 5.5, ZS + 2))
+    for ya, yb in ((y0 - 1.5, y0 + 4.5), (y1 - 4.5, y1 + 1.5)):            # 2 cantos: a placa não escorrega para o lado aberto
+        m = m + cubo(x0 - 1.5, ya, ZS, x0 + 4.2, yb, ZS + 2) + cubo(x0 - 1.5, ya, ZS + 1.9, x0 - 0.3, yb, ZS + 4.5)
+    for px, py in E.PINO_C7:
+        m = m - cil(px, py, ZS - 1, ZS + 3, E.D_PLAST)
+    return m
 
 
 SEM_FUROS = [(POS_SEM[0] + 3.5, POS_SEM[1] + 10.5), (POS_SEM[0] + 52.5, POS_SEM[1] + 10.5)]
@@ -123,10 +124,6 @@ def janela_leds(z0, z1):
     """Semáforo parafusado em cima da tampa (2 furos M3) + rasgo para os 4 fios descerem."""
     r = SEM_RASGO
     return cubo(r[0], r[1], z0, r[2], r[3], z1)          # o semáforo é colado com cola quente; só o rasgo dos fios
-
-
-def furos_tampa(z0, z1):
-    return uniao([cil(x, y, z0, z1, 3.2) for x, y in PARAF])
 
 
 def a_furos_global():
@@ -145,20 +142,34 @@ def a_furos_global():
 
 
 def a_tampa():
-    t = uniao([cubo(-MDF, -MDF, H + k * MDF, LX + MDF, LY + MDF, H + (k + 1) * MDF) for k in range(M.CAMADAS_A)])
-    for z0, z1, rs, (px, py) in a_furos_global():
-        for x0, y0, x1, y1 in rs:
-            t = t - cubo(x0, y0, z0 - 0.01, x1, y1, z1 + 0.01)
-    return t - janela_leds(H - 1, H + 20) - furos_tampa(H - 1, H + 20)
+    import caixa_encaixe as E
+    return uniao([c.solido() for c in E.tampas()])
 
 
 def b_tampa():
-    t = uniao([cubo(-MDF, -MDF, H + k * MDF, LX + MDF, LY + MDF, H + (k + 1) * MDF) for k in range(M.CAMADAS_A)])
-    return t - P(M.b_tampa_cortes()) - janela_leds(H - 1, H + 20) - furos_tampa(H - 1, H + 20)
+    import caixa_encaixe as E
+    from manifold3d import Manifold
+    t = Manifold.extrude(E.base_tampa(), M.CAMADAS_A * MDF).translate([0, 0, H])
+    return t - P(M.b_tampa_cortes())
 
 
-def canto_tampa(x, y):
-    return cubo(x - 4, y - 6, H - 10, x + 4, y + 6, H) - cil(x, y, H - 9, H + 1, 3.0)   # pino impresso da tampa (C5): justo
+def travas():
+    """Peças soltas que prendem tudo: cunhas C8, pinos C9 e C14, trava C11, suporte do semáforo C10 e suporte da chave C13."""
+    import caixa_encaixe as E
+    tz = H + M.CAMADAS_A * MDF
+    d = {f'cunha da parede {i + 1}': c for i, c in enumerate(E.cunhas_paredes())}
+    d.update({f'cunha da tampa {i + 1}': c for i, c in enumerate(E.cunhas_tampa())})
+    d.update({f'cunha da dobradiça {i + 1}': c for i, c in enumerate(E.cunhas_dobradica())})
+    d.update({f'pino da base {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_A1)})
+    d.update({f'pino do ESP32 {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_C7)})
+    d.update({f'pino do semáforo {i + 1}': E.pino_posto(x, y, tz) for i, (x, y) in enumerate(E.PINO_SEM[:2])})
+    d['pino do semáforo 3'] = E.pino_semaforo_posto()
+    d.update({f'pino da chave {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_CH)})
+    d['suporte do semáforo'] = E.suporte_semaforo()
+    d['trava do eixo'] = E.trava_eixo_posta()
+    import chave as K
+    d['suporte da chave'] = P(K.suporte())
+    return d
 
 
 def comprados():
@@ -177,7 +188,7 @@ def checar():
 
     def v(a, b):
         return (a ^ b).volume()
-    comuns = {'caixa': caixa(), 'prateleira': prateleira(), 'pés': pes()}
+    comuns = {'caixa': caixa(), 'prateleira': prateleira()}
     for n, _g, _c, m in comprados():
         comuns[n] = m
     # comprados x estrutura
@@ -188,8 +199,7 @@ def checar():
                 erros.append(f'parado: {nomes[i]} x {nomes[j]}')
     # ---- A
     fa = dict(comuns)
-    fa.update({'tampa A': a_tampa(), 'dobradiça': P(M.a_dobradica()), 'base mecanismo': P(M.a_base_mecanismo()),
-               'cantos': uniao([canto_tampa(x, y) for x, y in PARAF])})
+    fa.update({'tampa A': a_tampa(), 'dobradiça': P(M.a_dobradica()), 'base mecanismo': P(M.a_base_mecanismo())})
     servo = P(M.servo_modelo(M.Z_ORELHA - 15.6))
     for n, m in fa.items():
         if n != 'base mecanismo' and v(servo, m) > 0.05:
@@ -217,8 +227,7 @@ def checar():
     # ---- B
     fb = dict(comuns)
     fb['prateleira'] = prateleira(True)
-    fb.update({'tampa B': b_tampa(), 'dobradiça': P(M.a_dobradica()), 'torre do servo': P(M.b_base()), 'berço da etiqueta': P(M.b_berco()),
-               'suporte da chave': P(M.b_suporte_chave()), 'cantos': uniao([canto_tampa(x, y) for x, y in PARAF])})
+    fb.update({'tampa B': b_tampa(), 'dobradiça': P(M.a_dobradica()), 'torre do servo': P(M.b_base()), 'berço da etiqueta': P(M.b_berco())})
     ks = list(fb)
     for i in range(len(ks)):
         for j in range(i + 1, len(ks)):
@@ -240,70 +249,6 @@ def checar():
     return erros
 
 
-def svgs():
-    cut = 'fill="none" stroke="#ff0000" stroke-width="0.1"'
-    eng = 'fill="none" stroke="#000000" stroke-width="0.3"'
-    txt = 'font-family="Arial" fill="#000000"'
-    o = MDF
-    EX, EY = LX + 2 * MDF, LY + 2 * MDF
-
-    def r(x, y, w, h, s, oo=o):
-        return f'<rect x="{x + oo:.2f}" y="{y + oo:.2f}" width="{w:.2f}" height="{h:.2f}" {s}/>'
-
-    def c(x, y, d, s):
-        return f'<circle cx="{x + o:.2f}" cy="{y + o:.2f}" r="{d / 2:.2f}" {s}/>'
-    sr = SEM_RASGO
-    base = [r(-o, -o, EX, EY, cut)] + [c(x, y, 3.2, cut) for x, y in PARAF] + \
-        [r(sr[0], sr[1], sr[2] - sr[0], sr[3] - sr[1], cut), r(POS_SEM[0], POS_SEM[1], M.SEMAFORO[0], M.SEMAFORO[1], eng)]
-    qr = [r(QR[0], QR[1], QR[2], QR[2], eng), f'<text x="{QR[0] + QR[2] / 2 + o}" y="{QR[1] - 2 + o}" font-size="4" text-anchor="middle" {txt}>QR aqui</text>']
-    paredes = [('Prateleira (fica sobre os pés)', LX, LY, [r(0.3, 0.3, LX - 0.6, LY - 0.6, cut, 0), r(FURO_CABO[0], FURO_CABO[1], FURO_CABO[2] - FURO_CABO[0], FURO_CABO[3] - FURO_CABO[1], cut, 0), r(furo_servo_A()[0], furo_servo_A()[1], furo_servo_A()[2] - furo_servo_A()[0], furo_servo_A()[3] - furo_servo_A()[1], cut, 0)]),
-               ('Fundo', LX, LY, [r(0.3, 0.3, LX - 0.6, LY - 0.6, cut, 0)]),
-               ('Parede longa 1', EX, H + MDF, [r(0, 0, EX, H + MDF, cut, 0)]),
-               ('Parede longa 2', EX, H + MDF, [r(0, 0, EX, H + MDF, cut, 0), r(FURO_BOTAO[0] + MDF, H - FURO_BOTAO[3], FURO_BOTAO[1] - FURO_BOTAO[0], FURO_BOTAO[3] - FURO_BOTAO[2], cut, 0)]),
-               ('Parede curta 1', LY, H + MDF, [r(0, 0, LY, H + MDF, cut, 0), r(FURO_USB[0], H - FURO_USB[3], FURO_USB[1] - FURO_USB[0], FURO_USB[3] - FURO_USB[2], cut, 0)]),
-               ('Parede curta 2', LY, H + MDF, [r(0, 0, LY, H + MDF, cut, 0)])]
-
-    def escreve(nome, tampas):
-        W = 430
-        x, y, lin, out = 5, 5, 0, []
-        for n, w, h, els in tampas + paredes:
-            if x + w > W:
-                x, y, lin = 5, y + lin + 12, 0
-            out.append(f'<g transform="translate({x},{y})"><title>{n}</title>{"".join(els)}'
-                       f'<text x="{w / 2}" y="{h + 6}" font-size="4" text-anchor="middle" fill="#0000ff">{n}</text></g>')
-            x += w + 8
-            lin = max(lin, h)
-        Ht = y + lin + 12
-        s = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{Ht}mm" viewBox="0 0 {W} {Ht}">\n'
-             '<!-- MDF 3 mm. Vermelho = cortar. Preto = gravar. Azul = legenda (apagar antes do laser). '
-             'O fundo e a prateleira ficam DENTRO das paredes; as paredes curtas ficam entre as longas. -->\n' + '\n'.join(out) + '\n</svg>')
-        open(os.path.join(AQUI, 'mdf', nome), 'w', encoding='utf-8').write(s)
-    tA = []
-    for k, (z0, z1, rs, (px, py)) in enumerate(a_furos_global()):
-        els = base + [r(x0, y0, x1 - x0, y1 - y0, cut) for x0, y0, x1, y1 in rs]
-        if k == 0:
-            hx, hy, _ = P_pt(M.A_GX, M.A_EIXO_Y, 0)
-            els += qr + [r(hx - 7, hy - 18.5, 14, 37, eng), f'<text x="{hx + o}" y="{hy - 20 + o}" font-size="3.5" text-anchor="middle" {txt}>dobradiça</text>']
-        tA.append((['Tampa 1 (de cima)', 'Tampa 2 (meio)', 'Tampa 3 (de baixo)'][k], EX, EY, els))
-    escreve('caixa_v3_A.svg', tA)
-    tB = []
-    for k, (z0, z1, cs) in enumerate(M.b_cortes_por_camada()):
-        els = list(base)
-        for tipo, x0, y0, x1, y1 in cs:
-            xa, ya, _ = P_pt(x0, y0, 0)
-            xb, yb, _ = P_pt(x1, y1, 0)
-            gx0, gy0, gx1, gy1 = min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb)
-            rx = f' rx="{(gx1 - gx0) / 2:.2f}"' if tipo == 'lapis' else ''
-            els.append(f'<rect x="{gx0 + o:.2f}" y="{gy0 + o:.2f}" width="{gx1 - gx0:.2f}" height="{gy1 - gy0:.2f}"{rx} {cut}/>')
-        if k == 0:
-            hx, hy, _ = P_pt(M.A_GX, M.A_EIXO_Y, 0)
-            els += qr + [r(hx - 7, hy - 18.5, 14, 37, eng), f'<text x="{hx + o}" y="{hy - 20 + o}" font-size="3.5" text-anchor="middle" {txt}>dobradiça</text>']
-        tB.append((['Tampa 1 (de cima)', 'Tampa 2 (meio)', 'Tampa 3 (de baixo)'][k], EX, EY, els))
-    fb_ = furo_servo_B()
-    paredes[0] = ('Prateleira (fica sobre os pés)', LX, LY, paredes[0][3] + [r(fb_[0], fb_[1], fb_[2] - fb_[0], fb_[3] - fb_[1], cut, 0)])
-    escreve('caixa_v3_B.svg', tB)
-
-
 def salvar(m, nome):
     k = m.to_mesh()
     t = trimesh.Trimesh(vertices=np.asarray(k.vert_properties)[:, :3], faces=np.asarray(k.tri_verts))
@@ -317,7 +262,7 @@ def salvar(m, nome):
 
 if __name__ == '__main__':
     print(f'Caixa interna {LX:.0f} x {LY:.0f} x {H:.1f}; externa {LX + 2 * MDF:.0f} x {LY + 2 * MDF:.0f} x {H + MDF:.1f} (+ tampa A {M.CAMADAS_A * MDF:.0f} / B {MDF:.0f})')
-    print(f'Prateleira de MDF a {Z_PRAT:.0f}-{ZS:.0f} mm, sobre 4 pés; power bank embaixo')
+    print(f'Prateleira de MDF a {Z_PRAT:.0f}-{ZS:.0f} mm, presa nas 4 paredes; power bank embaixo')
     erros = checar()
     print('Checagem de colisões:', 'nenhuma' if not erros else '')
     for e in erros:
@@ -329,16 +274,22 @@ if __name__ == '__main__':
               'A5_dobradica', 'A7_eixo_garra', 'B1_torre_servo', 'B2_braco_imas', 'B3_berco_etiqueta',
               'B4_garra_pino', 'B5_teste_encaixe_etiqueta', 'B6_suporte_chave', 'B7_tampinha_pino', 'C1_calcos_servo']:
         shutil.copy(os.path.join(AQUI, 'stl_v2', n + '.stl'), os.path.join(AQUI, 'stl_v3', n + '.stl'))
-    salvar(uniao([pe_unico().translate([k * 15, 0, 0]) for k in range(4)]), 'C4_pes_prateleira_x4')
-    salvar(uniao([batente_pb(k * 14, 0, 'x') for k in range(5)]), 'C2_batentes_x5')
+    import caixa_encaixe as E
+    salvar(uniao([batente_pb(0, 0, 'x').rotate([0, 90, 0]).translate([0, k * 14, 0]) for k in range(5)]), 'C2_batentes_x5')   # deitados
     salvar(suporte_expansor(), 'C7_suporte_expansor')
-    teste = cubo(0, 0, 0, 56, 14, 4) - cil(6, 7, -1, 6, 3.6) - cil(15, 7, -1, 6, 3.2) - cil(24, 7, -1, 6, 3.0) + cil(33, 7, 4, 14, 3.2) + cil(41, 7, 4, 14, 3.0)
-    parede = cubo(46, 0, 0, 56, 14, 14) - cil_x(4.5, 9, 45, 57, 3.6) - cil_x(10.5, 9, 45, 57, 3.2)     # furos deitados, como na garra e na dobradiça
-    teste = teste + parede + (cil_x(0, 1.35, 0, 12, 3.2) - cubo(-1, -5, -5, 13, 5, 0)).translate([2, 20, 0])     # pino de 3,2 deitado, como o eixo A7
-    salvar(teste, 'T1_teste_de_folga')
-    salvar(uniao([(cil(k * 10, 0, 0, 1.5, 6.0) + cil(k * 10, 0, 1.5, 1.5 + 3 * MDF + 8, 3.0)) for k in range(2)]), 'C5_pinos_tampa_x2')
-    salvar(uniao([canto_tampa(4, 70).translate([-4 + k * 10, -64, -(H - 10)]) for k in range(2)]), 'C3_cantos_tampa_x2')
-    svgs()
+    salvar(uniao([E.cunha().translate([(k % 5) * 25, (k // 5) * 11, 0]) for k in range(20)]), 'C8_cunhas_x20')       # 16 + 4 de reserva
+    salvar(uniao([E.pino_conico().translate([(k % 6) * 13, (k // 6) * 13, 0]) for k in range(14)]), 'C9_pinos_x14')  # 11 + 3 de reserva
+    salvar(E.suporte_semaforo(), 'C10_suporte_semaforo')
+    salvar(uniao([E.trava_eixo().translate([k * 12, 0, 0]) for k in range(2)]), 'C11_travas_eixo_x2')
+    import chave as K
+    for zb, nome in zip(K.ALTURAS, ('C13a_suporte_chave_baixo', 'C13b_suporte_chave_medio', 'C13c_suporte_chave_alto')):
+        salvar(K.suporte(zb), nome)
+    salvar(uniao([E.pino_semaforo().translate([k * 17, 0, 0]) for k in range(2)]), 'C14_pinos_semaforo_x2')
+    # teste: furo deitado do eixo, eixo curto com a trava, cunha e pino (a cunha e o pino entram nas peças do teste do laser)
+    bloco_t = cubo(0, 0, 0, 10, 16, 12) - cil_x(8, 6, -1, 11, 3.6) + cubo(9.9, 0, 0, 24, 16, 2) - cil(17, 8, -1, 3, E.D_PLAST)
+    eixo_t = cil_x(0, 0, 0, 16, 3.2) - cubo(12, 1.0, -5, 13.9, 5, 5) - cubo(12, -5, -5, 13.9, -1.0, 5) - cubo(-1, -5, -5, 20, 5, -1.35)
+    salvar(uniao([bloco_t, eixo_t.translate([0, 24, 1.35]), E.trava_eixo().translate([30, 25, 0]), E.cunha().translate([0, 36, 0]),
+                  E.pino_conico().translate([34, 8, 0])]), 'T1_teste_de_folga')
 
     def pack(m):
         k = m.to_mesh()
@@ -348,7 +299,7 @@ if __name__ == '__main__':
     def loc(m, piv):
         return m.translate([-piv[0], -piv[1], -piv[2]])
     comuns = [('Caixa (MDF)', 'casca', '#c8a77a', caixa(), None), ('Prateleira (MDF)', 'casca', '#b08d5e', prateleira(), None),
-              ('Pés da prateleira', 'impressa', '#a16207', pes(), None)] + [(n, g, c, m, None) for n, g, c, m in comprados()] + \
+              ] + [(n, g, c, m, None) for n, g, c, m in comprados()] + \
              [('Servo SG90', 'comprada', '#1d4ed8', P(M.servo_modelo(M.Z_ORELHA - 15.6)), None)]
     pb = P_pt(M.SX, M.SY, M.Z_BRACO)
     pg = P_pt(M.A_GX, M.A_EIXO_Y, M.A_GZ0 + M.A_EIXO_DZ)

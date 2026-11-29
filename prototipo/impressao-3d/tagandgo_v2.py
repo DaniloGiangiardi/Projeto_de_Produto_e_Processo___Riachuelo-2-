@@ -130,8 +130,8 @@ DENTE_H = CAMADAS_A * MDF + 3.0           # dente atravessa as 3 chapas
 FOLGA_PANO = 1.75
 HOOK = (A_GX, SY + 16.0)                  # gancho (x, y)
 HOOK_U = HOOK[1] - A_EIXO_Y
-Z_LING = (45.3, 47.7)                     # altura da lingueta (1 mm acima: a alavanca da chave passa embaixo)
-Z_ENTALHE = (43.3, 49.6)                  # a lingueta (45,3 a 47,7) entra sem pano (garra 1,5 mais baixa) e com até 2 mm de pano a mais
+Z_LING = (45.3, 48.1)                     # topo a 0,4 da tampa: puxando a garra, a lingueta apoia na TAMPA antes de o garfo (0,9) bater no trilho
+Z_ENTALHE = (43.3, 50.8)                  # a lingueta entra sem pano (garra 1,5 mais baixa), com tampa até 0,9 mm mais fina e com até 2 mm de pano a mais
 Z_GANCHO_BAIXO = 39.7                     # degrau de 3,6 mm embaixo do entalhe: é ele que segura quando puxam a garra
 GANCHO_X = 4.0                            # meia largura do gancho (8 mm)
 ENTALHE_FUNDO = 2.5
@@ -210,7 +210,12 @@ def furos_tampa():
     return uniao([cil(x, y, H - 1, H + 20, 3.2) for x, y in PARAF_TAMPA])
 
 
+PES_DOB_X = [(A_GX - 18.5, A_GX - 6.5), (A_GX + 6.5, A_GX + 18.5)]   # pés da dobradiça, embaixo de cada orelha
+PES_DOB_Y = (A_EIXO_Y - 2.0, A_EIXO_Y + 6.0)
+
+
 def a_dobradica():
+    """A5: dobradiça com 2 pés que atravessam a tampa; uma cunha C8 embaixo da tampa trava cada pé. Imprime de lado."""
     z = A_TZ
     ez = A_GZ0 + A_EIXO_DZ
     base = cubo(A_GX - 18.5, A_EIXO_Y - 8, z, A_GX + 18.5, A_EIXO_Y + 6, z + 2)
@@ -220,32 +225,49 @@ def a_dobradica():
     d = d - cil_x(A_EIXO_Y, ez, A_GX - 30, A_GX + 30, 3.6)
     d = d - cubo(A_GX - 30, A_EIXO_Y - 20, z - 10, A_GX + 30, A_EIXO_Y + 20, z)
     d = d - cubo(A_GX - 14.45, A_EIXO_Y - 9, z + 0.8, A_GX + 14.45, A_EIXO_Y + 9, z + 3)
+    for a, b in PES_DOB_X:
+        pe = cubo(a, PES_DOB_Y[0], H - 9.8, b, PES_DOB_Y[1], z + 0.1)
+        # furo da cunha com o fundo inclinado igual à cunha (0,14 mm por mm): apoia na face inteira
+        xm, y0, y1 = (a + b) / 2, PES_DOB_Y[0] - 1, PES_DOB_Y[1] + 1
+        h0, h1 = 4.59 + 0.14 * (y0 - sum(PES_DOB_Y) / 2), 4.59 + 0.14 * (y1 - sum(PES_DOB_Y) / 2)
+        furo = Manifold.batch_hull([cubo(xm - 3.0, y0, H - h0, xm + 3.0, y0 + 0.001, H + 1.0), cubo(xm - 3.0, y1 - 0.001, H - h1, xm + 3.0, y1, H + 1.0)])
+        d = d + (pe - furo)
     return d
 
 
+def a_eixo():
+    """A7: eixo da garra. Cabeça do lado da frente; na outra ponta, um rebaixo onde cai a trava C11 (sem cola)."""
+    e = cil_x(0, 0, -22.4, 18.5, 3.2) + cil_x(0, 0, 18.3, 20.3, 6.0)
+    e = e - cubo(-20.3, 1.0, -5, -18.4, 5, 5) - cubo(-20.3, -5, -5, -18.4, -1.0, 5)     # rebaixo: sobram 2 mm de largura
+    return e - cubo(-30, -5, -5, 30, 5, -1.35)                                        # face plana: imprime deitado
+
+
 def a_base_mecanismo():
-    """Berço do servo + pilares + trilho da lingueta. Uma peça só, colada no fundo."""
+    """Berço do servo + pilares + trilho da lingueta. Uma peça só, presa na prateleira com 4 pinos C9."""
     m = berco_servo(SX - 20, SX + 21, SY - 9, SY + 23)
     lx0, lx1 = HOOK[0] - GANCHO_X - 32, HOOK[0] - GANCHO_X - 0.5     # o trilho termina 0,5 antes da face do gancho
     ly0, ly1 = HOOK[1] - 3, HOOK[1] + 3
     p1 = cubo(SX - 18, SY + 10, 0, SX - 12, SY + 22, 43.0)
     p2 = cubo(SX - 2, SY + 19.5, 0, SX + 2, SY + 22, 43.0)
     p3 = cubo(lx1 - 8.0, SY + 19.5, 0, lx1 - 4.5, SY + 22, 43.0)
-    import chave as _ch
-    sup = _ch.A_suporte_modulo()                                    # suporte da chave fim de curso
-    xo, yo, _ = _ch.A_origem()
-    ponte = cubo(xo - 6, SY + 22, 0, xo + 6, yo + 14, 2)                # liga a coluna da chave na base (uma peça só)
     chao = cubo(SX - 20, SY + 10, 43.0, lx1 - 0.5, SY + 22, 45.1)
     chao = chao - cubo(PINO_X_TRAVA - 2.6 - CURSO - 0.6, ly0 + 0.6, 42, PINO_X_TRAVA + 1.4 + 0.6, ly1 - 0.6, 46)
     paredes = cubo(SX - 20, SY + 10, 45.1, lx1 - 0.5, ly0 - 0.4, 47.9) + cubo(SX - 20, ly1 + 0.4, 45.1, lx1 - 0.5, SY + 22, 47.9)
-    return uniao([m, p1, p2, p3, chao, paredes, ponte, sup])
+    import caixa_encaixe as _ce
+    m = m - cubo(166.8, SY + 11.9, -1, SX + 30, SY + 30, 3)           # espaço do suporte da chave (C13, peça separada)
+    tudo = uniao([m, p1, p2, p3, chao, paredes, cubo(SX - 5.0, SY + 22, 0, SX + 6.5, SY + 34, 2),            # orelhas dos pinos
+                  cubo(129.0, SY + 13.5, 0, SX - 19, SY + 22, 2), cubo(129.0, SY + 13.5, 0, 140.0, SY + 24.5, 2),
+                  cubo(SX + 0.5, SY - 19.5, 0, SX + 11.5, SY - 8, 2)])
+    for gx, gy in _ce.PINO_A1:                                      # furos dos pinos C9 (caixa -> módulo)
+        tudo = tudo - cil(194.0 - gy, gx + 9.0, -1, 3, _ce.D_PLAST)
+    return tudo
 
 
 def a_lingueta_corpo(off=0.0):
     """Barra que corre no trilho. A ponta entra 2 mm no entalhe do gancho. Furo quadrado para a haste do garfo."""
     lx1 = HOOK[0] - GANCHO_X + ENTALHE_FUNDO - 0.5          # ponta: entra 2,0 mm e fica 0,5 antes do fundo do entalhe
     cx = PINO_X_TRAVA
-    corpo = cubo(lx1 - 32, HOOK[1] - 2.8, Z_LING[0], lx1, HOOK[1] + 2.8, Z_LING[1])
+    corpo = cubo(lx1 - 32, HOOK[1] - 3.1, Z_LING[0], lx1, HOOK[1] + 3.1, Z_LING[1])
     corpo = corpo - cubo(cx - 2.6 - 0.15, HOOK[1] - 2.15, Z_LING[0] - 1, cx + 1.4 + 0.15, HOOK[1] + 2.15, Z_LING[1] + 1)
     return corpo.translate([off, 0, 0])
 
@@ -253,15 +275,15 @@ def a_lingueta_corpo(off=0.0):
 def a_lingueta_haste(off=0.0):
     """A2c: haste quadrada 4 x 4. Entra por cima, pelo corpo e pelo rasgo do chão, até o encaixe do garfo (colar)."""
     cx = PINO_X_TRAVA
-    return cubo(cx - 2.6, HOOK[1] - 2.0, 40.5, cx + 1.4, HOOK[1] + 2.0, Z_LING[1]).translate([off, 0, 0])
+    return cubo(cx - 2.6, HOOK[1] - 2.0, 40.1, cx + 1.4, HOOK[1] + 2.0, Z_LING[1]).translate([off, 0, 0])
 
 
 def a_lingueta_garfo(off=0.0):
     """A2b: garfo. Entra de lado (pelo lado +x) no vão entre o braço e o chão do trilho. Rasgo aberto para o pino do braço."""
     cx = PINO_X_TRAVA
-    garfo = cubo(cx - 3.6, SY + 0.5, 39.5, cx + 3.6, HOOK[1] + 2.0, 42.5)
+    garfo = cubo(cx - 3.6, SY + 0.5, 39.1, cx + 3.6, HOOK[1] + 2.0, 42.1)      # 0,9 embaixo do chão do trilho: a lingueta encosta na tampa antes
     garfo = garfo - cubo(cx - 1.7, SY - 1.0, 39, cx + 1.7, SY + 9.0, 43)
-    garfo = garfo - cubo(cx - 2.6 - 0.15, HOOK[1] - 2.15, 40.5, cx + 1.4 + 0.15, HOOK[1] + 2.15, 43)      # encaixe da haste, 2 mm
+    garfo = garfo - cubo(cx - 2.6 - 0.15, HOOK[1] - 2.15, 40.1, cx + 1.4 + 0.15, HOOK[1] + 2.15, 43)      # encaixe da haste, 2 mm
     return garfo.translate([off, 0, 0])
 
 
@@ -274,7 +296,7 @@ def a_braco_peca():
     parafuso pequeno do servo (furo rebaixado) + cola. O pino é a peça A3b, colada no furo."""
     b = cubo(-5, -5, -1.6, R_BIELA + 3.5, 5, 3) + cil(0, 0, -1.6, 3, 10) + cil(R_BIELA, 0, -1.6, 3, 7)
     canal = Manifold.batch_hull([cil(0, 0, -2, 0.05, 6.4), cil(15.5, 0, -2, 0.05, 4.2)]) + cil(0, 0, -2, 0.05, 7.4)
-    b = b - canal - cil(0, 0, -2, 4, 2.2) - cil(0, 0, 0.8, 4, 4.6) - cil(R_BIELA, 0, -2, 4, 3.1)
+    b = b - canal - cil(0, 0, -2, 4, 2.2) - cil(0, 0, 0.8, 4, 4.6) - cil(R_BIELA, 0, -2, 4, 3.4)
     return b
 
 
@@ -492,10 +514,9 @@ def b_base():
 
 
 def b_suporte_chave():
-    """B6: a mesma coluna da chave da A1, com uma base para colar na prateleira."""
+    """B6: o mesmo suporte separado da chave usado na A (C13)."""
     import chave as _ch
-    x, y, z0 = _ch.A_origem()
-    return _ch.A_suporte_modulo() + cubo(x - 9, y + 11, 0, x + 9, y + 24, 2)
+    return _ch.suporte()
 
 
 def teste_embreagem():
@@ -696,8 +717,8 @@ if __name__ == '__main__':
     salvar(a_braco_peca().rotate([180, 0, 0]), 'A3_braco_biela')       # canal para cima: topo reto na mesa
     salvar(cil_x(0, 0, 0, 7.2, 3.0) - cubo(-1, -5, -5, 9, 5, -1.25), 'A3b_pino_braco')     # deitado, com face plana: mais forte
     salvar(a_garra().rotate([180, 0, 0]), 'A4_garra_dentes')
-    salvar(a_dobradica(), 'A5_dobradica')
-    salvar((cil_x(0, 0, 0, 44, 3.2) + cil_x(0, 0, -2, 0, 6.0)) - cubo(-5, -5, -5, 50, 5, -1.35), 'A7_eixo_garra')   # deitado, com face plana na mesa
+    salvar(a_dobradica().rotate([-90, 0, 0]), 'A5_dobradica')       # de lado: camadas ao longo dos pés
+    salvar(a_eixo(), 'A7_eixo_garra')                               # deitado, com face plana na mesa
     print('Versão B:')
     salvar(b_base(), 'B1_torre_servo')
     salvar(b_braco(0)[0], 'B2_braco_imas')

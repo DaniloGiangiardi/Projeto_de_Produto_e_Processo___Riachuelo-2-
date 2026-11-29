@@ -13,26 +13,24 @@ PASTA_LASER = os.path.join(AQUI, '..', 'IMPRIMIR', 'A', 'MDF_laser')
 CORES = ['#db2777', '#ea580c', '#0284c7', '#16a34a', '#7c3aed', '#ca8a04', '#0d9488', '#be185d', '#2563eb', '#65a30d']
 
 MESAS = [
-    ('Lote1_teste_10min/mesa0_teste_de_folga', 'Mesa 0 · teste de folga (10 min, primeiro)', 'Mecanismo (PLA)', 'não', ['T1_teste_de_folga']),
-    ('Lote2_pecas_pequenas/mesa1_pecas_pequenas', 'Mesa 1 · peças pequenas', 'Mecanismo (PLA)', 'não', ['A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A3_braco_biela', 'A3b_pino_braco', 'A5_dobradica', 'A7_eixo_garra', 'C3_cantos_tampa_x2']),
-    ('Lote3_garra_e_base_do_servo/mesa2_garra_e_base_do_servo', 'Mesa 2 · garra e base do servo', 'Mecanismo (PLA)', 'sim, tocando a mesa', ['A4_garra_dentes', 'A1_base_servo_e_trilho']),
-    ('Lote4_pes_batentes_suporte_pinos/mesa3_pes_batentes_e_suporte_do_esp32', 'Mesa 3 · pés, batentes, suporte do ESP32 e pinos da tampa', 'Mecanismo (PLA)', 'não', ['C7_suporte_expansor', 'C4_pes_prateleira_x4', 'C2_batentes_x5', 'C5_pinos_tampa_x2']),
-    ('Extra_calcos_so_se_precisar/extra_calcos_do_servo_so_se_precisar', 'Extra · calços do servo (só se precisar)', 'Mecanismo (PLA)', 'não', ['C1_calcos_servo']),
-    ('Lote6_reposicao_100porcento/mesa8_reposicao_pecas_frageis', 'Mesa 8 · reposição das peças frágeis (100% preenchimento)', 'Reposição (PLA)', 'não', ['A7_eixo_garra', 'C5_pinos_tampa_x2', 'A3_braco_biela', 'A3b_pino_braco', 'A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A5_dobradica']),
-    ('Lote5_carcaca_PLA_so_se_for_PLA/mesa4_caixa_esquerda', 'Mesa 4 · caixa, metade esquerda', 'Carcaça (PLA)', 'não', None),
-    ('Lote5_carcaca_PLA_so_se_for_PLA/mesa5_caixa_direita', 'Mesa 5 · caixa, metade direita', 'Carcaça (PLA)', 'não', None),
-    ('Lote5_carcaca_PLA_so_se_for_PLA/mesa6_tampa_e_prateleira_esquerda', 'Mesa 6 · tampa e prateleira, esquerda', 'Carcaça (PLA)', 'não', None),
-    ('Lote5_carcaca_PLA_so_se_for_PLA/mesa7_tampa_e_prateleira_direita', 'Mesa 7 · tampa e prateleira, direita', 'Carcaça (PLA)', 'não', None),
+    ('Lote1_teste/mesa0_teste', 'Lote 1 · teste (primeiro)', 'Mecanismo e encaixes (PLA)', 'não', ['T1_teste_de_folga']),
+    ('Lote2_pecas_pequenas/mesa1_pecas_pequenas', 'Lote 2 · peças pequenas', 'Mecanismo e encaixes (PLA)', 'não', ['A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A3_braco_biela', 'A3b_pino_braco', 'A5_dobradica', 'A7_eixo_garra', 'C11_travas_eixo_x2']),
+    ('Lote3_garra_e_base_do_servo/mesa2_garra_e_base_do_servo', 'Lote 3 · garra e base do servo', 'Mecanismo e encaixes (PLA)', 'sim, em todo lugar', ['A4_garra_dentes', 'A1_base_servo_e_trilho']),
+    ('Lote4_suportes_batentes_pinos/mesa3_suportes_batentes_e_pinos', 'Lote 4 · suportes, batentes e pinos', 'Mecanismo e encaixes (PLA)', 'não', ['C7_suporte_expansor', 'C10_suporte_semaforo', 'C2_batentes_x5', 'C9_pinos_x14', 'C14_pinos_semaforo_x2']),
+    ('Lote5_cunhas/mesa4_cunhas', 'Lote 5 · 20 cunhas', 'Mecanismo e encaixes (PLA)', 'não', ['C8_cunhas_x20']),
+    ('Lote6_suporte_da_chave_3_alturas/mesa6_suporte_da_chave_3_alturas', 'Lote 6 · suporte da chave em 3 alturas', 'Mecanismo e encaixes (PLA)', 'não', ['C13a_suporte_chave_baixo', 'C13b_suporte_chave_medio', 'C13c_suporte_chave_alto']),
+    ('Lote7_reposicao_100porcento/mesa5_reposicao_pecas_frageis', 'Lote 7 · reposição (100% de preenchimento)', 'Reposição (PLA)', 'não', ['A7_eixo_garra', 'A3_braco_biela', 'A3b_pino_braco', 'C11_travas_eixo_x2', 'A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A5_dobradica']),
+    ('Extra_calcos_so_se_precisar/extra_calcos_do_servo_so_se_precisar', 'Extra · calços do servo (só se precisar)', 'Reposição (PLA)', 'não', ['C1_calcos_servo']),
 ]
 NOMES_PECAS = {'A1_base_servo_e_trilho': 'Base do servo e trilho', 'A2a_lingueta_corpo': 'Lingueta (corpo)', 'A2b_lingueta_garfo': 'Lingueta (garfo)',
-               'A3_braco_biela': 'Braço do servo', 'A4_garra_dentes': 'Garra com dentes', 'A5_dobradica': 'Dobradiça', 'A7_eixo_garra': 'Eixo da garra',
-               'C1_calcos_servo': 'Calços do servo', 'C3_cantos_tampa_x2': 'Cantos da tampa (2)', 'C4_pes_prateleira_x4': 'Pés da prateleira (4)',
-               'C5_pinos_tampa_x2': 'Pinos da tampa (2)', 'C6_pinos_semaforo_x2': 'Pinos do semáforo (2)',
-               'C2_batentes_x5': 'Batentes do power bank (5)', 'A2c_lingueta_haste': 'Lingueta (haste)', 'A3b_pino_braco': 'Pino do braço', 'C7_suporte_expansor': 'Suporte do expansor do ESP32', 'T1_teste_de_folga': 'Teste de folga'}
-NOMES_CARCACA = {'mesa4': ['Caixa, metade esquerda'], 'mesa5': ['Caixa, metade direita'],
-                 'mesa6': ['Tampa, metade esquerda (de cabeça para baixo)', 'Prateleira, metade esquerda'],
-                 'mesa7': ['Tampa, metade direita', 'Prateleira, metade direita (de cabeça para baixo)']}
-LASER = [('1_tampas_3_chapas', 'Laser 1 · 3 chapas da tampa'), ('2_prateleira_e_fundo', 'Laser 2 · prateleira e fundo'), ('3_paredes', 'Laser 3 · 4 paredes')]
+               'A2c_lingueta_haste': 'Lingueta (haste)', 'A3_braco_biela': 'Braço do servo', 'A3b_pino_braco': 'Pino do braço',
+               'A4_garra_dentes': 'Garra com dentes', 'A5_dobradica': 'Dobradiça com pés', 'A7_eixo_garra': 'Eixo da garra',
+               'C1_calcos_servo': 'Calços do servo', 'C2_batentes_x5': 'Batentes do power bank', 'C7_suporte_expansor': 'Suporte do ESP32',
+               'C8_cunhas_x20': 'Cunhas (20)', 'C9_pinos_x14': 'Pinos cônicos (14)', 'C10_suporte_semaforo': 'Trilho do semáforo',
+               'C11_travas_eixo_x2': 'Travas do eixo (2)', 'C13a_suporte_chave_baixo': 'Suporte baixo (1 furinho)', 'C13b_suporte_chave_medio': 'Suporte médio (2 furinhos)',
+               'C13c_suporte_chave_alto': 'Suporte alto (3 furinhos)', 'C14_pinos_semaforo_x2': 'Pinos do semáforo (2)', 'T1_teste_de_folga': 'Teste'}
+LASER = [('0_TESTE_cortar_primeiro', 'Laser 0 · TESTE (cortar primeiro)'), ('1_tampas_3_chapas', 'Laser 1 · 3 chapas da tampa'),
+         ('2_prateleira_e_fundo', 'Laser 2 · prateleira e fundo'), ('3_paredes', 'Laser 3 · 4 paredes')]
 
 
 def pack(t):
@@ -55,11 +53,7 @@ def main():
         comps = t.split(only_watertight=False)
         partes = {}
         for k, c in enumerate(sorted(comps, key=lambda c: (c.bounds[0][1], c.bounds[0][0]))):
-            if pecas:
-                nome = next((NOMES_PECAS[p] for p in pecas if any(np.allclose(assinatura(c), s, atol=0.3) for s in fontes[p])), 'Peça')
-            else:
-                chave = os.path.basename(arq).split('_')[0]
-                nome = NOMES_CARCACA[chave][min(k, len(NOMES_CARCACA[chave]) - 1)]
+            nome = next((NOMES_PECAS[p] for p in pecas if any(np.allclose(assinatura(c), s, atol=0.12) for s in fontes[p])), 'Peça')
             partes.setdefault(nome, []).append(c)
         lista = []
         for i, (nome, cs) in enumerate(partes.items()):

@@ -2,7 +2,7 @@
 
 Rodar depois de tagandgo_v2.py e tagandgo_v3.py: python mesas_impressao.py
 """
-import glob, io, os, re
+import glob, io, os
 import trimesh
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -10,27 +10,37 @@ IMP = os.path.join(AQUI, '..', 'IMPRIMIR', 'A', 'PLA')
 LASER = os.path.join(AQUI, '..', 'IMPRIMIR', 'A', 'MDF_laser')
 SRC = os.path.join(AQUI, 'stl_v3')
 MESAS = {
-    'mesa0_teste_de_folga': ['T1_teste_de_folga'],
+    'mesa0_teste': ['T1_teste_de_folga'],
     'mesa1_pecas_pequenas': ['A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A3_braco_biela', 'A3b_pino_braco',
-                             'A5_dobradica', 'A7_eixo_garra', 'C3_cantos_tampa_x2'],
+                             'A5_dobradica', 'A7_eixo_garra', 'C11_travas_eixo_x2'],
     'mesa2_garra_e_base_do_servo': ['A4_garra_dentes', 'A1_base_servo_e_trilho'],
-    'mesa3_pes_batentes_e_suporte_do_esp32': ['C7_suporte_expansor', 'C4_pes_prateleira_x4', 'C2_batentes_x5', 'C5_pinos_tampa_x2'],
-    'extra_calcos_do_servo_so_se_precisar': ['C1_calcos_servo'],
+    'mesa3_suportes_batentes_e_pinos': ['C7_suporte_expansor', 'C10_suporte_semaforo', 'C2_batentes_x5', 'C9_pinos_x14', 'C14_pinos_semaforo_x2'],
+    'mesa4_cunhas': ['C8_cunhas_x20'],
+    'mesa6_suporte_da_chave_3_alturas': ['C13a_suporte_chave_baixo', 'C13b_suporte_chave_medio', 'C13c_suporte_chave_alto'],
     # reposição: as peças que fazem força ou são finas (quebram primeiro). Imprimir com 100% de preenchimento.
-    'mesa8_reposicao_pecas_frageis': ['A7_eixo_garra', 'A7_eixo_garra', 'C5_pinos_tampa_x2', 'A3_braco_biela', 'A3b_pino_braco', 'A3b_pino_braco',
+    'mesa5_reposicao_pecas_frageis': ['A7_eixo_garra', 'A7_eixo_garra', 'A3_braco_biela', 'A3b_pino_braco', 'A3b_pino_braco', 'C11_travas_eixo_x2',
                                       'A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A5_dobradica'],
+    'extra_calcos_do_servo_so_se_precisar': ['C1_calcos_servo'],
 }
 
 
 LOTES = {
-    'mesa0_teste_de_folga': ('Lote1_teste_10min', 'Imprimir primeiro (10 min). Conferir: o pino de 3,2 gira solto no furo DEITADO de 3,6 (eixo da garra); '
-                             'o pino de 3,0 entra justo no furo de 3,0 (pinos da tampa). Se não encaixar, NÃO imprimir o resto: avisar.'),
-    'mesa1_pecas_pequenas': ('Lote2_pecas_pequenas', 'Conferir: a haste quadrada (4 x 4) passa no furo do corpo da lingueta; o eixo passa nos furos da dobradiça e gira.'),
+    'mesa0_teste': ('Lote1_teste', 'Imprimir primeiro, junto com o corte do arquivo 0_TESTE do laser. Conferir: (1) o eixo curto gira solto no furo deitado; '
+                    '(2) a trava em U entra por cima no rebaixo do eixo e fica presa; (3) a espiga de MDF passa no rasgo e a cunha entra no furo dela e aperta as duas peças; '
+                    '(4) o pino atravessa o furo do plástico e trava no furo redondo do MDF. Se algo não encaixar, NÃO fazer o resto: avisar.'),
+    'mesa1_pecas_pequenas': ('Lote2_pecas_pequenas', 'Conferir: a haste quadrada (4 x 4) passa no furo do corpo da lingueta; o eixo entra nas duas orelhas da dobradiça e gira; '
+                             'a trava em U morde o rebaixo do eixo. A dobradiça sai deitada de lado: não virar.'),
     'mesa2_garra_e_base_do_servo': ('Lote3_garra_e_base_do_servo', 'ANTES: medir o servo (topo do braço plástico até a orelha; o desenho reserva 19 mm). '
-                                    'Suporte: "em todo lugar" (o chão do trilho fica a 43 mm, sobre a base). Conferir: o servo entra no berço; a placa da chave entra entre as abas e no pino da coluna.'),
-    'mesa3_pes_batentes_e_suporte_do_esp32': ('Lote4_pes_batentes_suporte_pinos', 'Conferir: o expansor do ESP32 assenta no suporte; os 4 pés têm a mesma altura (17 mm).'),
-    'mesa8_reposicao_pecas_frageis': ('Lote6_reposicao_100porcento', 'Peças de reserva. Imprimir com 100% de preenchimento. Guardar num saquinho.'),
-    'extra_calcos_do_servo_so_se_precisar': ('Extra_calcos_so_se_precisar', 'Pastilhas de 0,5 / 1 / 1,5 / 2 / 3 / 4 mm (2 de cada), uma embaixo de cada orelha do servo. Empilhar até o topo do braço plástico ficar a 35 mm da prateleira. Com mais de 2 mm, pingar cola além do parafuso.'),
+                                    'Suporte: "em todo lugar". Tirar todo o suporte de baixo do trilho da lingueta. '
+                                    'Conferir: o servo entra no berço e a lingueta corre solta no trilho.'),
+    'mesa3_suportes_batentes_e_pinos': ('Lote4_suportes_batentes_pinos', 'Conferir: o expansor do ESP32 assenta no suporte; a placa do semáforo desliza no trilho; '
+                                        '14 pinos cônicos iguais (3 de reserva) e 2 pinos de aba larga para o fim do trilho do semáforo (1 de reserva).'),
+    'mesa4_cunhas': ('Lote5_cunhas', '20 cunhas iguais: 8 nas paredes, 6 na tampa, 2 embaixo da dobradiça e 4 de reserva. Passar a unha ou um estilete na borda de baixo se tiver rebarba.'),
+    'mesa6_suporte_da_chave_3_alturas': ('Lote6_suporte_da_chave_3_alturas', 'ANTES: medir a chave real. Da borda da placa (lado dos pinos) até o topo do corpo preto: o desenho usa 25 mm; largura da placa: 13,7 mm; espessura: 1,6 mm. '
+                                         'Se alguma medida for diferente em mais de 0,5 mm, NÃO imprimir: avisar. São 3 suportes: 1 furinho = baixo, 2 = médio, 3 = alto. Começar pelo médio. '
+                                         'Se a chave não clicar com a garra fechada, usar o alto. Se a garra não fechar até o fim, usar o baixo.'),
+    'mesa5_reposicao_pecas_frageis': ('Lote7_reposicao_100porcento', 'Peças de reserva. Imprimir com 100% de preenchimento. Guardar num saquinho.'),
+    'extra_calcos_do_servo_so_se_precisar': ('Extra_calcos_so_se_precisar', 'Pastilhas de 0,5 / 1 / 1,5 / 2 / 3 / 4 mm (2 de cada), uma embaixo de cada orelha do servo. Empilhar até o topo do braço plástico ficar a 35 mm da prateleira.'),
 }
 
 
@@ -58,63 +68,21 @@ def mesa(nome, pecas):
     print(f'  {nome:42s} {t.extents[0]:6.1f} x {t.extents[1]:5.1f} x {t.extents[2]:5.1f} mm  {t.volume / 1000:5.1f} cm3')
 
 
-def dxf(svg, altura, caminho):
-    """Mesmo desenho do SVG em DXF (R12, mm): retângulos viram 4 linhas, círculos viram CIRCLE. y invertido (DXF cresce para cima)."""
-    ents = []
-
-    def linha(x0, y0, x1, y1):
-        ents.append(f'0\nLINE\n8\nCORTE\n10\n{x0:.3f}\n20\n{altura - y0:.3f}\n30\n0\n11\n{x1:.3f}\n21\n{altura - y1:.3f}\n31\n0\n')
-    for tx, ty, corpo in re.findall(r'<g transform="translate\(([\d.]+),([\d.]+)\)">(.*?)</g>', svg, re.S):
-        tx, ty = float(tx), float(ty)
-        for x, y, w, h in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', corpo):
-            x, y, w, h = tx + float(x), ty + float(y), float(w), float(h)
-            linha(x, y, x + w, y); linha(x + w, y, x + w, y + h); linha(x + w, y + h, x, y + h); linha(x, y + h, x, y)
-        for cx, cy, r in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', corpo):
-            ents.append(f'0\nCIRCLE\n8\nCORTE\n10\n{tx + float(cx):.3f}\n20\n{altura - ty - float(cy):.3f}\n30\n0\n40\n{float(r):.3f}\n')
-    txt = '0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n' + ''.join(ents) + '0\nENDSEC\n0\nEOF\n'
-    io.open(caminho, 'w', encoding='ascii', newline='\r\n').write(txt)
-
-
 def laser():
-    s = io.open(os.path.join(AQUI, 'mdf', 'caixa_v3_A.svg'), encoding='utf-8').read()
-    gs = re.findall(r'<g transform="translate\(([\d.]+),([\d.]+)\)"><title>([^<]*)</title>(.*?)</g>', s, re.S)
-
-    def tam(n):
-        if n.startswith('Tampa'):
-            return 230, 92
-        if n.startswith('Prateleira') or n == 'Fundo':
-            return 224, 86
-        return (230, 71.5) if n.startswith('Parede longa') else (86, 71.5)
-    grupos = {'laser1_tampas_3_chapas': lambda n: n.startswith('Tampa'),
-              'laser2_prateleira_e_fundo': lambda n: n.startswith('Prateleira') or n == 'Fundo',
-              'laser3_paredes': lambda n: n.startswith('Parede')}
-    for arq, f in grupos.items():
-        els, y, W = [], 5.0, 0
-        for _, _, n, corpo in gs:
-            if not f(n):
-                continue
-            corpo = re.sub(r'<text[^>]*>.*?</text>', '', corpo, flags=re.S)                 # sem textos
-            corpo = re.sub(r'<(rect|circle)[^>]*stroke="#000000"[^>]*/>', '', corpo)         # sem gravação: só o corte
-            w, h = tam(n)
-            els.append(f'<g transform="translate(5,{y})"><title>{n}</title>{corpo}</g>')
-            y += h + 6
-            W = max(W, w + 10)
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{y}mm" viewBox="0 0 {W} {y}">\n'
-               '<!-- MDF 3 mm. Só linhas de corte. -->\n' + '\n'.join(els) + '\n</svg>')
-        io.open(os.path.join(LASER, arq.replace('laser', '', 1) + '.svg'), 'w', encoding='utf-8').write(svg)
-        dxf(svg, y, os.path.join(LASER, arq.replace('laser', '', 1) + '.dxf'))
-        print(f'  {arq:42s} {W:.0f} x {y:.0f} mm, {len(els)} peças, {svg.count("<rect") + svg.count("<circle")} cortes')
+    import caixa_encaixe as E
+    for nome, chapas in (('0_TESTE_cortar_primeiro', E.teste_laser()), ('1_tampas_3_chapas', E.tampas()),
+                         ('2_prateleira_e_fundo', [E.prateleira(), E.fundo()]), ('3_paredes', E.paredes())):
+        E.exportar(chapas, os.path.join(LASER, nome), 260.0)
 
 
 if __name__ == '__main__':
     os.makedirs(IMP, exist_ok=True)
     os.makedirs(LASER, exist_ok=True)
     import shutil
-    for f in glob.glob(os.path.join(IMP, '*.stl')) + glob.glob(os.path.join(LASER, '*.svg')):
+    for f in glob.glob(os.path.join(IMP, '*.stl')) + glob.glob(os.path.join(LASER, '*.svg')) + glob.glob(os.path.join(LASER, '*.dxf')):
         os.remove(f)
     for d in glob.glob(os.path.join(IMP, 'Lote*')) + glob.glob(os.path.join(IMP, 'Extra*')):
-        if 'carcaca' not in d:
-            shutil.rmtree(d)
+        shutil.rmtree(d)
     for n, p in MESAS.items():
         mesa(n, p)
     laser()

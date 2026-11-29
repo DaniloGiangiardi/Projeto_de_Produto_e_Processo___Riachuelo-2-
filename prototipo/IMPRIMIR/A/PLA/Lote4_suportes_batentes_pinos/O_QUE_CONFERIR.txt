@@ -1,0 +1,1 @@
+Conferir: o expansor do ESP32 assenta no suporte; a placa do semáforo desliza no trilho; 14 pinos cônicos iguais (3 de reserva) e 2 pinos de aba larga para o fim do trilho do semáforo (1 de reserva).

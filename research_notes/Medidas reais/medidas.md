@@ -371,3 +371,8 @@ Veredito: 149 × 69 × 15 segue com uma fonte só (Amazon, primeira passada). Po
 - Servo: reservar 19 acima da base da orelha, não 17.
 - Micro chave: corpo 12,8 × 5,8 × 6,5, furos Ø2 a 6,5; ~3 de curso até acionar.
 - Ainda medir: haste do YL-99, receptor Qi, LEDs e furos do semáforo, altura da cabeça do pino, furo da garra.
+
+## Revisão 3 (29/11/2026, fotos das lojas)
+
+- **YL-99 (Curto Circuito):** a micro chave fica atravessada na ponta da placa, soldada pelas pernas na face dos componentes. A alavanca se move no sentido do comprimento da placa, para longe dos pinos. Estimativa: os 25 mm da loja são placa (~18,5 mm) + corpo da chave (6,5 mm). Com os componentes virados para quem olha e a alavanca para cima, a ponta solta fica à esquerda. A alavanca tem ~13 a 14 mm (estimativa pela foto). O desenho anterior, com a chave no sentido do comprimento da placa, estava errado.
+- **Semáforo (MakerHero):** a placa é em T: uma cabeça com os 4 pinos e 2 furos, um pescoço estreito e a faixa dos LEDs. Falta medir.

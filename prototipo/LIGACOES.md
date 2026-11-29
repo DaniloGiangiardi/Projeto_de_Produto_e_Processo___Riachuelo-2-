@@ -34,7 +34,7 @@ Os pinos são os mesmos do plano de software (`prototipo/software/plano-desenvol
 
 - **Semáforo:** fica **em cima** da tampa, preso por 2 pinos impressos (C6) com uma gota de cola. Os 4 jumpers descem pelo rasgo ao lado dele e correm encostados na parede de trás.
 - **Chave (versão B):** igual à A: na coluna B6, com a alavanca embaixo do gancho da garra. OUT e GND no GPIO 27.
-- **Chave (versão A):** fica deitada no suporte da peça A1, com cola quente, e a alavanca embaixo do gancho da garra. Quando a garra fecha, o gancho desce e aperta a alavanca. Os 2 fios descem pela parede da frente.
+- **Chave (versão A):** fica em pé no suporte C13, com os pinos OUT e GND dobrados 90°, e a alavanca embaixo do gancho da garra. Quando a garra fecha, o gancho desce e aperta a alavanca. Os 2 fios descem pela parede da frente.
 - **Cabo do servo:** sai pela ponta do berço e corre pela frente da prateleira até o GPIO 13.
 - **Capacitor:** fica deitado na prateleira, atrás do expansor.
 
