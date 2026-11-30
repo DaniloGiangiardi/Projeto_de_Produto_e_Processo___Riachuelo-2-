@@ -1,0 +1,2 @@
+﻿CURA: PLA, camada 0.2mm, 5 paredes, 40% giroide, SEM SUPORTE.
+3 alturas do suporte C13 com snap-fit. Comecar pelo baixo (1 furinho).

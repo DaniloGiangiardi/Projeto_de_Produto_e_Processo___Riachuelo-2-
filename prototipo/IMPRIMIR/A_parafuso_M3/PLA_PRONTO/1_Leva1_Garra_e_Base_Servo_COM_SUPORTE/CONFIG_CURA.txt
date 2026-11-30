@@ -1,0 +1,2 @@
+﻿CURA: PLA, camada 0.2mm, 5 paredes, 40% giroide, SUPORTE: EM TODO LUGAR.
+NAO girar as pecas.

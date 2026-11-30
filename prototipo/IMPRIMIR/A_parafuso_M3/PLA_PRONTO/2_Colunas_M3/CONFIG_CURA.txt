@@ -1,0 +1,2 @@
+﻿CURA: PLA, camada 0.2mm, 4 paredes, 25% preenchimento, SEM SUPORTE.
+4 colunas de canto + 1 bloquinho frontal (furo piloto 2.7mm para M3).

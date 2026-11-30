@@ -1,0 +1,2 @@
+﻿CURA: PLA, camada 0.2mm, 3 paredes, 20% preenchimento, SEM SUPORTE.
+Suporte ESP32 (C7), trilho semaforo (C10), 5 batentes, 11 pinos C9 e 6 pinos C14.
