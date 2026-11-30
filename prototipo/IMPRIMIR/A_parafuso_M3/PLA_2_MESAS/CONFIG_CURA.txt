@@ -1,0 +1,10 @@
+=== APENAS 2 MESAS NA ENDER-3 PRO (PLA, camada 0,2 mm) ===
+
+1) MESA_1_COM_SUPORTE.stl  (~4h00 a 5h00)
+   - Garra com dentes + Base do servo/trilho (2 pecas)
+   - Paredes: 5 | Preenchimento: 40% giroide | SUPORTE: EM TODO LUGAR
+
+2) MESA_2_SEM_SUPORTE_TUDO.stl  (~4h00 a 5h00)
+   - TODAS as outras 41 pecas juntas (colunas M3, lingueta, braco, dobradica, eixo, travas, suportes ESP32/chave/semaforo, batentes e pinos C9/C14)
+   - Paredes: 4 | Preenchimento: 30% giroide | SEM SUPORTE
+   - Dica: ativar Expansao horizontal da camada inicial em -0,2 mm se der pe de elefante.
