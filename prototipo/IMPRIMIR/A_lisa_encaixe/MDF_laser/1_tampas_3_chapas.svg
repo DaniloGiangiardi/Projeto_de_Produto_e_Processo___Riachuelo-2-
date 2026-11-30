@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240.0mm" height="296.0mm" viewBox="0 0 240.0 296.0">
+<!-- MDF 3 mm. Só linhas de corte. -->
+<path d="M235.000,199.000 L5.000,199.000 L5.000,291.000 L235.000,291.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.000,211.000 L23.000,211.000 L23.000,224.000 L16.000,224.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,249.250 L25.250,249.250 L25.250,261.750 L16.750,261.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M35.250,254.000 L47.451,254.000 L47.451,282.000 L35.250,282.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M49.250,254.000 L59.812,254.000 L59.812,282.000 L49.250,282.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M63.250,254.000 L72.984,254.000 L72.984,282.000 L63.250,282.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M77.250,254.000 L86.513,254.000 L86.513,282.000 L77.250,282.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M113.400,272.600 L113.400,263.400 L123.112,263.400 L123.112,272.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,274.250 L25.250,274.250 L25.250,286.750 L16.750,286.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M235.000,102.000 L5.000,102.000 L5.000,194.000 L235.000,194.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.000,114.000 L23.000,114.000 L23.000,127.000 L16.000,127.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,152.250 L25.250,152.250 L25.250,164.750 L16.750,164.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M35.250,157.000 L46.690,157.000 L46.690,185.000 L35.250,185.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M49.250,157.000 L59.290,157.000 L59.290,185.000 L49.250,185.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M63.250,157.000 L72.566,157.000 L72.566,185.000 L63.250,185.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M77.250,157.000 L86.223,157.000 L86.223,185.000 L77.250,185.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M113.400,175.600 L113.400,166.400 L122.935,166.400 L122.935,175.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,177.250 L25.250,177.250 L25.250,189.750 L16.750,189.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M235.000,5.000 L5.000,5.000 L5.000,97.000 L235.000,97.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.000,17.000 L23.000,17.000 L23.000,30.000 L16.000,30.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,55.250 L25.250,55.250 L25.250,67.750 L16.750,67.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M35.250,60.000 L45.596,60.000 L45.596,88.000 L35.250,88.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M49.250,60.000 L58.530,60.000 L58.530,88.000 L49.250,88.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M63.250,60.000 L72.053,60.000 L72.053,88.000 L63.250,88.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M77.250,60.000 L85.710,60.000 L85.710,88.000 L77.250,88.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M113.400,78.600 L113.400,69.400 L122.588,69.400 L122.588,78.600 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M16.750,80.250 L25.250,80.250 L25.250,92.750 L16.750,92.750 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="36.000" cy="235.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="72.000" cy="235.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="87.200" cy="217.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="147.500" cy="283.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.300" cy="283.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="12.700" cy="206.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.500" cy="206.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="36.000" cy="138.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="72.000" cy="138.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="87.200" cy="120.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="147.500" cy="186.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.300" cy="186.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="12.700" cy="109.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.500" cy="109.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="36.000" cy="41.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="72.000" cy="41.000" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="87.200" cy="23.500" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="147.500" cy="89.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.300" cy="89.300" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="12.700" cy="12.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="227.500" cy="12.700" r="2.400" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+</svg>
