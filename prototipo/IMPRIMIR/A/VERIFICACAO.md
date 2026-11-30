@@ -25,7 +25,7 @@ Gerado por `prototipo/impressao-3d/verificar.py`. Rodar de novo depois de qualqu
 - Placa da chave no trilho (largura): 14.30 para 13.70 → folga +0.30 mm por lado
 - Corpo do servo no berço (largura): 13.00 para 12.40 → folga +0.30 mm por lado
 - Corpo do servo no berço (comprimento): 23.30 para 22.70 → folga +0.30 mm por lado
-- Expansor no suporte C7 (largura): 54.00 para 53.40 → folga +0.30 mm por lado
+- Expansor no suporte C7 (largura): 60.60 para 60.00 → folga +0.30 mm por lado
 - Prateleira na caixa (comprimento): 224.00 para 223.40 → folga +0.30 mm por lado
 - Prateleira na caixa (largura): 86.00 para 85.40 → folga +0.30 mm por lado
 - Power bank entre os batentes (comprimento): 151.00 para 149.00 → folga +1.00 mm por lado
@@ -47,9 +47,9 @@ Gerado por `prototipo/impressao-3d/verificar.py`. Rodar de novo depois de qualqu
 ## ✅ Chave fim de curso (refeita pelas fotos da loja)
 
 - A placa fica em pé embaixo do gancho, com a alavanca para cima: o gancho aperta no sentido certo
-- Suporte baixo: o gancho aperta a alavanca 2.2 mm e para a 1.9 mm do corpo da chave
-- Suporte médio: o gancho aperta a alavanca 2.9 mm e para a 1.2 mm do corpo da chave
-- Suporte alto: o gancho aperta a alavanca 3.6 mm e para a 0.5 mm do corpo da chave
+- Suporte baixo: o gancho aperta a alavanca 3.3 mm e para a 1.9 mm do corpo da chave
+- Suporte médio: o gancho aperta a alavanca 4.0 mm e para a 1.2 mm do corpo da chave
+- Suporte alto: o gancho aperta a alavanca 4.7 mm e para a 0.5 mm do corpo da chave
 - A ficha de uma chave do mesmo padrão diz que o clique acontece entre 0,6 e 3,0 mm acima do corpo: por isso são 3 alturas
 - Falta medir a chave real antes do lote 6 (o desenho usa 25 × 13,7 × 1,6 mm)
 
@@ -114,6 +114,7 @@ Gerado por `prototipo/impressao-3d/verificar.py`. Rodar de novo depois de qualqu
 - Pino da base 3: entra sem bater
 - Pino da base 4: entra sem bater
 - Suporte do ESP32, por cima: entra sem bater
+- Expansor do ESP32, por cima: entra sem bater
 - Pino do esp32 1: entra sem bater
 - Pino do esp32 2: entra sem bater
 - Pino do esp32 3: entra sem bater
@@ -121,12 +122,12 @@ Gerado por `prototipo/impressao-3d/verificar.py`. Rodar de novo depois de qualqu
 - Suporte da chave, descendo até a prateleira ao lado do trilho: entra sem bater
 - Pino da chave 1: entra sem bater
 - Pino da chave 2: entra sem bater
-- Placa da chave, por cima (lingueta recuada): entra sem bater
-- Placa da chave: presa pela ranhura; com a tampa fechada não sai
+- Placa da chave, por cima (lingueta recuada; passa pela trava elástica): entra sem bater
+- Placa da chave: presa nos 6 sentidos pelo suporte C13 (ranhura + trava elástica, mesmo com a garra aberta)
 - Suporte com a placa a 12.8 mm: não bate em nada
 - Suporte com a placa a 13.5 mm: não bate em nada
 - Suporte com a placa a 14.2 mm: não bate em nada
-- Expansor do ESP32: preso para os 4 lados (para cima, só o peso e os cabos)
+- Expansor do ESP32: preso nos 6 sentidos (moldura C7 + 3 pinos C14 de aba larga)
 - Dobradiça, por cima da tampa: entra sem bater
 - Cunha da dobradiça 1: entra sem bater
 - Cunha da dobradiça 2: entra sem bater
@@ -186,8 +187,8 @@ Gerado por `prototipo/impressao-3d/verificar.py`. Rodar de novo depois de qualqu
 - Lote1_teste/mesa0_teste.stl: 38 × 42 × 12 mm, cabe na mesa, malha fechada
 - Lote2_pecas_pequenas/mesa1_pecas_pequenas.stl: 193 × 42 × 14 mm, cabe na mesa, malha fechada
 - Lote3_garra_e_base_do_servo/mesa2_garra_e_base_do_servo.stl: 92 × 108 × 48 mm, cabe na mesa, malha fechada
-- Lote4_suportes_batentes_pinos/mesa3_suportes_batentes_e_pinos.stl: 176 × 120 × 9 mm, cabe na mesa, malha fechada
+- Lote4_suportes_batentes_pinos/mesa3_suportes_batentes_e_pinos.stl: 174 × 119 × 9 mm, cabe na mesa, malha fechada
 - Lote5_cunhas/mesa4_cunhas.stl: 120 × 39 × 5 mm, cabe na mesa, malha fechada
-- Lote6_suporte_da_chave_3_alturas/mesa6_suporte_da_chave_3_alturas.stl: 79 × 22 × 25 mm, cabe na mesa, malha fechada
+- Lote6_suporte_da_chave_3_alturas/mesa6_suporte_da_chave_3_alturas.stl: 74 × 22 × 41 mm, cabe na mesa, malha fechada
 - Lote7_reposicao_100porcento/mesa5_reposicao_pecas_frageis.stl: 193 × 44 × 14 mm, cabe na mesa, malha fechada
 - Cada peça sai inteira (um pedaço só por peça)

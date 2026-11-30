@@ -112,11 +112,11 @@ def power_bank():
     yc = (y0 + y1) / 2
     for dy, w, h in ((-18, 13.2, 5.6), (0, 9.0, 3.3), (18, 13.2, 5.6)):     # USB-A, USB-C, USB-A na face curta
         portas.append(cubo(x0 - 0.01, yc + dy - w / 2, z0 + 7.5 - h / 2, x0 + 8, yc + dy + w / 2, z0 + 7.5 + h / 2))
-    micro = cubo(x0 + 12, y0 - 0.01, z0 + 6, x0 + 20, y0 + 6, z0 + 9)
+    micro = cubo(x0 + 14.5, y0 - 0.01, z0 + 6, x0 + 22.5, y0 + 6, z0 + 9)
     corpo = corpo - uniao(portas) - micro
-    visor = cubo(x0 + 22, yc - 8, z1 - 0.2, x0 + 38, yc + 8, z1 + 0.05)
-    botao = cubo(x0 + 30, y1 - 0.5, z0 + 5, x0 + 38, y1 + 0.3, z0 + 10)
-    logo = cubo(x0 + 70, yc - 6, z1 - 0.1, x0 + 100, yc + 6, z1 + 0.04)
+    visor = cubo(x0 + 4, y0 + 4, z1 - 0.2, x0 + 42, y1 - 4, z1 + 0.05)
+    botao = cubo(x0 + 13.0, y1 - 0.5, z0 + 5, x0 + 22.3, y1 + 0.3, z0 + 10)
+    logo = cubo(x0 + 112, yc - 10, z1 - 0.1, x0 + 134, yc + 10, z1 + 0.04)
     return [('#111827', corpo), ('#0ea5e9', visor), ('#374151', botao), ('#4b5563', logo)]
 
 
@@ -127,7 +127,7 @@ def receptor_qi():
     folha = cubo(x0, y0, 0, x0 + 75, y0 + 45, 0.6)
     aneis = uniao([cil(x0 + 37.5, y0 + 22.5, 0.6, 0.9, d, 48) - cil(x0 + 37.5, y0 + 22.5, 0.5, 1.0, d - 1.2, 48) for d in range(12, 42, 4)])
     pb = C.POS_PB
-    xm = pb[0] + 16.0                                     # centro do micro-USB do power bank (lateral, perto da ponta do USB)
+    xm = pb[0] + 19.0                                     # centro do micro-USB do power bank (medido nas fotos: 18,5 mm da ponta)
     rab = cubo(xm - 3, pb[1] - 6, 0, xm + 3, y0 + 8, 0.4) + cubo(xm - 3, y0 + 2, 0, x0 + 1, y0 + 8, 0.4)
     plugue = cubo(xm - 3.5, pb[1] - 7, C.QI_E + 5.5, xm + 3.5, pb[1] + 0.4, C.QI_E + 9.5) + \
         cubo(xm - 2.5, pb[1] + 0.4, C.QI_E + 6.3, xm + 2.5, pb[1] + 4, C.QI_E + 8.7) + cubo(xm - 2, pb[1] - 7, 0, xm + 2, pb[1] - 5, C.QI_E + 5.5)

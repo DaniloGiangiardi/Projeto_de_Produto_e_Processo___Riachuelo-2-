@@ -10,8 +10,8 @@ A caixa de MDF agora monta **por encaixe, sem cola**. As espigas de uma chapa pa
 | Dobradiça | 2 pés que atravessam a tampa, com uma cunha em cada um, por baixo |
 | Base do servo, suporte do ESP32, suporte da chave e trilho do semáforo | pinos cônicos |
 | Batentes do power bank | presos entre o fundo e a prateleira |
-| Placa da chave | em pé, em 2 ranhuras; com a tampa fechada ela não sai |
-| ESP32 | a moldura prende para os 4 lados; para cima, só o peso e os cabos |
+| Placa da chave | em pé, em 2 ranhuras + trava elástica (snap-fit) no suporte C13: presa nos 6 sentidos mesmo com a garra aberta |
+| ESP32 | moldura C7 (4 lados) + 3 pinos C14 de aba larga que travam a placa por cima: preso nos 6 sentidos |
 | Eixo da garra | cabeça de um lado e trava em U do outro |
 
 **O que sobrou:**
@@ -66,7 +66,7 @@ Cada pasta tem um `.stl` com as peças já viradas e arrumadas, e um `O_QUE_CONF
 | `Lote1_teste` | teste do eixo, da trava em U, da cunha e do pino | não |
 | `Lote2_pecas_pequenas` | lingueta (3 peças), braço e pino, dobradiça, eixo, travas em U | não |
 | `Lote3_garra_e_base_do_servo` | garra com dentes; base do servo com o trilho da lingueta | **sim, "em todo lugar"** |
-| `Lote4_suportes_batentes_pinos` | suporte do ESP32, trilho do semáforo, 5 batentes, 14 pinos cônicos (3 de reserva), 2 pinos de aba larga do semáforo (1 de reserva) | não |
+| `Lote4_suportes_batentes_pinos` | suporte do ESP32, trilho do semáforo, 5 batentes, 11 pinos cônicos C9 (3 de reserva), 6 pinos de aba larga C14 (3 ESP32 + 1 semáforo + 2 de reserva) | não |
 | `Lote5_cunhas` | 20 cunhas (4 de reserva) | não |
 | `Lote6_suporte_da_chave_3_alturas` | o mesmo suporte em 3 alturas: 1 furinho = baixo, 2 = médio, 3 = alto. **Medir a chave antes** | não |
 | `Lote7_reposicao_100porcento` | reserva das peças que quebram primeiro | não |
@@ -90,7 +90,7 @@ Cada pasta tem um `.stl` com as peças já viradas e arrumadas, e um `O_QUE_CONF
 4. Passe o cabo USB pelo furo da prateleira. Encaixe a prateleira na parede esquerda e depois a parede direita.
 5. Encaixe a parede da frente e a de trás (a do furo do botão).
 6. Ponha as 8 cunhas das paredes com o lado fino primeiro. Aperte **com o dedo**, alternando os cantos. Martelo racha o MDF.
-7. Prenda o suporte do ESP32 (3 pinos) e a base do servo (4 pinos). Coloque o ESP32, o capacitor e o servo.
+7. Apoie o suporte do ESP32 na prateleira, encaixe o expansor do ESP32 dentro dele e trave com os **3 pinos de aba larga (C14)**. Prenda a base do servo (4 pinos C9), coloque o capacitor e o servo.
 8. Monte a chave:
    - com um alicate, dobre os pinos OUT e GND em 90°, a uns 3 mm da placa, **para o lado sem componentes**. Segure o pé do pino com outro alicate, para não soltar a solda. O VCC não é usado: corte curto;
    - pegue o **suporte médio** (2 furinhos), desça ao lado do trilho e deslize por baixo dele. Prenda com 2 pinos;

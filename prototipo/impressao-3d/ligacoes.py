@@ -112,7 +112,7 @@ def servo_cabo(z_or=None):
     for cor, dy, yy in (('#7c2d12', -1.3, yg), ('#dc2626', 0.0, yv), ('#f97316', 1.3, ys)):
         a = C.P_pt(bx1, M.SY + dy, zb + 1.5)
         c = C.P_pt(bx1 + 11, M.SY + dy, zb + 1.5)
-        pts = [a, c, (c[0] + 6, 3.3 + dy, c[2] + 4), (xs - 14, 3.3 + dy, zs + 12), (xs, yy, zs - 6 + Z_CAPA + 6), (xs, yy, zs - 6 + Z_CAPA)]
+        pts = [a, c, (c[0] + 6, 3.0 + dy, C.ZS + 26), (xs - 14, 3.0 + dy, zs + 12), (xs, yy, zs - 6 + Z_CAPA + 6), (xs, yy, zs - 6 + Z_CAPA)]
         out.append(fio(pts, cor, 1.2))
     return out
 
@@ -168,5 +168,5 @@ def cabo_usb():
     micro = cubo(xu - 18, yu - 5.0, zu - 3.2, xu, yu + 5.0, zu + 3.2)
     fc = C.FURO_CABO
     pts = [(pb[0] - 26, yc, C.QI_E + 7.5), (pb[0] - 33, yc, 12), (fc[0] + 12, fc[3] - 6, C.Z_PRAT - 2), (fc[0] + 12, fc[3] - 6, C.ZS + 5),
-           (fc[0] + 20, 80, C.ZS + 5), (118, 80, C.ZS + 5), (xu - 30, 78, zu), (xu - 30, yu, zu), (xu - 18, yu, zu)]
+           (fc[0] + 20, 80, C.ZS + 5), (118, 80, C.ZS + 5), (xu - 22, 78, zu), (xu - 22, yu, zu), (xu - 18, yu, zu)]
     return [('#111827', plugue + micro), ('#1f2937', tubo(pts, 3.6))]

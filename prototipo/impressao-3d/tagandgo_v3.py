@@ -22,7 +22,7 @@ ZS = Z_PRAT + MDF                           # topo da prateleira = 20
 H = ZS + M.H                                # face de baixo da tampa = 68,5
 # módulo da v2 -> caixa: gira -90° em z e sobe até a prateleira
 DX, DY = -9.0, 194.0
-POS_ESP = (150.0, 16.0, 150.0 + M.EXP[0] + 1, 16.0 + M.EXP[1] + 1)
+POS_ESP = (152.0, 12.5, 152.0 + M.EXP[0] + 1, 12.5 + M.EXP[1] + 1)
 POS_SEM = (18.0, 60.0)                      # semáforo embaixo da tampa (canto)
 QR = (122.0, 54.0, 30.0)                    # QR na tampa (x, y, lado)
 FURO_CABO = (6.0, 24.0, 34.0, 58.0)
@@ -44,7 +44,7 @@ def P_pt(x, y, z):
 
 # ======================= peças =======================
 FURO_USB = (43.0, 57.0, 3.5, 13.5)          # parede curta esquerda: acesso ao USB-C do power bank (carregar / ligar o cabo)
-FURO_BOTAO = (POS_PB[0] + 29.0, POS_PB[0] + 39.5, 5.0, 12.0)   # parede longa de trás: botão do power bank (apertar com uma caneta)
+FURO_BOTAO = (POS_PB[0] + 12.0, POS_PB[0] + 24.0, 4.5, 12.5)   # parede longa de trás: botão do power bank (medido nas fotos: 13 a 22,3 mm da ponta)
 
 
 def caixa():
@@ -97,8 +97,8 @@ def batentes_pb():
 
 
 def suporte_expansor():
-    """C7: moldura presa na prateleira com 3 pinos C9. A placa do expansor apoia na borda (2 mm acima da prateleira, livre das soldas)
-    e fica presa pelas paredes baixas. O lado dos conectores fica aberto. Sem parafuso."""
+    """C7: moldura presa na prateleira com 3 pinos C14 (aba larga). A placa do expansor apoia na borda (2 mm acima da
+    prateleira, livre das soldas), fica presa para os 4 lados pelas paredes e travada para cima pelas abas dos 3 pinos C14. Sem parafuso."""
     x0, y0 = POS_ESP[0] + 0.5, POS_ESP[1] + 0.5
     L, W = M.EXP
     x1, y1 = x0 + L, y0 + W
@@ -106,6 +106,8 @@ def suporte_expansor():
     anel = cubo(x0 + 1.5, y0 - f - p, ZS, x1 + f + p, y1 + f + p, ZS + 2.0) - cubo(x0 + 4.0, y0 + 3.0, ZS - 1, x1 - 3.0, y1 - 3.0, ZS + 3)
     paredes = cubo(x0 + 1.5, y0 - f - p, ZS + 2.0, x1 + f + p, y1 + f + p, ZS + 4.5) - cubo(x0 - 5, y0 - f, ZS + 1, x1 + f, y1 + f, ZS + 6)
     import caixa_encaixe as E
+    for px, py in E.PINO_C7:
+        paredes = paredes - cil(px, py, ZS + 2.0, ZS + 6.0, 14.0)         # rebaixo na parede para a aba Ø13,4 do pino C14 passar sobre a placa
     m = anel + paredes
     for px, py in E.PINO_C7:
         m = m + (cubo(px - 5.5, py - 5.5, ZS, px + 5.5, y0 - f, ZS + 2) if py < y0 else cubo(px - 5.5, y1 + f, ZS, px + 5.5, py + 5.5, ZS + 2))
@@ -161,7 +163,7 @@ def travas():
     d.update({f'cunha da tampa {i + 1}': c for i, c in enumerate(E.cunhas_tampa())})
     d.update({f'cunha da dobradiça {i + 1}': c for i, c in enumerate(E.cunhas_dobradica())})
     d.update({f'pino da base {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_A1)})
-    d.update({f'pino do ESP32 {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_C7)})
+    d.update({f'pino do ESP32 {i + 1}': E.pino_aba_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_C7)})
     d.update({f'pino do semáforo {i + 1}': E.pino_posto(x, y, tz) for i, (x, y) in enumerate(E.PINO_SEM[:2])})
     d['pino do semáforo 3'] = E.pino_semaforo_posto()
     d.update({f'pino da chave {i + 1}': E.pino_posto(x, y, ZS) for i, (x, y) in enumerate(E.PINO_CH)})
@@ -278,13 +280,13 @@ if __name__ == '__main__':
     salvar(uniao([batente_pb(0, 0, 'x').rotate([0, 90, 0]).translate([0, k * 14, 0]) for k in range(5)]), 'C2_batentes_x5')   # deitados
     salvar(suporte_expansor(), 'C7_suporte_expansor')
     salvar(uniao([E.cunha().translate([(k % 5) * 25, (k // 5) * 11, 0]) for k in range(20)]), 'C8_cunhas_x20')       # 16 + 4 de reserva
-    salvar(uniao([E.pino_conico().translate([(k % 6) * 13, (k // 6) * 13, 0]) for k in range(14)]), 'C9_pinos_x14')  # 11 + 3 de reserva
+    salvar(uniao([E.pino_conico().translate([(k % 6) * 13, (k // 6) * 13, 0]) for k in range(11)]), 'C9_pinos_x11')  # 8 + 3 de reserva
     salvar(E.suporte_semaforo(), 'C10_suporte_semaforo')
     salvar(uniao([E.trava_eixo().translate([k * 12, 0, 0]) for k in range(2)]), 'C11_travas_eixo_x2')
     import chave as K
     for zb, nome in zip(K.ALTURAS, ('C13a_suporte_chave_baixo', 'C13b_suporte_chave_medio', 'C13c_suporte_chave_alto')):
         salvar(K.suporte(zb), nome)
-    salvar(uniao([E.pino_semaforo().translate([k * 17, 0, 0]) for k in range(2)]), 'C14_pinos_semaforo_x2')
+    salvar(uniao([E.pino_semaforo().translate([(k % 3) * 17, (k // 3) * 17, 0]) for k in range(6)]), 'C14_pinos_aba_x6')  # 3 ESP32 + 1 semáforo + 2 reserva
     # teste: furo deitado do eixo, eixo curto com a trava, cunha e pino (a cunha e o pino entram nas peças do teste do laser)
     bloco_t = cubo(0, 0, 0, 10, 16, 12) - cil_x(8, 6, -1, 11, 3.6) + cubo(9.9, 0, 0, 24, 16, 2) - cil(17, 8, -1, 3, E.D_PLAST)
     eixo_t = cil_x(0, 0, 0, 16, 3.2) - cubo(12, 1.0, -5, 13.9, 5, 5) - cubo(12, -5, -5, 13.9, -1.0, 5) - cubo(-1, -5, -5, 20, 5, -1.35)

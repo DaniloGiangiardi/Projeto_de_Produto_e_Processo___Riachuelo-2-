@@ -14,7 +14,7 @@ MESAS = {
     'mesa1_pecas_pequenas': ['A2a_lingueta_corpo', 'A2b_lingueta_garfo', 'A2c_lingueta_haste', 'A3_braco_biela', 'A3b_pino_braco',
                              'A5_dobradica', 'A7_eixo_garra', 'C11_travas_eixo_x2'],
     'mesa2_garra_e_base_do_servo': ['A4_garra_dentes', 'A1_base_servo_e_trilho'],
-    'mesa3_suportes_batentes_e_pinos': ['C7_suporte_expansor', 'C10_suporte_semaforo', 'C2_batentes_x5', 'C9_pinos_x14', 'C14_pinos_semaforo_x2'],
+    'mesa3_suportes_batentes_e_pinos': ['C7_suporte_expansor', 'C10_suporte_semaforo', 'C2_batentes_x5', 'C9_pinos_x11', 'C14_pinos_aba_x6'],
     'mesa4_cunhas': ['C8_cunhas_x20'],
     'mesa6_suporte_da_chave_3_alturas': ['C13a_suporte_chave_baixo', 'C13b_suporte_chave_medio', 'C13c_suporte_chave_alto'],
     # reposição: as peças que fazem força ou são finas (quebram primeiro). Imprimir com 100% de preenchimento.
@@ -33,8 +33,8 @@ LOTES = {
     'mesa2_garra_e_base_do_servo': ('Lote3_garra_e_base_do_servo', 'ANTES: medir o servo (topo do braço plástico até a orelha; o desenho reserva 19 mm). '
                                     'Suporte: "em todo lugar". Tirar todo o suporte de baixo do trilho da lingueta. '
                                     'Conferir: o servo entra no berço e a lingueta corre solta no trilho.'),
-    'mesa3_suportes_batentes_e_pinos': ('Lote4_suportes_batentes_pinos', 'Conferir: o expansor do ESP32 assenta no suporte; a placa do semáforo desliza no trilho; '
-                                        '14 pinos cônicos iguais (3 de reserva) e 2 pinos de aba larga para o fim do trilho do semáforo (1 de reserva).'),
+    'mesa3_suportes_batentes_e_pinos': ('Lote4_suportes_batentes_pinos', 'Conferir: o expansor do ESP32 assenta no suporte e os 3 pinos de aba larga (C14) travam ele por cima; a placa do semáforo desliza no trilho; '
+                                        '11 pinos cônicos C9 (3 de reserva) e 6 pinos de aba larga C14 (3 ESP32 + 1 semáforo + 2 de reserva).'),
     'mesa4_cunhas': ('Lote5_cunhas', '20 cunhas iguais: 8 nas paredes, 6 na tampa, 2 embaixo da dobradiça e 4 de reserva. Passar a unha ou um estilete na borda de baixo se tiver rebarba.'),
     'mesa6_suporte_da_chave_3_alturas': ('Lote6_suporte_da_chave_3_alturas', 'ANTES: medir a chave real. Da borda da placa (lado dos pinos) até o topo do corpo preto: o desenho usa 25 mm; largura da placa: 13,7 mm; espessura: 1,6 mm. '
                                          'Se alguma medida for diferente em mais de 0,5 mm, NÃO imprimir: avisar. São 3 suportes: 1 furinho = baixo, 2 = médio, 3 = alto. Começar pelo médio. '

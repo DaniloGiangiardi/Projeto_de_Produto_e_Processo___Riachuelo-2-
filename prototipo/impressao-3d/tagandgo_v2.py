@@ -30,7 +30,7 @@ SERVO = dict(corpo_c=22.7, corpo_l=12.4,          # SG90 22,2-22,7 x 11,8-12,4; 
              furos=(27.94, 28.32),                # entre centros SG90 / MG90S [C] -> furo oblongo
              braco_acima_orelha_max=19.0)         # topo do braço plástico acima da base da orelha: reserva 19 [medidas.md]; calços C1 sobem o servo se for menos
 PB = (149.0, 69.0, 15.0)                          # power bank ELG PB102BK [L]
-EXP = (68.6, 53.4)                                # expansor ESP32 [L]
+EXP = (66.5, 60.0)                                # expansor ESP32 [medido nas fotos com régua: 66,5 x 60,0 mm]
 QI = (75.0, 45.0, 1.0)                            # receptor Qi [E][MEDIR]
 CHAVE = (25.0, 13.7, 5.8)                         # chave fim de curso YL-99 [L]
 SEMAFORO = (56.0, 21.0, 11.0)                     # módulo semáforo [F distribuidor]

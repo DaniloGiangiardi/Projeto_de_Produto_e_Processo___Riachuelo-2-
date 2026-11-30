@@ -12,7 +12,7 @@ Medidas: 25 x 13,7 de placa + chave [loja]; micro chave 12,8 x 5,8 x 6,5 [ficha 
 alavanca de ~13,5 mm [foto]. O suporte C13 é separado e sai em 3 alturas, porque falta medir a peça real.
 """
 import numpy as np
-from manifold3d import Manifold
+from manifold3d import Manifold, CrossSection
 import tagandgo_v2 as M
 import tagandgo_v3 as C
 from tagandgo_v2 import cubo, cil, uniao
@@ -22,9 +22,9 @@ LARG, ESP = 13.7, 1.6            # placa
 CORPO = (12.8, 5.8, 6.5)         # micro chave
 PCB_Y = (0.25, 0.25 + ESP)       # a chave é soldada com as pernas na face dos componentes
 DOBR = (6.0, COMP + 0.4)         # dobradiça da alavanca (x, z)
-PONTA = (-7.5, COMP + 4.3)       # ponta solta da alavanca
+PONTA = (-12.5, COMP + 5.5)      # ponta solta da alavanca (~18,5 mm, medido na foto com régua)
 PINOS_X = (-2.54, 0.0, 2.54)     # VCC, GND, OUT
-XC = M.HOOK[0] + 2.8             # centro da placa: a ponta da alavanca fica embaixo da quina do gancho e a placa sobe sem bater no trilho
+XC = M.HOOK[0] + 7.5             # centro da placa: a alavanca real (18,5 mm) passa livre do trilho e o gancho aperta perto da ponta
 ALTURAS = (12.8, 13.5, 14.2)     # onde a placa apoia em cada suporte C13 (baixo, médio, alto)
 ZB = ALTURAS[1]
 X_TOQUE = M.HOOK[0] - M.GANCHO_X - XC          # quina do gancho que aperta a alavanca (local)
@@ -109,7 +109,7 @@ def suporte(zb=ZB):
     import caixa_encaixe as E
     y0 = M.HOOK[1]
     ya, yb = y0 - 3.5, y0 + RANHURA_Y[1] + 1.6
-    s = cubo(XC - 9.4, ya, 0, XC + 9.4, yb + 0.5, 2) + cubo(XC - 9.4, yb, 0, XC + 11.7, y0 + 18.5, 2)
+    s = cubo(XC - 9.4, ya, 0, XC + 9.4, yb + 0.5, 2) + cubo(XC - 9.4, yb, 0, XC + 10.0, y0 + 18.5, 2)
     for sg in (-1, 1):
         a, b = sorted((XC + sg * 5.2, XC + sg * 9.4))
         s = s + cubo(a, ya, 0, b, yb, zb)                                        # apoio da placa
@@ -117,6 +117,11 @@ def suporte(zb=ZB):
         g0, g1 = sorted((XC + sg * 5.0, XC + sg * 7.15))
         s = s + (cubo(a, ya, zb - 0.1, b, yb, zb + ALT_RANHURA) - cubo(g0, y0 + RANHURA_Y[0], zb, g1, y0 + RANHURA_Y[1], zb + ALT_RANHURA + 1))
     s = s + cubo(XC - 9.4, ya, 0, XC + 9.4, ya + 1.4, zb - 5.0)                  # travessa atrás, abaixo dos pinos
+    # trava elástica de encaixe (snap-fit) atrás do corpo da chave: impede a placa de subir com a garra aberta, sem cola nem parafuso
+    # chanfros de 45° embaixo e em cima para imprimir sem suporte e encaixar fácil por cima
+    pts = [[3.15, -zb + 0.5], [4.75, -zb + 0.5], [4.75, 27.2], [3.15, 27.2], [2.25, 26.3], [2.25, 25.95], [3.15, 25.05]]
+    trava = Manifold.extrude(CrossSection([pts]), 3.0).rotate([90, 0, 90]).translate([XC + 4.2, y0, zb])
+    s = s + trava
     for px, py in E.PINO_CH:
         s = s - cil(194.0 - py, px + 9.0, -1, 3, E.D_PLAST)
     for k in range(ALTURAS.index(zb) + 1):

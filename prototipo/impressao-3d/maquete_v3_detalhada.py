@@ -164,7 +164,7 @@ if __name__ == '__main__':
              parte('Suporte do expansor (C7)', 'impressa', [('#a16207', C.suporte_expansor())]),
              parte('Suporte do semáforo (C10)', 'impressa', [('#a16207', E.suporte_semaforo())]),
              parte('Pinos da base do servo (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_A1]),
-             parte('Pinos do suporte do ESP32 (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_C7]),
+             parte('Pinos do suporte do ESP32 (C14)', 'impressa', [('#16a34a', E.pino_aba_posto(x, y, C.ZS)) for x, y in E.PINO_C7]),
              parte('Pinos do semáforo (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, TZ_A)) for x, y in E.PINO_SEM[:2]] + [('#16a34a', E.pino_semaforo_posto())]),
              parte('Suporte da chave (C13)', 'impressa', [('#a16207', P(CH.suporte()))]),
              parte('Pinos do suporte da chave (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_CH]),

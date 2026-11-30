@@ -221,13 +221,21 @@ for n, m in cunhas_p.items():
     entra_peca(n.capitalize(), m, (1, 0, 0), ob, 25)
     ob[n] = m
 entra_peca('Power bank, por trás (troca, sem a parede de trás)', pb_m, (0, 1, 0), {k: o for k, o in ob.items() if k not in ('power bank', 'parede de trás')}, 80)
-for nome, m, pre in (('Base do servo', A1, 'pino da base'), ('Suporte do ESP32', C7, 'pino do ESP32')):
-    entra_peca(nome + ', por cima', m, (0, 0, 1), ob)
-    ob[nome] = m
-    for n, p in TRAVAS.items():
-        if n.startswith(pre):
-            entra_peca(n.capitalize(), p, (0, 0, 1), {k: o for k, o in ob.items() if k != 'prateleira'}, 60)
-            ob[n] = p
+entra_peca('Base do servo, por cima', A1, (0, 0, 1), ob)
+ob['Base do servo'] = A1
+for n, p in TRAVAS.items():
+    if n.startswith('pino da base'):
+        entra_peca(n.capitalize(), p, (0, 0, 1), {k: o for k, o in ob.items() if k != 'prateleira'}, 60)
+        ob[n] = p
+entra_peca('Suporte do ESP32, por cima', C7, (0, 0, 1), ob)
+ob['Suporte do ESP32'] = C7
+exp = uniao([m for _, m in KD.esp32_expansor()])
+entra_peca('Expansor do ESP32, por cima', exp, (0, 0, 1), ob, 50)
+ob['expansor'] = exp
+for n, p in TRAVAS.items():
+    if n.startswith('pino do ESP32'):
+        entra_peca(n.capitalize(), p, (0, 0, 1), {k: o for k, o in ob.items() if k != 'prateleira'}, 60)
+        ob[n] = p
 entra_peca('Suporte da chave, deslizando na prateleira por baixo do trilho (14 mm)', TRAVAS['suporte da chave'], (1, 0, 0), ob, 14)
 entra_peca('Suporte da chave, descendo até a prateleira ao lado do trilho', TRAVAS['suporte da chave'].translate([14, 0, 0]), (0, 0, 1), ob, 50)
 ob['suporte da chave'] = TRAVAS['suporte da chave']
@@ -236,10 +244,10 @@ for n in ('pino da chave 1', 'pino da chave 2'):
     ob[n] = TRAVAS[n]
 placa = uniao([m for _, m in K.A_estaticas()] + [m for _, m in K.A_alavanca(False)])
 moveis = {'lingueta': P(M.a_lingueta(M.ling_off(M.ANG_SOLTA))), 'braço': P(M.a_braco(M.ANG_SOLTA)), 'servo': uniao([m for _, m in MQ.servo])}
-entra_peca('Placa da chave, por cima (lingueta recuada)', placa, (0, 0, 1), {**ob, **moveis}, 60, 60)
-presa_ch = v(placa.translate([0, 0, 8.0]), TAMPA) > 0.05 and all(v(placa.translate(d), TRAVAS['suporte da chave']) > 0.05 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1)))
+entra_peca('Placa da chave, por cima (lingueta recuada; passa pela trava elástica)', placa, (0, 0, 1), {**{k: o for k, o in ob.items() if k != 'suporte da chave'}, **moveis}, 60, 60)
+presa_ch = all(v(placa.translate(d), TRAVAS['suporte da chave']) > 0.05 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)))
 ok_s &= presa_ch
-lin.append('Placa da chave: ' + ('presa pela ranhura; com a tampa fechada não sai' if presa_ch else 'SOLTA'))
+lin.append('Placa da chave: ' + ('presa nos 6 sentidos pelo suporte C13 (ranhura + trava elástica, mesmo com a garra aberta)' if presa_ch else 'SOLTA'))
 for zb in K.ALTURAS:
     sup, pl = P(K.suporte(zb)), uniao([m for _, m in K.A_estaticas(zb)])
     bt = [n for n, o in {**{k: x for k, x in ob.items() if k not in ('suporte da chave', 'placa da chave')}, **moveis}.items() if v(sup, o) > (5.0 if 'pino' in n else 0.05) or v(pl, o) > 0.05]
@@ -247,10 +255,10 @@ for zb in K.ALTURAS:
     ok_s &= not bt and v(sup, pl) < 0.05
     lin.append(f'Suporte com a placa a {zb:.1f} mm: ' + ('não bate em nada' if not bt and v(sup, pl) < 0.05 else 'BATE em ' + ', '.join(bt)))
 ob['placa da chave'] = placa
-exp = uniao([m for _, m in KD.esp32_expansor()])
-presa_e = all(v(exp.translate(d), C7) > 0.05 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)))
+pinos_esp = uniao([TRAVAS[f'pino do ESP32 {i + 1}'] for i in range(3)])
+presa_e = all(v(exp.translate(d), C7) > 0.05 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1))) and v(exp.translate([0, 0, 0.8]), pinos_esp) > 0.05
 ok_s &= presa_e
-lin.append('Expansor do ESP32: ' + ('preso para os 4 lados (para cima, só o peso e os cabos)' if presa_e else 'ESCORREGA'))
+lin.append('Expansor do ESP32: ' + ('preso nos 6 sentidos (moldura C7 + 3 pinos C14 de aba larga)' if presa_e else 'SOLTO'))
 # tampa montada na bancada
 tb = {'tampa': TAMPA}
 entra_peca('Dobradiça, por cima da tampa', A5, (0, 0, 1), tb)

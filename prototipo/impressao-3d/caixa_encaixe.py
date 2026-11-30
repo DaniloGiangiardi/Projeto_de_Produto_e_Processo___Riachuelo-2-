@@ -35,8 +35,8 @@ ABA_CURTA = [15.0, 57.0]
 ESP_Z = [26.0, 48.0]                                   # espigas da parede curta (z)
 ESP_TAMPA = {0: [-8.0, 137.0, 218.0], 1: [-8.0, 156.0, 218.0]}   # espigas de cima: 0 = frente, 1 = trás
 PINO_A1 = [(93.0, 50.2), (121.0, 33.0), (112.0, 59.5), (79.0, 28.0)]
-PINO_CH = [(122.0, 10.8), (122.0, 21.5)]                # suporte da chave (C13)
-PINO_C7 = [(165.0, 10.0), (205.0, 10.0), (208.0, 76.5)]
+PINO_CH = [(122.0, 7.5), (122.0, 18.0)]                 # suporte da chave (C13)
+PINO_C7 = [(167.0, 8.0), (207.0, 8.0), (208.0, 78.0)]
 PINO_SEM = [(28.0, 53.0), (64.0, 53.0), (C.POS_SEM[0] + M.SEMAFORO[0] + 5.2, C.POS_SEM[1] + M.SEMAFORO[1] / 2)]
 D_FURO = 4.8                                           # furo dos pinos C9 no MDF (o laser abre mais 0,1 a 0,25)
 D_PLAST = 6.0                                          # furo dos pinos C9 no plástico (a impressão fecha uns 0,2 a 0,3)
@@ -252,10 +252,15 @@ def pino_semaforo():
     return cil(0, 0, 0, 2.0, 13.4) + pino_conico().translate([0, 0, 1.85]) + cil(0, 0, 1.9, 3.85, 8.0)
 
 
+def pino_aba_posto(x, y, z):
+    """C14 no lugar: z = face de cima da chapa de MDF (prende o suporte de 2 mm e a aba de Ø13,4 segura a placa em +z)."""
+    return pino_semaforo().rotate([180, 0, 0]).translate([x, y, z + 2.0 + 3.85])
+
+
 def pino_semaforo_posto():
     tz = H + M.CAMADAS_A * T
     x, y = PINO_SEM[2]
-    return pino_semaforo().rotate([180, 0, 0]).translate([x, y, tz + 2.0 + 3.85])
+    return pino_aba_posto(x, y, tz)
 
 
 def trava_eixo():
