@@ -159,7 +159,29 @@ if __name__ == '__main__':
     def parte(nome, grupo, pecas, mov=None):
         return {'nome': nome, 'grupo': grupo, 'mov': mov, 'cor': pecas[0][0], 'pecas': [dict(cor=c, **pack(m)) for c, m in pecas]}
 
-    comum = [parte('Caixa (MDF)', 'casca', [('#c8a77a', C.caixa())]),
+    import carcacas_lisas as CL
+    f_frente = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(219.3, z) for z in CL.Z_PINOS_LAT] + [(139.5, C.H - 6.0)]
+    f_tras = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(219.5, z) for z in CL.Z_PINOS_LAT]
+    f_esq = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(81.3, z) for z in CL.Z_PINOS_LAT]
+    f_dir = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(81.3, z) for z in CL.Z_PINOS_LAT]
+    caixa_m3 = uniao([c.solido() for c in [
+        CL.parede_longa_lisa(0, f_frente, CL.D_M3_MDF), CL.parede_longa_lisa(1, f_tras, CL.D_M3_MDF),
+        CL.parede_curta_lisa(0, f_esq, CL.D_M3_MDF), CL.parede_curta_lisa(1, f_dir, CL.D_M3_MDF), CL.fundo_liso()]])
+    tampas_m3 = CL.tampas_lisas(CL.D_M3_MDF)
+    for ch in tampas_m3:
+        ch.furos = [(x, y, CL.D_FURO_MDF) for x, y in E.PINO_SEM] + [(px, py, CL.D_M3_MDF) for _, _, _, _, _, px, py in CL.PONTOS_TAMPA]
+    tampa_m3 = uniao([c.solido() for c in tampas_m3])
+    cols_m3 = [CL.coluna_encaixe(x0, y0, x1, y1, z0, z1, px, py, com_furo_topo=(nm != 'col_FL'), d_piloto=CL.D_M3_PILOTO)
+               for nm, x0, y0, x1, y1, z0, z1, (px, py) in CL.COLUNAS_ENCAIXE] + [CL.bloco_frente_centro_encaixe(CL.D_M3_PILOTO)]
+    paraf_lat_m = cil(0, 0, 0, 1.8, 5.5) + cil(0, 0, 1.7, 10.0, 3.0)
+    paraf_tampa_m = cil(0, 0, 0, 1.8, 5.5) + cil(0, 0, 1.7, 16.0, 3.0)
+    ps_lat = ([paraf_lat_m.rotate([-90, 0, 0]).translate([px, -M.MDF - 1.8, pz]) for px, pz in f_frente]
+              + [paraf_lat_m.rotate([90, 0, 0]).translate([px, C.LY + M.MDF + 1.8, pz]) for px, pz in f_tras]
+              + [paraf_lat_m.rotate([0, 90, 0]).translate([-M.MDF - 1.8, py, pz]) for py, pz in f_esq]
+              + [paraf_lat_m.rotate([0, -90, 0]).translate([C.LX + M.MDF + 1.8, py, pz]) for py, pz in f_dir])
+    ps_tampa = [paraf_tampa_m.rotate([180, 0, 0]).translate([px, py, TZ_A + 1.8]) for _, _, _, _, _, px, py in CL.PONTOS_TAMPA]
+
+    comum = [parte('Caixa (MDF)', 'casca', [('#c8a77a', caixa_m3)]),
              parte('Batentes do power bank (C2)', 'impressa', [('#a16207', C.batentes_pb())]),
              parte('Suporte do expansor (C7)', 'impressa', [('#a16207', C.suporte_expansor())]),
              parte('Suporte do semáforo (C10)', 'impressa', [('#a16207', E.suporte_semaforo())]),
@@ -168,8 +190,9 @@ if __name__ == '__main__':
              parte('Pinos do semáforo (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, TZ_A)) for x, y in E.PINO_SEM[:2]] + [('#16a34a', E.pino_semaforo_posto())]),
              parte('Suporte da chave (C13)', 'impressa', [('#a16207', P(CH.suporte()))]),
              parte('Pinos do suporte da chave (C9)', 'impressa', [('#16a34a', E.pino_posto(x, y, C.ZS)) for x, y in E.PINO_CH]),
-             parte('Cunhas das paredes (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_paredes()]),
-             parte('Cunhas da tampa (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_tampa()]),
+             parte('Colunas internas M3 (PLA)', 'impressa', [('#0284c7', m) for m in cols_m3]),
+             parte('Parafusos M3 laterais (17×)', 'comprada', [('#94a3b8', m) for m in ps_lat]),
+             parte('Parafusos M3 da tampa (4×)', 'comprada', [('#94a3b8', m) for m in ps_tampa]),
              parte('Cunhas da dobradiça (C8)', 'impressa', [('#dc2626', m) for m in E.cunhas_dobradica()]),
              parte('Eixo da garra (A7)', 'impressa', [('#be185d', P(M.a_eixo().translate([M.A_GX, M.A_EIXO_Y, M.A_GZ0 + M.A_EIXO_DZ])))]),
              parte('Trava do eixo (C11)', 'impressa', [('#16a34a', E.trava_eixo_posta())])] + [parte(n, 'comprada', ps) for n, ps in comuns_det] + \
@@ -183,7 +206,7 @@ if __name__ == '__main__':
         [parte('Embreagem: copo e mola', 'comprada', copo), parte('Embreagem: carretel', 'comprada', carr, 'carretel'),
          parte('Embreagem: esferas', 'comprada', [(c, m.translate([-ec[0], -ec[1], 0])) for c, m in esf], 'esferas')] + \
         [parte('Alavanca da chave', 'comprada', [(c, m.translate([-pa[0], -pa[1], -pa[2]])) for c, m in CH.A_alavanca(False)], 'alavanca')]
-    A = comum_A + [parte('Prateleira (MDF)', 'casca', [('#b08d5e', C.prateleira())]), parte('Tampa (3 chapas MDF)', 'casca', [('#d9bc8c', C.a_tampa())]),
+    A = comum_A + [parte('Prateleira (MDF)', 'casca', [('#b08d5e', C.prateleira())]), parte('Tampa (3 chapas MDF)', 'casca', [('#d9bc8c', tampa_m3)]),
                  parte('Garra com dentes', 'impressa', [('#db2777', loc(P(M.a_garra()), pg))], 'garra'),
                  parte('Dobradiça', 'impressa', [('#be185d', P(M.a_dobradica()))]),
                  parte('Base do servo e trilho', 'impressa', [('#ea580c', P(M.a_base_mecanismo()))]),

@@ -23,12 +23,24 @@ def parte(nome, cor, m, casca=False):
 
 
 def main():
+    import carcacas_lisas as CL
     H, madeira = C.H, '#c8a77a'
-    mdf = [parte('Fundo (MDF)', madeira, E.fundo().solido(), True)]
-    for c, n in zip(E.paredes(), ('Parede longa 1 (MDF)', 'Parede longa 2 (MDF)', 'Parede curta 1 (MDF)', 'Parede curta 2 (MDF)')):
+    f_frente = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(219.3, z) for z in CL.Z_PINOS_LAT] + [(139.5, C.H - 6.0)]
+    f_tras = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(219.5, z) for z in CL.Z_PINOS_LAT]
+    f_esq = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(81.3, z) for z in CL.Z_PINOS_LAT]
+    f_dir = [(4.7, z) for z in CL.Z_PINOS_LAT] + [(81.3, z) for z in CL.Z_PINOS_LAT]
+    paredes_m3 = [
+        CL.parede_longa_lisa(0, f_frente, CL.D_M3_MDF), CL.parede_longa_lisa(1, f_tras, CL.D_M3_MDF),
+        CL.parede_curta_lisa(0, f_esq, CL.D_M3_MDF), CL.parede_curta_lisa(1, f_dir, CL.D_M3_MDF),
+    ]
+    tampas_m3 = CL.tampas_lisas(CL.D_M3_MDF)
+    for ch in tampas_m3:
+        ch.furos = [(x, y, CL.D_FURO_MDF) for x, y in E.PINO_SEM] + [(px, py, CL.D_M3_MDF) for _, _, _, _, _, px, py in CL.PONTOS_TAMPA]
+    mdf = [parte('Fundo (MDF)', madeira, CL.fundo_liso().solido(), True)]
+    for c, n in zip(paredes_m3, ('Parede longa 1 (MDF)', 'Parede longa 2 (MDF)', 'Parede curta 1 (MDF)', 'Parede curta 2 (MDF)')):
         mdf.append(parte(n, madeira, c.solido(), True))
     mdf.append(parte('Prateleira (MDF)', '#b08d5e', C.prateleira(), True))
-    for c, n in zip(E.tampas()[::-1], ('Tampa: chapa 3 (de baixo)', 'Tampa: chapa 2 (meio)', 'Tampa: chapa 1 (de cima)')):
+    for c, n in zip(tampas_m3[::-1], ('Tampa: chapa 3 (de baixo)', 'Tampa: chapa 2 (meio)', 'Tampa: chapa 1 (de cima)')):
         mdf.append(parte(n, '#d9bc8c', c.solido(), True))
     extras = []
     # teste de montagem da lingueta: peças soltas com o servo em 90° e o caminho de cada uma (no referencial da caixa)
