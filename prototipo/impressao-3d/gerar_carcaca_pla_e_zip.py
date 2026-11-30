@@ -106,13 +106,13 @@ caixa_pla = (caixa_pla
              + cubo(192.0, C.LY - 2.5, C.Z_PRAT - 3.0, C.LX, C.LY, C.Z_PRAT)             # parede trás (dir do PB)
              + cubo(0, 0, C.Z_PRAT - 3.0, 2.5, C.LY, C.Z_PRAT)                           # parede esquerda
              + cubo(C.LX - 2.5, 0, C.Z_PRAT - 3.0, C.LX, C.LY, C.Z_PRAT))                # parede direita
-# 4 colunas internas M3 JÁ FUNDIDAS diretamente nas paredes da carcaça PLA (1 único sólido, sem peça solta!)
+# 4 colunas internas M3 JÁ FUNDIDAS diretamente nas paredes e no chão (z=0..H -> ZERO overhang, 0 colisão com PB/Qi/Cabo!)
 for _, x0, y0, x1, y1, px, py in CL.PONTOS_TAMPA:
     xa = 0.0 if x0 < 1.0 else x0
     xb = C.LX if x1 > C.LX - 1.0 else x1
     ya = 0.0 if y0 < 1.0 else y0
     yb = C.LY if y1 > C.LY - 1.0 else y1
-    caixa_pla = caixa_pla + (cubo(xa - 0.5, ya - 0.5, C.Z_PRAT - 3.0, xb + 0.5, yb + 0.5, C.H)
+    caixa_pla = caixa_pla + (cubo(xa - 0.5, ya - 0.5, 0.0, xb + 0.5, yb + 0.5, C.H)
                              - cil(px, py, C.H - 9.0, C.H + 1.0, CL.D_M3_PILOTO))
     caixa_pla = caixa_pla ^ cubo(-T, -T, -T, C.LX + T, C.LY + T, C.H)
 
@@ -122,11 +122,17 @@ for ch in tampas_m3:
     ch.furos = [(x, y, CL.D_FURO_MDF) for x, y in E.PINO_SEM] + [(px, py, CL.D_M3_MDF) for _, _, _, _, _, px, py in CL.PONTOS_TAMPA]
 tampa_pla = uniao([c.solido() for c in tampas_m3])
 
-# Prateleira 3 mm (sem abas laterais, apoia no degrau interno da caixa PLA!)
+# Prateleira 3 mm (sem abas laterais, apoia no degrau interno da caixa PLA e tem entalhes de folga 0,4 mm nas 4 colunas M3!)
 rs = [C.FURO_CABO, C.furo_servo_A()]
 prat_f = E.ret(0.3, 0.3, C.LX - 0.3, C.LY - 0.3)
 for r in rs:
     prat_f = prat_f - E.ret(*r)
+for _, x0, y0, x1, y1, _, _ in CL.PONTOS_TAMPA:
+    xa = 0.0 if x0 < 1.0 else x0
+    xb = C.LX if x1 > C.LX - 1.0 else x1
+    ya = 0.0 if y0 < 1.0 else y0
+    yb = C.LY if y1 > C.LY - 1.0 else y1
+    prat_f = prat_f - E.ret(xa - 0.9, ya - 0.9, xb + 0.9, yb + 0.9)
 prat_pla = E.Chapa('Prateleira PLA', prat_f, [(x, y, CL.D_FURO_MDF) for x, y in E.PINO_A1 + E.PINO_C7 + E.PINO_CH],
                    lambda m: m.translate([0, 0, C.Z_PRAT])).solido()
 
