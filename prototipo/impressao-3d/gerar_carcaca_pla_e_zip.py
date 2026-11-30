@@ -106,9 +106,15 @@ caixa_pla = (caixa_pla
              + cubo(192.0, C.LY - 2.5, C.Z_PRAT - 3.0, C.LX, C.LY, C.Z_PRAT)             # parede trás (dir do PB)
              + cubo(0, 0, C.Z_PRAT - 3.0, 2.5, C.LY, C.Z_PRAT)                           # parede esquerda
              + cubo(C.LX - 2.5, 0, C.Z_PRAT - 3.0, C.LX, C.LY, C.Z_PRAT))                # parede direita
-# 4 colunas internas M3 JÁ INTEGRADAS na carcaça PLA (furo piloto 2,7 mm no topo para os 4 parafusos M3x16 da tampa!)
+# 4 colunas internas M3 JÁ FUNDIDAS diretamente nas paredes da carcaça PLA (1 único sólido, sem peça solta!)
 for _, x0, y0, x1, y1, px, py in CL.PONTOS_TAMPA:
-    caixa_pla = caixa_pla + (cubo(x0, y0, C.ZS + 0.2, x1, y1, C.H) - cil(px, py, C.H - 9.0, C.H + 1.0, CL.D_M3_PILOTO))
+    xa = 0.0 if x0 < 1.0 else x0
+    xb = C.LX if x1 > C.LX - 1.0 else x1
+    ya = 0.0 if y0 < 1.0 else y0
+    yb = C.LY if y1 > C.LY - 1.0 else y1
+    caixa_pla = caixa_pla + (cubo(xa - 0.5, ya - 0.5, C.Z_PRAT - 3.0, xb + 0.5, yb + 0.5, C.H)
+                             - cil(px, py, C.H - 9.0, C.H + 1.0, CL.D_M3_PILOTO))
+    caixa_pla = caixa_pla ^ cubo(-T, -T, -T, C.LX + T, C.LY + T, C.H)
 
 # Tampa 9 mm (mesma geometria exata da A_parafuso_M3)
 tampas_m3 = CL.tampas_lisas(CL.D_M3_MDF)
