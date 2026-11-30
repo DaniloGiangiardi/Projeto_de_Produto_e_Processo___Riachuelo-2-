@@ -186,7 +186,7 @@ function animMont(now){anims.forEach(a=>{if(a.done)return;if(now<a.t0){a.it.h.vi
  const dv=a.vec||[0,0,70],bs=a.it.base||[0,0,0];a.it.h.position.copy(dirLocal(a.it,[bs[0]+dv[0]*(1-e),bs[1]+dv[1]*(1-e),bs[2]+dv[2]*(1-e)]));a.it.mats.forEach(m=>{m.transparent=true;m.opacity=(a.it.shell?(transp?.22:1):1)*(a.opaco?1:0.1+0.9*e)});if(x>=1){a.done=true;fimAnim(a.it)}})}
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,4000),ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,4000),ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI;ctl.minDistance=35;ctl.maxDistance=1200;ctl.screenSpacePanning=true;ctl.addEventListener('start',()=>{voo=null;camAuto=false});
 scene.add(new THREE.HemisphereLight(0xffffff,0x8090a0,0.85));const s1=new THREE.DirectionalLight(0xffffff,0.75);s1.position.set(200,400,250);scene.add(s1);const s2=new THREE.DirectionalLight(0xffffff,0.3);s2.position.set(-300,150,-200);scene.add(s2);
 const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
 let V='A',D=null,root=null,items=[],G={},idx=0,tgt=null,cur={},playing=null,transp=true,shake=0;const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
