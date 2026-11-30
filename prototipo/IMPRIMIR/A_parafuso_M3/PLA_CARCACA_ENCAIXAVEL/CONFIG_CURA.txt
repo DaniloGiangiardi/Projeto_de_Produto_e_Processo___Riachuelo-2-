@@ -1,9 +1,9 @@
 === CARCACA 100% PLA ENCAIXAVEL (SEM USAR MDF/LASER) ===
-Corte em x = 148 mm com encaixe em degrau (folga 0,3 mm) para caber na Ender-3 Pro (220 x 220 mm).
+Fundo 100% plano na mesa (z=0), corte em x=148 mm com encaixe vertical tipo quebra-cabeca (folga 0,25 mm).
+As 4 colunas com furo piloto M3 (2,7 mm) JA VEM INTEGRADAS por dentro da carcaca PLA!
 
-1) MESA_3_CARCACA_PLA_ESQ.stl             -> 3 paredes, 20% giroide, SEM suporte (apoio reto no fundo)
+1) MESA_3_CARCACA_PLA_ESQ.stl             -> 3 paredes, 20% giroide, SEM suporte
 2) MESA_4_CARCACA_PLA_DIR_E_PRATELEIRA.stl -> 3 paredes, 20% giroide, SEM suporte
 3) MESA_5_TAMPA_PLA_2_METADES.stl         -> 4 paredes, 25% giroide, SEM suporte
 
-Montagem: encaixe a metade direita na esquerda pelo degrau (pode pingar super bonder na junta se quiser permanente)
-e use normalmente as colunas M3 da MESA_2 para parafusar a tampa com os 4 parafusos M3 x 16 mm!
+Montagem: encaixe as 2 metades (pode dar gotinha de super bonder na junta) e feche a tampa com 4x M3 x 16 mm!
