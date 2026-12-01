@@ -16,7 +16,7 @@ prototipo/
 │   ├── PT-300_liberacao/                braço do servo
 │   ├── PT-400_indicacao/                (só comprados)
 │   └── PT-500_controle_e_energia/       ligações e firmware
-├── 2-fabricacao/                 4 mesas da Ender, Cura, montagem passo a passo, verificação e imagens
+├── 2-fabricacao/                 4 mesas da Ender, Cura, montagem passo a passo, STEP de montagem (Fusion), verificação e imagens
 ├── 3-software/                   plano do software e servidor Flask (fora da fronteira do produto)
 ├── 4-ferramentas/                scripts que geram e conferem as peças; visualizador_v4.html
 └── 9-historico/                  versões anteriores (v3 com MDF ou PLA em 2 metades, gerações antigas, outubro)
@@ -42,9 +42,10 @@ cd prototipo/4-ferramentas
 python tagandgo_v4.py     # peças → 1-produto/ e mesas → 2-fabricacao/mesas/
 python verificar_v4.py    # testes → 2-fabricacao/VERIFICACAO_v4.md
 python renders_v4.py      # imagens → 2-fabricacao/renders/ e visualizador_v4.html
+python montagem_v4.py     # montagem de conjunto STEP (Fusion) e interferências → 2-fabricacao/montagem/
 ```
 
-Dependências: `manifold3d`, `trimesh`, `numpy`, `matplotlib`. Os scripts da v3 (`tagandgo_v2.py`, `tagandgo_v3.py`, `mesas_impressao.py`, `carcacas_lisas.py`, `gerar_carcaca_pla_e_zip.py` e `verificar.py`) continuam funcionando e gravam dentro de `9-historico/v3_versao_A_MDF_e_PLA/`.
+Dependências: `manifold3d`, `trimesh`, `numpy`, `matplotlib` e, para o STEP, `cadquery-ocp`. Os scripts da v3 (`tagandgo_v2.py`, `tagandgo_v3.py`, `mesas_impressao.py`, `carcacas_lisas.py`, `gerar_carcaca_pla_e_zip.py` e `verificar.py`) continuam funcionando e gravam dentro de `9-historico/v3_versao_A_MDF_e_PLA/`.
 
 ## Pendências
 

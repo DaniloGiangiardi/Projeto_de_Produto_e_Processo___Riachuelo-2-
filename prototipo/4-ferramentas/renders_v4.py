@@ -113,6 +113,20 @@ def _pack(m):
     return {'v': base64.b64encode(v.tobytes()).decode(), 'f': base64.b64encode(f.tobytes()).decode()}
 
 
+def _comprados_realistas():
+    import montagem_v4 as MV
+    arv = MV.conjunto()
+    res = {}
+    for g in ('2 Comprados', '3 Fiação', '4 Fixadores'):
+        for item, subs in arv[g].items():
+            embaixo = item.startswith(('Power bank', 'Receptor Qi')) or item.startswith('Cabo USB')
+            for sub, m, cor in subs:
+                if 'M3x40' in sub or 'M3x10' in sub:
+                    continue
+                res[f'{item} / {sub}'] = dict(m=_pack(m), cor=cor, exp=0 if embaixo else 45)
+    return res
+
+
 def visualizador(caminho):
     import json
     comp = V.comprados()
@@ -125,8 +139,7 @@ def visualizador(caminho):
             'lingueta': dict(m=_pack(V.lingueta(0.0)), cor='#16a34a', nome='V4-5 Lingueta', exp=85),
             'braco': dict(m=_pack(V.braco(0.0)), cor='#2563eb', nome='V4-6 Braço', exp=45),
         },
-        'comprados': {k: dict(m=_pack(v), exp=(0 if k in ('power bank', 'receptor Qi', 'plugue USB do power bank (90°)') else 45))
-                      for k, v in comp.items() if k != 'parafuso do eixo M3x40'},
+        'comprados': _comprados_realistas(),
         'eixo_garra': [V.XA, V.ZA], 'eixo_servo': [V.XS, V.ZSV], 'R': V.R_BIELA, 'ang': V.ANG, 'x_pino_t': V.X_PINO_T,
         'preso': 1.75,
     }
@@ -142,7 +155,7 @@ HTML = r'''<!DOCTYPE html>
 #ui h3{margin:0 0 6px;font-size:14px} #ui label{display:block;margin:2px 0} button{margin:4px 4px 0 0;padding:4px 8px}
 #msg{margin-top:6px;color:#b91c1c;min-height:16px}</style></head><body>
 <div id="ui"><h3>Tag&amp;Go v4</h3>
-<div id="lista"></div><label><input type="checkbox" id="cmp" checked> peças compradas</label>
+<div id="lista"></div><label><input type="checkbox" id="cmp" checked> comprados, fios e parafusos</label>
 <label>explodir <input type="range" id="exp" min="0" max="1" step="0.01" value="0"></label>
 <label>abrir a garra <input type="range" id="gar" min="0" max="60" step="0.5" value="0"></label>
 <button id="trv">Liberar</button> <span id="est">travada</span>
@@ -171,7 +184,7 @@ for(const [k,p] of Object.entries(D.pecas)){const g=new THREE.Group();const m=ma
  g.exp=p.exp;cena.add(g);grupos[k]=g;
  const l=document.createElement('label');l.innerHTML=`<input type="checkbox" checked> ${p.nome}`;l.firstChild.onchange=e=>g.visible=e.target.checked;lista.appendChild(l);}
 const comprados=new THREE.Group();
-for(const [k,p] of Object.entries(D.comprados)){const m=malha(p.m,'#334155',0.55);m.userData.exp=p.exp;comprados.add(m);}
+for(const [k,p] of Object.entries(D.comprados)){const m=malha(p.m,p.cor||'#334155',1);m.userData.exp=p.exp;comprados.add(m);}
 cena.add(comprados);document.getElementById('cmp').onchange=e=>comprados.visible=e.target.checked;
 let b=-D.ang, alvo=-D.ang, gar=0;
 function off(b){return D.eixo_servo[0]+D.R*Math.sin(b*Math.PI/180)-D.x_pino_t;}

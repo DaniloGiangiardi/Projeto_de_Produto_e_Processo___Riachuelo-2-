@@ -59,6 +59,7 @@ PT-000  Protótipo Tag&Go v4
 | 2 | PT-560 | Power bank 10.000 mAh | 1 | C | |
 | 2 | PT-570 | Receptor Qi | 1 | C | no rebaixo do fundo da base |
 | 2 | PT-580 | Cabo USB-A 90° para micro-USB 90°, ~25 cm | 1 | C | **compra nova**: o cabo reto da v3 não cabe na zona de 14 mm |
+| 2 | PT-590 | Adaptador micro-USB fêmea para USB-C macho 90° (Qi → entrada do power bank) | 1 | C | **compra nova**, se o USB-C do power bank aceitar carga |
 
 ## v3 → v4
 
@@ -77,5 +78,7 @@ PT-000  Protótipo Tag&Go v4
 - **Alavanca da chave:** o modelo da chave é uma caixa. O fundo do gancho fecha 1,4 mm abaixo do topo do corpo da chave, mas a posição exata da alavanca precisa ser medida. O ajuste fino é dobrar a alavanca metálica.
 - **Braço plástico do servo:** medir a altura dele acima da orelha no servo comprado. O projeto aceita de 14,0 a 16,7 mm.
 - **Furos dos LEDs:** o passo de 12,5 mm entre os LEDs do semáforo é estimado. Os furos são de 9,5 mm para dar folga.
+- **Carga do power bank:** a montagem realista (`2-fabricacao/montagem/`) mostrou que o plugue do receptor Qi não cabe na entrada micro-USB da lateral do power bank. A v4 usa a entrada USB-C da face curta, com um adaptador de 90°. Falta conferir se esse USB-C aceita carga; se não aceitar, a base precisa de ~10 mm a mais de largura.
+- **Pinos do expansor:** a montagem supõe a fileira EN…VIN do lado da frente. Confira na serigrafia antes de cortar os jumpers.
 - **Cabo USB de 90°:** é compra nova. Confirmar qual entrada do expansor o grupo usa (micro-USB ou USB-C) e comprar o cabo com a ponta certa.
 - **Primeira impressão:** imprimir antes a `MESA_4`, com as peças pequenas. Ela confere as folgas da lingueta e do pino antes das peças grandes.

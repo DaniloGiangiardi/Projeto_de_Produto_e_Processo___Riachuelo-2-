@@ -51,6 +51,6 @@ OK    | curso da lingueta 4.65 mm (entra 2,0 no entalhe e recua 2.65 além da fa
 OK    | garra abre de 0 a 60° com a lingueta recuada sem bater (pior 0.000 mm³)
 OK    | folga garra fechada x tampa: 0.60 mm; garra x orelhas do corpo: 0.30 mm
 OK    | travada: a garra encosta na lingueta a 1.75° (gancho sobe 2.20 mm e para)
-INFO  | fundo do gancho -1.40 mm em relação ao topo do corpo da chave; a alavanca (não modelada) deve passar desse ponto. Ajuste fino: dobrar a alavanca metálica
+INFO  | fundo do gancho -0.40 mm em relação ao topo do corpo da chave; a alavanca (não modelada) deve passar desse ponto. Ajuste fino: dobrar a alavanca metálica
 
 **Tudo certo.**

@@ -109,7 +109,8 @@ PINO_L = 0.5 + (SV['braco_max'] - SV['braco_min']) + 2 * LING_HV   # o pino atra
 
 # chave: deitada sobre um pedestal, alavanca para -x embaixo do gancho
 CH_X0, CH_Y = X_FACE_GANCHO + 0.5, (14.8, 28.5)
-CH_Z0 = Z_GANCHO_BAIXO - 4.4                   # mesma relação da v3 (gancho -> placa)
+CH_Z0 = Z_GANCHO_BAIXO - 5.4                   # placa 5,4 abaixo do fundo do gancho: a microchave (5,8 com a placa) fica
+                                               # abaixo do trilho da lingueta e a alavanca sobe até o gancho
 # semáforo: em pé contra a parede da frente, LEDs pelos furos da parede
 SEM_X0 = 98.0
 # expansor
@@ -218,7 +219,7 @@ def base():
     # receptor Qi num rebaixo de 1 mm, centrado no power bank (fica 1 mm de PLA entre ele e a base de carga)
     qx, qy = PB_X0 + PB[0] / 2, YI / 2
     m = m - cubo(qx - QI[0] / 2 - 0.25, qy - QI[1] / 2 - 0.25, -1.0, qx + QI[0] / 2 + 0.25, qy + QI[1] / 2 + 0.25, 0.1)
-    m = m - cubo(PB_X0 - 1, qy - 4, -1.0, qx - QI[0] / 2, qy + 4, 0.1)          # saída do rabicho do Qi para o plugue
+    m = m - cubo(PB_X0 - 4.5, qy - 4, -1.0, qx - QI[0] / 2, qy + 4, 0.1)        # canaleta do rabicho do Qi até a zona dos plugues
     # nervuras-guia do power bank nas paredes longas: 0,3 de folga, topo em rampa de 45° (entrada)
     for x in (PB_X0 + 25, PB_X0 + 75, PB_X0 + 125):
         for y_par, s in ((0.0, 1), (YI, -1)):
@@ -312,7 +313,7 @@ def semaforo_presilhas():
     yb = 0.5 + SEMAF[2]                                      # face de dentro da placa
     zt = ZS + SEMAF[1] + 0.15
     p = presilha(x0 + 2, x0 + 8, yb, -1, ZS, zt, lip=0.8, t=1.6) + presilha(x1 - 8, x1 - 2, yb, -1, ZS, zt, lip=0.8, t=1.6)
-    guia = cubo(x0 - 1.6 - F_ENC, 0, ZS, x0 - F_ENC, yb, ZS + 6) + cubo(x1 + F_ENC, 0, ZS, x1 + F_ENC + 1.6, yb, ZS + 6)
+    guia = cubo(x0 - 1.6 - F_ENC, 0, ZS, x0 - F_ENC, yb, ZS + 5) + cubo(x1 + F_ENC, 0, ZS, x1 + F_ENC + 1.6, yb, ZS + 5)   # abaixo da barra de pinos
     return p + guia
 
 

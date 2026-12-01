@@ -17,11 +17,12 @@ A configuração do Cura de cada mesa está em [`mesas/CONFIG_CURA.txt`](mesas/C
 
 - 1 parafuso M3 × 40 (eixo da garra).
 - 1 cabo USB-A 90° para micro-USB 90°, ~25 cm. Se o grupo alimenta o expansor pelo USB-C, compre USB-A 90° para USB-C 90°.
+- 1 adaptador micro-USB fêmea para USB-C macho 90°, para o receptor Qi carregar o power bank pela entrada USB-C. Antes, confirme que essa entrada aceita carga.
 - Os 4 parafusos M3 × 10 já estão no pedido.
 
 ## Montagem
 
-1. **Base.** Deite o receptor Qi no rebaixo do fundo, com o rabicho para a ponta dos plugues. Encaixe o power bank entre as nervuras, com os plugues para a ponta livre de 14 mm. O chanfro das nervuras guia a entrada. Ligue o cabo USB de 90° no power bank e o rabicho do Qi na entrada dele.
+1. **Base.** Deite o receptor Qi no rebaixo do fundo e passe o rabicho pela canaleta até a ponta dos plugues. Encaixe o power bank entre as nervuras, com os plugues para a ponta livre de 14 mm. O chanfro das nervuras guia a entrada. Ligue o cabo USB de 90° na USB-A do power bank e o rabicho do Qi, com o adaptador de 90°, na USB-C.
 2. **Expansor.** Encaixe o ESP32 no expansor. Apoie o expansor nos 4 assentos do corpo e empurre para baixo até as 4 presilhas estalarem.
 3. **Semáforo.** Ponha o módulo em pé contra a parede da frente, com os LEDs nos 3 furos, e empurre até as 2 presilhas estalarem.
 4. **Chave.** Deite a placa no pedestal, com a alavanca para o lado do gancho (para a ponta do expansor), e empurre até as 2 presilhas estalarem.
@@ -51,6 +52,7 @@ Para abrir a tampa, empurre as 4 presilhas pelas janelas das paredes com uma cha
 | Arquivo | Para quê |
 |---|---|
 | `mesas/` | as 4 mesas e a configuração do Cura |
+| [`montagem/`](montagem/) | **montagem de conjunto em STEP para o Fusion**, com comprados realistas, fiação e parafusos, e o relatório de interferências |
 | [`VERIFICACAO_v4.md`](VERIFICACAO_v4.md) | resultado de `4-ferramentas/verificar_v4.py`: peças sem suporte, montagem sem colisão, mecanismo e folgas |
 | `renders/` | imagens das peças na mesa, da montagem explodida e do corte do mecanismo |
 | [`../4-ferramentas/visualizador_v4.html`](../4-ferramentas/visualizador_v4.html) | modelo 3D interativo: explodir, travar e liberar, abrir a garra |
