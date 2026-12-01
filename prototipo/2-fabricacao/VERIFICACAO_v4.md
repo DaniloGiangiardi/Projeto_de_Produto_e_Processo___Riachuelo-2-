@@ -5,7 +5,7 @@ Gerado por `prototipo/4-ferramentas/verificar_v4.py`.
 ## 0. Dimensões
 
 Caixa fechada: 174.5 x 76.0 x 57.9 mm; com a garra: 68.4 mm de altura (768 cm³).
-Peças impressas: 6. Volume de PLA: 194 cm³.
+Peças impressas: 6. Volume de PLA: 193 cm³.
 
 ## 1. Peças (na orientação de impressão)
 

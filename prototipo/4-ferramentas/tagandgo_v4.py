@@ -22,7 +22,7 @@ Rodar: python tagandgo_v4.py  (grava os STL em 1-produto, já na orientação de
 import os
 import numpy as np
 import trimesh
-from manifold3d import Manifold, CrossSection, FillRule
+from manifold3d import Manifold, CrossSection, FillRule, JoinType
 
 SEG = 48
 
@@ -45,7 +45,10 @@ FUNDO = 2.0        # fundo da base
 PRAT = 2.4         # prateleira (fundo do corpo)
 F_MOV = 0.3        # folga de peça móvel
 F_ENC = 0.25       # folga de encaixe
-CHF = 0.5          # chanfro da borda na mesa
+CHF = 0.5          # chanfro da borda na mesa (corpo)
+R_EXT = 4.0        # raio das 4 arestas verticais da caixa (por dentro fica R_EXT - W = 2 mm: parede constante)
+CHF_BASE = 1.0     # chanfro da borda de baixo da base
+CHF_TAMPA = 1.5    # chanfro da borda de cima da tampa (é a borda que o cliente toca; imprime na mesa, por isso chanfro e não raio)
 
 # ======================= leiaute =======================
 ZONA_PLUGUE = 14.0                    # plugue USB 90° do power bank e do expansor
@@ -162,13 +165,35 @@ def prisma_yz(pts, x0, x1):
     return Manifold.extrude(cs, x1 - x0).rotate([0, 90, 0]).translate([x0, 0, 0])
 
 
-def chanfro_base(m, z_mesa, c=CHF):
-    """Chanfro de c mm a 45° na borda que encosta na mesa (evita o pé de elefante)."""
-    b = m.bounding_box()
-    x0, y0, x1, y1 = b[0], b[1], b[3], b[4]
-    corte = Manifold.batch_hull([cubo(x0 + c, y0 + c, z_mesa - 0.01, x1 - c, y1 - c, z_mesa),
-                                 cubo(x0, y0, z_mesa + c, x1, y1, z_mesa + c + 0.01)])
-    resto = cubo(x0 - 1, y0 - 1, z_mesa + c, x1 + 1, y1 + 1, b[5] + 1)
+def ret_arred(x0, y0, x1, y1, z0, z1, r):
+    """Prisma de seção retangular com as 4 arestas verticais arredondadas (raio r)."""
+    if r <= 0.01:
+        return cubo(x0, y0, z0, x1, y1, z1)
+    cs = CrossSection.square([x1 - x0 - 2 * r, y1 - y0 - 2 * r]).translate([x0 + r, y0 + r]).offset(r, JoinType.Round, circular_segments=SEG)
+    return Manifold.extrude(cs, z1 - z0).translate([0, 0, z0])
+
+
+def caixa_ext(z0, z1, folga=0.0):
+    """Contorno externo da caixa (com os cantos arredondados), encolhido de 'folga'."""
+    return ret_arred(-W + folga, -W + folga, XI + W - folga, YI + W - folga, z0, z1, max(R_EXT - folga, 0.05))
+
+
+def caixa_int(z0, z1, folga=0.0):
+    """Contorno interno (face de dentro das paredes), encolhido de 'folga'."""
+    return ret_arred(folga, folga, XI - folga, YI - folga, z0, z1, max(R_EXT - W - folga, 0.05))
+
+
+def chanfro_contorno(m, z_mesa, c, para_cima=True):
+    """Chanfro de c mm a 45° em todo o contorno externo (cantos arredondados incluídos), na face z_mesa.
+    para_cima=True: a face fica embaixo (base, corpo); False: a face fica em cima (tampa)."""
+    s = 1 if para_cima else -1
+    fino = 0.01
+    a = caixa_ext(min(z_mesa, z_mesa - s * fino), max(z_mesa, z_mesa - s * fino), c)
+    b = caixa_ext(min(z_mesa + s * c, z_mesa + s * (c + fino)), max(z_mesa + s * c, z_mesa + s * (c + fino)))
+    corte = Manifold.batch_hull([a, b])
+    bb = m.bounding_box()
+    resto = cubo(bb[0] - 1, bb[1] - 1, z_mesa + c, bb[3] + 1, bb[4] + 1, bb[5] + 1) if para_cima else \
+        cubo(bb[0] - 1, bb[1] - 1, bb[2] - 1, bb[3] + 1, bb[4] + 1, z_mesa - c)
     return m ^ (corte + resto)
 
 
@@ -189,7 +214,7 @@ def presilha(x0, x1, y_face, sentido, z0, z_trava, lip=0.6, t=1.2, acima=1.6):
 # ======================= BASE =======================
 def base():
     """Bandeja do power bank. Imprime como está (fundo na mesa)."""
-    m = cubo(-W, -W, -FUNDO, XI + W, YI + W, Z_BASE) - cubo(0, 0, 0, XI, YI, Z_BASE + 1)
+    m = caixa_ext(-FUNDO, Z_BASE) - caixa_int(0, Z_BASE + 1)
     # receptor Qi num rebaixo de 1 mm, centrado no power bank (fica 1 mm de PLA entre ele e a base de carga)
     qx, qy = PB_X0 + PB[0] / 2, YI / 2
     m = m - cubo(qx - QI[0] / 2 - 0.25, qy - QI[1] / 2 - 0.25, -1.0, qx + QI[0] / 2 + 0.25, qy + QI[1] / 2 + 0.25, 0.1)
@@ -214,13 +239,13 @@ def base():
     # botão do power bank (parede de trás, 12 a 24 mm da ponta dos plugues), topo em 45°
     bx0, bx1 = PB_X0 + 11.0, PB_X0 + 25.0
     m = m - prisma_xz([(bx0, 3.5), (bx1, 3.5), (bx1, 10.5), ((bx0 + bx1) / 2, 10.5 + (bx1 - bx0) / 2), (bx0, 10.5)], YI - 1, YI + W + 1)
-    return chanfro_base(m, -FUNDO)
+    return chanfro_contorno(m, -FUNDO, CHF_BASE)
 
 
 # ======================= CORPO =======================
 def corpo():
     """Prateleira + paredes + todos os suportes. Imprime como está (prateleira na mesa)."""
-    m = cubo(-W, -W, Z_BASE, XI + W, YI + W, RIM) - cubo(0, 0, ZS, XI, YI, RIM + 1)
+    m = caixa_ext(Z_BASE, RIM) - caixa_int(ZS, RIM + 1)
     # furo do cabo USB (zona dos plugues), com chanfro na boca de cima
     m = m - cubo(2.5, 26, Z_BASE - 1, 12.0, 46, ZS + 1) - Manifold.batch_hull(
         [cubo(2.5, 26, ZS - 0.01, 12.0, 46, ZS), cubo(1.7, 25.2, ZS + 0.8, 12.8, 46.8, ZS + 0.81)])
@@ -231,7 +256,7 @@ def corpo():
     m = m + expansor_presilhas() + berco_servo() + pedestal_chave() + semaforo_presilhas() + orelhas_dobradica()
     m = m - furos_leds() - janelas_tampa()
     m = m - gota_y(XA, ZA, ORELHA1_Y[0] - 1, ORELHA1_Y[1] + 0.01, 3.4) - gota_y(XA, ZA, ORELHA2_Y[0] - 0.01, ORELHA2_Y[1] + 1, 2.7)
-    return chanfro_base(m, Z_BASE)
+    return chanfro_contorno(m, Z_BASE, CHF)
 
 
 def expansor_presilhas():
@@ -380,12 +405,12 @@ def varredura_furos(ang_max=60.0, passo=3.0):
 
 def tampa():
     """Tampa. Imprime de cabeça para baixo (topo na mesa): o bloco, o trilho e as presilhas ficam para cima."""
-    m = cubo(-W, -W, RIM, XI + W, YI + W, TT)
+    m = caixa_ext(RIM, TT)
     # aba de posicionamento por dentro das paredes, com chanfro de entrada
-    ab = cubo(F_ENC, F_ENC, RIM - 3, XI - F_ENC, YI - F_ENC, RIM) - cubo(F_ENC + 1.2, F_ENC + 1.2, RIM - 4, XI - F_ENC - 1.2, YI - F_ENC - 1.2, RIM + 1)
+    ab = caixa_int(RIM - 3, RIM, F_ENC) - caixa_int(RIM - 4, RIM + 1, F_ENC + 1.2)
     # chanfro de entrada de 0,8 mm na borda de fora da aba
-    ab = ab ^ (Manifold.batch_hull([cubo(F_ENC + 0.8, F_ENC + 0.8, RIM - 3.01, XI - F_ENC - 0.8, YI - F_ENC - 0.8, RIM - 3),
-                                    cubo(F_ENC, F_ENC, RIM - 2.2, XI - F_ENC, YI - F_ENC, RIM - 2.19)]) + cubo(-1, -1, RIM - 2.2, XI + 1, YI + 1, RIM + 0.01))
+    ab = ab ^ (Manifold.batch_hull([caixa_int(RIM - 3.01, RIM - 3, F_ENC + 0.8), caixa_int(RIM - 2.2, RIM - 2.19, F_ENC)])
+               + cubo(-1, -1, RIM - 2.2, XI + 1, YI + 1, RIM + 0.01))
     ab = ab.translate([0, 0, 0.01])
     for xc in (40.0, 110.0):
         ab = ab - cubo(xc - 6.5, -1, RIM - 5, xc + 6.5, YI + 1, RIM + 1)
@@ -403,14 +428,7 @@ def tampa():
     for y0, y1 in (ORELHA1_Y, ORELHA2_Y):
         m = m - cubo(XA - 6.5, y0 - 0.4, RIM - 1, XI + W + 1, y1 + 0.4, TT + 1)
     # LEDs não passam pela tampa (ficam na parede da frente). Chanfro na borda do topo (lado da mesa).
-    return chanfro_topo(m)
-
-
-def chanfro_topo(m, c=CHF):
-    b = m.bounding_box()
-    x0, y0, x1, y1, z1 = b[0], b[1], b[3], b[4], b[5]
-    corte = Manifold.batch_hull([cubo(x0 + c, y0 + c, z1, x1 - c, y1 - c, z1 + 0.01), cubo(x0, y0, z1 - c - 0.01, x1, y1, z1 - c)])
-    return m ^ (corte + cubo(x0 - 1, y0 - 1, b[2] - 1, x1 + 1, y1 + 1, z1 - c))
+    return chanfro_contorno(m, TT, CHF_TAMPA, para_cima=False)
 
 
 def presilha_tampa(xc, y_parede, sentido):
@@ -518,11 +536,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 def malha(m):
     k = m.to_mesh()
-    t = trimesh.Trimesh(vertices=np.asarray(k.vert_properties)[:, :3], faces=np.asarray(k.tri_verts), process=True, validate=True)
-    t.update_faces(t.nondegenerate_faces(height=1e-6))
-    t.remove_unreferenced_vertices()
-    t.merge_vertices()
-    return t
+    # a malha do manifold3d já sai fechada e sem vértices repetidos; o processamento do trimesh funde vértices
+    # muito próximos e pode abrir a malha, por isso fica desligado
+    return trimesh.Trimesh(vertices=np.asarray(k.vert_properties)[:, :3], faces=np.asarray(k.tri_verts), process=False)
 
 
 # orientação de impressão de cada peça (rotação em graus aplicada antes de pôr na mesa)
