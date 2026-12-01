@@ -125,7 +125,7 @@ const NOTES={
 A:`<div><b>Imprimir (Ender-3 Pro, PLA)</b>: lotes 1 a 7, na aba "Arquivos para imprimir".</div>
 <div><b>Cortar (MDF 3 mm)</b>: 1 teste + 3 arquivos, na aba "Arquivos para cortar".</div>
 <div><b>O que segura tudo</b>: cunhas vermelhas (paredes, tampa e dobradiça) e pinos verdes (base do servo, ESP32 e semáforo). Cola só em 2 juntas pequenas: a haste da lingueta e o pino do braço. Parafusos: só os 3 que vêm com o servo.</div>
-<div><b>Ligações</b>: prototipo/1-produto/PT-500_controle_e_energia/PT-510_controle_e_sensores/LIGACOES.md e firmware em prototipo/1-produto/PT-500_controle_e_energia/PT-510_controle_e_sensores/firmware/teste_bancada.</div>`,
+<div><b>Ligações</b>: prototipo/1-produto/PT-500_controle_e_energia/LIGACOES.md e firmware em prototipo/1-produto/PT-500_controle_e_energia/firmware/teste_bancada.</div>`,
 B:`<div><b>Imprimir</b>: B5 teste do encaixe da etiqueta (primeiro, 15 min) · B4 garra com o bolso do pino · B7 tampinha do pino · B3 berço da etiqueta · B1 torre do servo · B2 braço dos ímãs · B6 suporte da chave · A5 dobradiça · A7 eixo · e as peças de encaixe da A.</div>
 <div><b>Cortar</b>: caixa_v3_B.svg: 3 tampas (a de cima só tem o rasgo do pino; as 2 de baixo têm o rebaixo da etiqueta), prateleira com o furo da torre, fundo, 4 paredes.</div>
 <div><b>Montar</b>: pino na garra (cabeça no bolso, tampinha colada por cima). Etiqueta no berço, berço colado por baixo da tampa. Torre do servo colada no fundo, no canto entre a parede e o power bank.</div>
@@ -174,7 +174,7 @@ function inserir(on){const nome={};items.forEach(it=>nome[it.p.nome]=it);
  const t0=performance.now()/1000+0.6;let k=0;tp.forEach(it=>{if(!it.vec){it.h.visible=true;return}anims.push({it,t0:t0+k*1.4,dur:reduz?0.01:1.1,vec:it.vec});k++});fimPasso=0.6+k*1.4+1.2}
 function notaTeste(){if(!ehTeste(V)||!tgt)return;const n=document.getElementById('note');n.innerHTML='';const h=document.createElement('div');const b=document.createElement('b');b.textContent=(tgt.ok?'Passou: ':'Falhou: ')+tgt.t.slice(2);h.appendChild(b);n.appendChild(h);
  const ul=document.createElement('ul');ul.style.margin='0';ul.style.paddingLeft='18px';tgt.linhas.forEach(l=>{const li=document.createElement('li');li.textContent=l;ul.appendChild(li)});n.appendChild(ul);
- const f=document.createElement('div');f.textContent='Gerado por prototipo/4-ferramentas/verificar.py. Relatório: prototipo/2-fabricacao/VERIFICACAO.md';n.appendChild(f)}
+ const f=document.createElement('div');f.textContent='Gerado por prototipo/4-ferramentas/verificar.py. Relatório: prototipo/9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/VERIFICACAO.md';n.appendChild(f)}
 function montar(i){const S=STEPS[V],t0=performance.now()/1000,s=S[i];anims=[];const nome={};items.forEach(it=>nome[it.p.nome]=it);
  items.forEach(it=>{it.h.visible=false;it.base=null});const ult={};
  S.forEach((q,k)=>{if(k<=i)q.pecas.forEach(([n,vec])=>{ult[n]={k,vec,alto:q.alto}})});
@@ -192,7 +192,7 @@ const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.len
 let V='A',D=null,root=null,items=[],G={},idx=0,tgt=null,cur={},playing=null,transp=true,shake=0;const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function geo(p){const v=b64(p.v,Int16Array),f=b64(p.f,Uint32Array),pos=new Float32Array(v.length);for(let i=0;i<v.length;i++)pos[i]=v[i]/20;let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(f,1));g=g.toNonIndexed();g.computeVertexNormals();return g}
 function modoUI(p){['play','prev','next','transp','zoom','corte','vista'].forEach(id=>document.getElementById(id).hidden=p);fone.hidden=p;cap.hidden=p;
- document.getElementById('folha').hidden=true;document.getElementById('mesainfo').hidden=!p;document.getElementById('h2steps').textContent=p?(modoAtual==='L'?'Arquivos (prototipo/9-historico/carcacas_descartadas/MDF_cunhas)':'Arquivos (prototipo/2-fabricacao/mecanismo_PLA/lotes)'):'O ciclo';document.getElementById('play').textContent=rotuloPlay()}
+ document.getElementById('folha').hidden=true;document.getElementById('mesainfo').hidden=!p;document.getElementById('h2steps').textContent=p?(modoAtual==='L'?'Arquivos (prototipo/9-historico/carcacas_descartadas/MDF_cunhas)':'Arquivos (prototipo/9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes)'):'O ciclo';document.getElementById('play').textContent=rotuloPlay()}
 let modoAtual='P';function buildP(modo){modoAtual=modo;if(root)scene.remove(root);anims=[];if(G.luz)scene.remove(G.luz);V='P';D=null;items=[];G={};renderer.clippingPlanes=[];modoUI(true);
  const I=window.IMPRESSAO,todos=modo==='L'?I.laser.map((m,k)=>({...m,k,tipo:'mdf'})):I.mesas.map((m,k)=>({...m,k,tipo:'pla'}));
  ol.innerHTML='';let g0='';todos.forEach((m,i)=>{if(m.grupo!==g0){g0=m.grupo;const h=document.createElement('li');h.className='grp';h.textContent=m.grupo;ol.appendChild(h)}

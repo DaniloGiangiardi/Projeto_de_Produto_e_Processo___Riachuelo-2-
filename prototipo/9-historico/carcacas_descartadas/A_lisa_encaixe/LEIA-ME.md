@@ -2,9 +2,9 @@
 
 **Visual externo:** caixa retangular limpa (`230 × 92 × 80,5 mm`), **sem espigas salientes e sem cunhas vermelhas** — apenas cabeças redondas baixinhas (`1,2 mm`) dos pinos cônicos rentes nos cantos.
 
-## O que usar da pasta principal (`../../../2-fabricacao/mecanismo_PLA/lotes/`)
-- Todo o mecanismo interno, suportes, garra, dobradiça e pinos são **idênticos** aos de `../../../2-fabricacao/mecanismo_PLA/lotes/`:
-  - Imprima normalmente os Lotes **1, 2, 3, 4, 6 e 7** de `../../../2-fabricacao/mecanismo_PLA/lotes/`.
+## O que usar da pasta principal (`../../v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes/`)
+- Todo o mecanismo interno, suportes, garra, dobradiça e pinos são **idênticos** aos de `../../v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes/`:
+  - Imprima normalmente os Lotes **1, 2, 3, 4, 6 e 7** de `../../v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes/`.
   - Do Lote 5 (cunhas), você só precisa de **2 cunhas** (para a dobradiça escondida por baixo da tampa).
 
 ## O que muda neste modelo

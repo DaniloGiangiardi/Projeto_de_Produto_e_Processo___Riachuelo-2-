@@ -552,9 +552,9 @@ Problemas encontrados na leitura da versão 0.1. Nada foi testado. As pendência
 
 **Problema.** O passo 4 da seção 7 manda o servo ir a 90°, esperar 2 s e **voltar a 0°**, e o ESP32 só confirma depois disso. Assim:
 - a página mostra "Pode retirar a peça" quando a janela de 2 s **já acabou**;
-- na versão A, o servo trava a lingueta de novo. O `LIGACOES.md` avisa: depois de liberar, o servo deve **ficar** em 90° até a garra abrir e fechar de novo;
-- os ângulos da versão A são **40° (trava) e 90° (solta)**, e a checagem de colisão só cobriu o servo de 40° a 90° (`2-fabricacao/VERIFICACAO.md`). Ir a 0° sai da faixa conferida;
-- na versão A, a trava depende do servo ir a 40°, mas o plano não manda o servo travar quando o pino entra.
+- na versão A, o servo trava a lingueta de novo. O `LIGACOES.md` avisa: depois de liberar, o servo deve **ficar** na posição de soltar (115° na v4; era 90° na v3) até a garra abrir e fechar de novo;
+- na v4, os ângulos são **65° (trava) e 115° (solta)** (eram 40° e 90° na v3), e a checagem de colisão só cobriu essa faixa (`2-fabricacao/VERIFICACAO_v4.md`). Ir a 0° sai da faixa conferida;
+- na versão A, a trava depende do servo ir à posição de travar (65° na v4), mas o plano não manda o servo travar quando o pino entra.
 
 **Correção proposta (firmware).** Usar constantes `ANG_TRAVA` e `ANG_SOLTA` em vez de 0° e 90°, e fazer o servo **seguir o estado**:
 - pino entra → `ANG_TRAVA`;

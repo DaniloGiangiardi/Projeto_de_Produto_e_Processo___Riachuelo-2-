@@ -17,6 +17,32 @@ def _p(*partes):
 PRODUTO = _p('1-produto')
 FABRICACAO = _p('2-fabricacao')
 HISTORICO = _p('9-historico')
+# A v3 (versão A com caixa de MDF ou PLA em 2 metades) foi substituída pela v4 em 01/12/2026.
+# Os scripts da v3 continuam funcionando e gravam dentro do histórico.
+V3 = os.path.join(HISTORICO, 'v3_versao_A_MDF_e_PLA')
+PRODUTO_V3 = os.path.join(V3, '1-produto')
+FABRICACAO_V3 = os.path.join(V3, '2-fabricacao')
+
+# ---------------- v4 (vigente) ----------------
+PASTA_V4 = {
+    'V4-1_base': 'PT-100_estrutura_e_fechamento',
+    'V4-2_corpo': 'PT-100_estrutura_e_fechamento',
+    'V4-3_tampa': 'PT-100_estrutura_e_fechamento',
+    'V4-4_garra': 'PT-200_retencao',
+    'V4-5_lingueta': 'PT-200_retencao',
+    'V4-6_braco': 'PT-300_liberacao',
+}
+
+
+def stl_v4(nome):
+    """Caminho do STL da peça v4 `nome`, na pasta do sistema a que pertence."""
+    return os.path.join(PRODUTO, PASTA_V4[nome], nome + '.stl')
+
+
+MESAS_V4 = os.path.join(FABRICACAO, 'mesas')
+RENDERS_V4 = os.path.join(FABRICACAO, 'renders')
+
+# ---------------- v3 (histórico) ----------------
 
 # Peças avulsas, na pasta do subsistema a que pertencem (ver ESTRUTURA_DO_PRODUTO.md)
 _PT130 = os.path.join('PT-100_estrutura_e_fechamento', 'PT-130_suporte_e_fixacao')
@@ -50,7 +76,7 @@ PASTA_DA_PECA = {
 }
 # Fora do produto: peça de teste (fabricação) e versão B (parada, no histórico)
 _FORA = {
-    'T1_teste_de_folga': os.path.join(FABRICACAO, 'mecanismo_PLA', 'pecas_de_teste'),
+    'T1_teste_de_folga': os.path.join(FABRICACAO_V3, 'mecanismo_PLA', 'pecas_de_teste'),
 }
 _VERSAO_B = os.path.join(HISTORICO, 'versao_B', 'stl')
 
@@ -58,7 +84,7 @@ _VERSAO_B = os.path.join(HISTORICO, 'versao_B', 'stl')
 def stl(nome):
     """Caminho do STL avulso da peça `nome` (sem a extensão)."""
     if nome in PASTA_DA_PECA:
-        pasta = os.path.join(PRODUTO, PASTA_DA_PECA[nome])
+        pasta = os.path.join(PRODUTO_V3, PASTA_DA_PECA[nome])
     elif nome in _FORA:
         pasta = _FORA[nome]
     elif nome.startswith('B'):
@@ -70,18 +96,18 @@ def stl(nome):
 
 
 def stls_do_produto():
-    """STLs avulsos das peças vigentes da versão A."""
+    """STLs avulsos das peças da versão A, geração v3."""
     return [stl(n) for n in sorted(PASTA_DA_PECA)]
 
 
 # Fabricação
-LOTES_PLA = os.path.join(FABRICACAO, 'mecanismo_PLA', 'lotes')
-MESAS_MECANISMO = os.path.join(FABRICACAO, 'mecanismo_PLA', '2_mesas')
-CARCACA_PLA = os.path.join(FABRICACAO, 'carcaca_PLA')
-CARCACA_M3 = os.path.join(FABRICACAO, 'carcaca_MDF_M3')
-RENDERS = os.path.join(FABRICACAO, 'renders')
-PACOTES_ZIP = os.path.join(FABRICACAO, 'pacotes_zip')
-VERIFICACAO_MD = os.path.join(FABRICACAO, 'VERIFICACAO.md')
+LOTES_PLA = os.path.join(FABRICACAO_V3, 'mecanismo_PLA', 'lotes')
+MESAS_MECANISMO = os.path.join(FABRICACAO_V3, 'mecanismo_PLA', '2_mesas')
+CARCACA_PLA = os.path.join(FABRICACAO_V3, 'carcaca_PLA')
+CARCACA_M3 = os.path.join(FABRICACAO_V3, 'carcaca_MDF_M3')
+RENDERS = os.path.join(FABRICACAO_V3, 'renders')
+PACOTES_ZIP = os.path.join(FABRICACAO_V3, 'pacotes_zip')
+VERIFICACAO_MD = os.path.join(FABRICACAO_V3, 'VERIFICACAO.md')
 
 # Histórico (carcaças fora de uso, ainda geradas pelos scripts)
 LASER_CUNHAS = os.path.join(HISTORICO, 'carcacas_descartadas', 'MDF_cunhas')

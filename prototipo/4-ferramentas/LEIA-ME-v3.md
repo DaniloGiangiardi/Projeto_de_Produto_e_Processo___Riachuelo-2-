@@ -16,8 +16,8 @@ O mecanismo é o mesmo da v2 (mesmas peças impressas); muda a caixa.
 - **Versão B:** por fora é igual à A (garra, dobradiça, 3 chapas). No lugar dos dentes, a garra (B4) leva o pino de uma etiqueta de loja: a cabeça entra no bolso por cima e a tampinha B7 fecha. A etiqueta fica escondida embaixo da tampa, no berço B3, que sobe no rebaixo das 2 chapas de baixo e cola pela aba. A chapa de cima fica inteira, só com o rasgo do pino. O pino e a etiqueta ficam inclinados 9,6° de propósito: assim o pino entra reto na embreagem enquanto a garra gira. O servo fica em pé no fundo da caixa, na torre B1, no canto entre a parede da frente e o power bank (passa por um furo na prateleira).
 - **Tampa:** 6 espigas das paredes longas atravessam as 3 chapas e prendem com cunhas C8. Sem parafusos.
 - **Base Qi HyperX:** ela tem 2 áreas de carga e um ressalto no meio. A caixa fica **atravessada sobre uma das áreas**, com o ressalto para fora. O receptor Qi fica embaixo do centro do power bank e precisa cair em cima da bobina daquela área. Se a caixa ficar ao comprido sobre a base, apoia no ressalto e não carrega.
-- Ligações pino a pino: `../1-produto/PT-500_controle_e_energia/PT-510_controle_e_sensores/LIGACOES.md`.
-- **Montagem:** passo a passo em `../2-fabricacao/montagem.md` e na maquete.
+- Ligações pino a pino: `../1-produto/PT-500_controle_e_energia/LIGACOES.md`.
+- **Montagem:** passo a passo em `../9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/montagem.md` e na maquete.
 
 ## Arquivos
 
@@ -27,7 +27,7 @@ O mecanismo é o mesmo da v2 (mesmas peças impressas); muda a caixa.
 | PLA (`../1-produto/`, B em `../9-historico/versao_B/`) | A1 base do servo e trilho · A2a + A2b + A2c lingueta · A3 + A3b braço e pino · A4 garra · A5 dobradiça · A7 eixo da garra | B5 teste do encaixe da etiqueta (primeiro) · B4 garra com o bolso do pino · B7 tampinha · B3 berço da etiqueta · B1 torre do servo · B2 braço dos ímãs · B6 suporte da chave · A5 dobradiça · A7 eixo |
 | Comuns | C1 calços · C2 batentes · C7 suporte do ESP32 · C8 cunhas · C9 pinos cônicos · C10 trilho do semáforo · C11 travas do eixo · C13 suporte da chave (3 alturas) · C14 pinos do semáforo | igual |
 
-Configuração do Cura por lote: `../2-fabricacao/montagem.md`.
+Configuração do Cura por lote: `../9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/montagem.md`.
 
 ## Funcionamento
 

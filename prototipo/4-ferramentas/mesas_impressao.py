@@ -1,4 +1,4 @@
-"""Gera ../2-fabricacao/mecanismo_PLA/lotes: mesas prontas para a Ender (220 x 220) e os SVGs do laser só com o corte.
+"""Gera ../9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes: mesas prontas para a Ender (220 x 220) e os SVGs do laser só com o corte.
 
 Rodar depois de tagandgo_v2.py e tagandgo_v3.py: python mesas_impressao.py
 """

@@ -21,7 +21,7 @@ A caixa de MDF agora monta **por encaixe, sem cola**. As espigas de uma chapa pa
 - **Parafusos:** só os 3 que já vêm com o servo.
 
 Outros arquivos:
-- [COMO_USAR_A_IMPRESSORA.md](COMO_USAR_A_IMPRESSORA.md): passo a passo da Ender-3 Pro.
+- [COMO_USAR_A_IMPRESSORA.md](COMO_USAR_A_IMPRESSORA_v3.md): passo a passo da Ender-3 Pro.
 - [VERIFICACAO.md](VERIFICACAO.md): testes automáticos no computador.
 - [REVISAO.md](REVISAO.md): o que foi corrigido.
 - A maquete tem a montagem animada, na aba "Montar passo a passo".

@@ -4,8 +4,8 @@
 // Placa: "ESP32 Dev Module". Biblioteca: ESP32Servo (Gerenciador de Bibliotecas).
 // Monitor Serial a 115200. Comandos: t = travar, l = liberar, s = estado.
 //
-// Ligações (tabela completa em prototipo/1-produto/PT-500_controle_e_energia/PT-510_controle_e_sensores/LIGACOES.md):
-//   Servo        sinal GPIO 13 (laranja S), 5 V (vermelho V), GND (marrom G)
+// Ligações (tabela completa em prototipo/1-produto/PT-500_controle_e_energia/LIGACOES.md):
+//   Servo MG90S  sinal GPIO 13 (laranja S), 5 V (vermelho V), GND (marrom G)
 //   Chave        OUT -> GPIO 27 (S), GND -> G.  VCC NÃO LIGA (usa pull-up interno: o pino nunca recebe 5 V)
 //   Semáforo     R -> 26, Y -> 33, G -> 25, GND -> G
 //   Capacitor    1000 uF: + no V e − no G da coluna do GPIO 12 (segura o pico do servo)
@@ -21,9 +21,10 @@ const int PINO_CHAVE = 27;
 const int LED_R = 26, LED_Y = 33, LED_G = 25;
 
 #if VERSAO_A
-// Antes de pôr o garfo: 't' tem que levar o pino do braço na direção do gancho. Se for ao contrário, use 140 e 90.
-const int ANG_TRAVA = 40;   // lingueta dentro do gancho
-const int ANG_SOLTA = 90;   // lingueta recuada 4,6 mm
+// v4: servo MG90S deitado. Monte o braço V4-6 com o servo em 90° e o pino para CIMA (vertical).
+// 't' tem que levar o pino na direção do gancho (para o lado da zona do expansor). Se for ao contrário, troque 65 e 115.
+const int ANG_TRAVA = 65;   // 90 - 25: lingueta 2 mm dentro do entalhe do gancho
+const int ANG_SOLTA = 115;  // 90 + 25: lingueta recuada 4,65 mm
 #else
 const int ANG_TRAVA = 90;   // repouso: ímãs longe da etiqueta (prender o braço com o servo em 90°)
 const int ANG_SOLTA = 0;    // ímãs embaixo da embreagem. Se girar para o lado errado, use 180

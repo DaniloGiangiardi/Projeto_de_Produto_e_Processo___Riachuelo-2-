@@ -2,8 +2,8 @@
 
 **Função:** mostrar o estado: amarelo quando está livre, vermelho quando está travado e verde quando está liberado.
 
-| Subsistema | Peças | Pasta |
+| Código | Peça | Observação |
 |---|---|---|
-| PT-410 Semáforo | módulo semáforo LED 8 mm (comprado), C10 trilho em cima da tampa | [`PT-410_semaforo/`](PT-410_semaforo/) |
+| PT-410 | Módulo semáforo LED 8 mm (comprado) | em pé contra a parede da frente do corpo, preso por 2 presilhas; os LEDs aparecem pelos 3 furos da parede |
 
-O trilho é preso com 2 pinos C9, e a placa é travada com 1 pino C14 (PT-130).
+Não tem peça impressa própria: os apoios fazem parte do corpo (PT-120).

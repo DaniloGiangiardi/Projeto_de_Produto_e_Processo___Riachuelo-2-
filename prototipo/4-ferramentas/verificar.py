@@ -6,7 +6,7 @@
 4. Montagem da lingueta: cada peça entra pelo caminho previsto.
 5. Pior caso: peças compradas 0,6 mm maiores que o anunciado em cada medida.
 6. Impressão: tudo cabe na mesa, peças inteiras (um corpo), sem malha aberta.
-Gera verificacao.json (para a maquete) e ../2-fabricacao/VERIFICACAO.md.
+Gera verificacao.json (para a maquete) e ../9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/VERIFICACAO.md.
 """
 import glob, io, json, os, subprocess, sys
 import numpy as np

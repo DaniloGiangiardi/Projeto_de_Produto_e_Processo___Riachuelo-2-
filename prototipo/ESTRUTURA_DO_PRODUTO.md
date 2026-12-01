@@ -1,121 +1,80 @@
-# Estrutura do produto do protótipo (PT-000)
+# Estrutura do produto do protótipo (PT-000, v4)
 
-O protótipo é uma simplificação do Tag&Go do relatório (seção 17, códigos TG). Ele cumpre as mesmas funções com outros princípios de solução. Uma lingueta movida por um servo faz o papel da embreagem de esferas com ímãs. Um ESP32 com expansor substitui a placa de controle dedicada. A energia vem de um power bank com receptor Qi, no lugar da célula com bobina. Por isso a estrutura abaixo é própria do protótipo e usa o prefixo **PT**, para não ser confundida com a do produto.
+A v4 substituiu a v3 em 01/12/2026. O princípio continua o da versão A: a garra com dentes prende a roupa, e uma lingueta movida pelo servo trava o gancho da garra. O que mudou foi o projeto das peças. Elas foram redesenhadas para manufatura aditiva (DfAM), com menos peças, montagem por encaixe e o menor volume que o power bank permite. A estrutura anterior está em [`9-historico/v3_versao_A_MDF_e_PLA/ESTRUTURA_DO_PRODUTO_v3.md`](9-historico/v3_versao_A_MDF_e_PLA/ESTRUTURA_DO_PRODUTO_v3.md).
 
 A decomposição segue os critérios usados em aula e na seção 17 do relatório (Rozenfeld et al., 2006, cap. 8):
 
-- **Níveis.** O nível 0 é o protótipo montado. O nível 1 reúne os sistemas, definidos pela função que cumprem. O nível 2 reúne os subsistemas, que são conjuntos montados antes de entrar no protótipo. O nível 3 reúne os componentes.
-- **Código.** O código PT-XYZ indica o sistema (X), o subsistema (Y) e o componente (Z). Ao lado vai o nome de arquivo que a equipe já usa (A4, C9...).
-- **Quantidade.** É o que se gasta para montar uma unidade do item imediatamente superior. As reservas aparecem à parte.
-- **Origem.** F para item fabricado sob desenho da equipe (impressão 3D ou laser). C para item comprado. Um conjunto recebe F quando tem ao menos um componente fabricado.
-- **Parada.** A decomposição para no item comprado. O servo, por exemplo, entra como um item só, com o braço plástico e os parafusos que vêm com ele.
+- **Níveis.** O nível 0 é o protótipo montado, o nível 1 reúne os sistemas, definidos pela função, e o nível 2 reúne os componentes. Na v4 não há subsistema montado à parte: cada peça impressa já entra pronta no protótipo.
+- **Código.** PT-XYZ. Ao lado vai o nome do arquivo (V4-1 a V4-6).
+- **Quantidade.** É o que se gasta para montar uma unidade do item imediatamente superior.
+- **Origem.** F para item fabricado sob desenho da equipe (impressão 3D), C para item comprado. Um conjunto recebe F quando tem ao menos um componente fabricado.
+- **Parada.** A decomposição para no item comprado.
 
-## Decisões de fronteira
+## Decisões de projeto (DfAM)
 
-- **A base do servo com o trilho (A1)** posiciona o servo e guia a lingueta, mas não se move. Foi para a estrutura (PT-130), como o suporte do mecanismo TG-113 no relatório.
-- **Os elementos de fixação** que servem a vários sistemas (pinos C9 e C14, batentes, cunhas e parafusos) ficaram juntos em PT-130. Assim a lista de compra e de impressão sai num lugar só.
-- **A carcaça tem duas opções vigentes, e só uma é montada.** A opção P (PT-110) é toda de PLA. A opção M (PT-120) usa MDF cortado a laser e parafusos M3.
-- **O firmware** é característica do ESP32 (PT-511), assim como o código 2D é característica da tampa no relatório. Por isso fica na pasta de PT-510.
-- **Fora da fronteira:** a base de carga Qi (HyperX ChargePlay), o servidor Flask com as páginas e o celular do cliente. Eles pertencem à solução, mas são produtos distintos. O software fica em `3-software/`.
-- **Ligações elétricas:** os jumpers e o cabo USB entram como itens comprados, porque no protótipo não existe placa montada que os absorva.
+- **Integração.** O corpo absorve tudo o que na v3 eram suportes soltos: a prateleira, as paredes, o berço do servo, o pedestal da chave, as presilhas do expansor e do semáforo e as orelhas da dobradiça. A tampa absorve o bloco dos dentes e o trilho da lingueta. Com isso, as peças impressas caem de 49 para 6. A troca é intencional: perde-se a modularidade, mas ganha-se montagem e alinhamento. Os itens que alinham uns com os outros saem da mesma peça, como o furo do gancho e o trilho da lingueta, ambos na tampa.
+- **Servo deitado.** O braço gira num plano vertical e empurra a lingueta direto pelo pino, sem garfo nem haste. A caixa perde ~20 mm de altura. A diferença de altura do braço plástico entre servos (14,0 a 16,7 mm acima da orelha) é absorvida pelo comprimento do pino, por isso não há calço.
+- **Sem suporte e sem cola.** Todas as peças imprimem sem suporte: os balanços ficam em até 45°, as pontes são curtas e os furos horizontais são em gota. Nenhuma junta é colada, e a lingueta e o braço, que na v3 eram 5 peças coladas, agora são 2 inteiriças.
+- **Montagem guiada.** Os encaixes têm chanfro de entrada de 45°: as nervuras do power bank, as ranhuras das orelhas do servo, a aba da tampa, a boca do garfo da lingueta e as paredes do entalhe do gancho. As presilhas foram dimensionadas para deformar no máximo ~2% do PLA.
+- **Tamanho.** O power bank (149 × 69 × 15 mm) fica embaixo, e o resto vai por cima dele. Na ponta ficam só 14 mm para os plugues, e para isso o cabo de alimentação precisa ser de 90° nas duas pontas.
+- **Fora da fronteira:** a base de carga Qi, o servidor Flask e o celular do cliente. O software fica em `3-software/`.
 
 ## Árvore
 
 ```
-PT-000  Protótipo Tag&Go, versão A (garra com dentes)
-├── PT-100  Estrutura e fechamento ...... abrigar, posicionar, impedir o acesso ao mecanismo
-│   ├── PT-110  Carcaça, opção P (100% PLA)
-│   ├── PT-120  Carcaça, opção M (MDF 3 mm + parafusos M3)
-│   └── PT-130  Suporte do mecanismo e fixação
-├── PT-200  Retenção ...................... prender a peça de roupa
-│   ├── PT-210  Garra
-│   └── PT-220  Lingueta
-├── PT-300  Liberação ..................... desfazer a retenção depois do pagamento
-│   └── PT-310  Acionamento
-├── PT-400  Indicação ..................... mostrar o estado: travado, liberado
-│   └── PT-410  Semáforo
-└── PT-500  Controle e energia ............ decidir, comunicar, sentir e alimentar
-    ├── PT-510  Controle e sensores
-    └── PT-520  Energia
+PT-000  Protótipo Tag&Go v4
+├── PT-100  Estrutura e fechamento ... abrigar, posicionar, impedir o acesso ao mecanismo
+├── PT-200  Retenção ................. prender a peça de roupa
+├── PT-300  Liberação ................ desfazer a retenção depois do pagamento
+├── PT-400  Indicação ................ mostrar o estado: livre, travado, liberado
+└── PT-500  Controle e energia ....... decidir, comunicar, sentir e alimentar
 ```
 
 ## Lista estruturada
 
 | Nível | Código | Item | Qtd. | Origem | Arquivo / observação |
 |---|---|---|---|---|---|
-| 0 | PT-000 | **Protótipo Tag&Go, versão A** | 1 | F | montado |
+| 0 | PT-000 | **Protótipo Tag&Go v4** | 1 | F | 174,5 × 76 × 58 mm fechado; 68 mm com a garra |
 | 1 | PT-100 | **Estrutura e fechamento** | 1 | F | |
-| 2 | PT-110 | Carcaça, opção P (100% PLA) | 1 | F | alternativa a PT-120 |
-| 3 | PT-111 | Caixa, metade esquerda, com colunas M3 integradas | 1 | F | `2-fabricacao/carcaca_PLA/MESA_3` |
-| 3 | PT-112 | Caixa, metade direita, com colunas M3 integradas | 1 | F | `MESA_4` |
-| 3 | PT-113 | Prateleira, em 2 partes | 2 | F | `MESA_4` |
-| 3 | PT-114 | Tampa, em 2 metades | 2 | F | `MESA_5` |
-| 3 | PT-115 | Parafuso M3 × 16 mm (tampa) | 4 | C | |
-| 2 | PT-120 | Carcaça, opção M (MDF + M3) | 1 | F | alternativa a PT-110 |
-| 3 | PT-121 | Parede (2 longas, 2 curtas) | 4 | F | laser, `3_paredes` |
-| 3 | PT-122 | Fundo | 1 | F | laser, `2_prateleira_e_fundo` |
-| 3 | PT-123 | Prateleira | 1 | F | laser, `2_prateleira_e_fundo` |
-| 3 | PT-124 | Chapa da tampa | 3 | F | laser, `1_tampas_3_chapas` |
-| 3 | PT-125 | Coluna de canto e bloquinho frontal (PLA) | 5 | F | `PLA_extra/mesa_M3_colunas` |
-| 3 | PT-126 | Parafuso M3 × 10 mm (paredes) | 17 | C | |
-| 3 | PT-127 | Parafuso M3 × 16 mm (tampa) | 4 | C | |
-| 2 | PT-130 | Suporte do mecanismo e fixação | 1 | F | |
-| 3 | PT-131 | Base do servo e trilho da lingueta | 1 | F | `A1_base_servo_e_trilho` |
-| 3 | PT-132 | Batente do power bank | 5 | F | `C2_batentes_x5` |
-| 3 | PT-133 | Pino cônico | 8 (+3) | F | `C9_pinos_x11`: 4 na base do servo, 2 no suporte da chave, 2 no trilho do semáforo |
-| 3 | PT-134 | Pino de aba larga | 4 (+2) | F | `C14_pinos_aba_x6`: 3 no expansor, 1 no semáforo |
-| 3 | PT-135 | Cunha da dobradiça | 2 | F | `C8_cunhas_x20` (as outras 18 eram da caixa de cunhas) |
+| 2 | PT-110 | Base (bandeja do power bank e do receptor Qi) | 1 | F | `V4-1_base` |
+| 2 | PT-120 | Corpo (prateleira, paredes, berço do servo, pedestal da chave, presilhas do expansor e do semáforo, orelhas da dobradiça) | 1 | F | `V4-2_corpo` |
+| 2 | PT-130 | Tampa (bloco dos dentes, trilho da lingueta, presilhas) | 1 | F | `V4-3_tampa` |
+| 2 | PT-140 | Parafuso M3 × 10 mm (base → corpo, por baixo) | 4 | C | autoatarraxante no furo de 2,7 mm |
 | 1 | PT-200 | **Retenção** | 1 | F | |
-| 2 | PT-210 | Garra | 1 | F | |
-| 3 | PT-211 | Garra com dentes e gancho | 1 | F | `A4_garra_dentes` |
-| 3 | PT-212 | Dobradiça com pés | 1 | F | `A5_dobradica` |
-| 3 | PT-213 | Eixo da garra | 1 | F | `A7_eixo_garra` |
-| 3 | PT-214 | Trava em U do eixo | 2 | F | `C11_travas_eixo_x2` |
-| 2 | PT-220 | Lingueta (colada) | 1 | F | |
-| 3 | PT-221 | Corpo | 1 | F | `A2a_lingueta_corpo` |
-| 3 | PT-222 | Garfo | 1 | F | `A2b_lingueta_garfo` |
-| 3 | PT-223 | Haste | 1 | F | `A2c_lingueta_haste` |
+| 2 | PT-210 | Garra com dentes e gancho | 1 | F | `V4-4_garra` |
+| 2 | PT-220 | Eixo da garra: parafuso M3 × 40 mm | 1 | C | passa livre na 1ª orelha e na garra, rosqueia na 2ª |
+| 2 | PT-230 | Lingueta | 1 | F | `V4-5_lingueta` |
 | 1 | PT-300 | **Liberação** | 1 | F | |
-| 2 | PT-310 | Acionamento | 1 | F | |
-| 3 | PT-311 | Microsservo MG90S | 1 | C | braço plástico cortado a 13 mm do eixo; fixado com 2 miniparafusos |
-| 3 | PT-312 | Braço-biela | 1 | F | `A3_braco_biela` |
-| 3 | PT-313 | Pino do braço (colado) | 1 | F | `A3b_pino_braco` |
-| 3 | PT-314 | Calço do servo | 0 a 12 | F | `C1_calcos_servo`, só se o servo for mais baixo |
-| 1 | PT-400 | **Indicação** | 1 | F | |
-| 2 | PT-410 | Semáforo | 1 | F | |
-| 3 | PT-411 | Módulo semáforo LED 8 mm | 1 | C | |
-| 3 | PT-412 | Trilho do semáforo | 1 | F | `C10_suporte_semaforo` |
-| 1 | PT-500 | **Controle e energia** | 1 | F | |
-| 2 | PT-510 | Controle e sensores | 1 | F | |
-| 3 | PT-511 | ESP32 DevKit V1, 30 pinos, com o firmware | 1 | C | `firmware/teste_bancada` |
-| 3 | PT-512 | Expansor do ESP32 | 1 | C | |
-| 3 | PT-513 | Suporte do expansor | 1 | F | `C7_suporte_expansor` |
-| 3 | PT-514 | Módulo chave fim de curso | 1 | C | detecta a garra fechada |
-| 3 | PT-515 | Suporte da chave (uma das 3 alturas) | 1 | F | `C13a`, `C13b` ou `C13c`; imprimir as 3 e escolher na montagem |
-| 3 | PT-516 | Capacitor eletrolítico 1000 µF 16 V | 1 | C | |
-| 3 | PT-517 | Jumper fêmea-fêmea 20 cm | 6 | C | 2 da chave e 4 do semáforo |
-| 2 | PT-520 | Energia | 1 | C | |
-| 3 | PT-521 | Power bank 10.000 mAh | 1 | C | |
-| 3 | PT-522 | Receptor Qi | 1 | C | |
-| 3 | PT-523 | Cabo USB-A para micro-USB, ~30 cm | 1 | C | |
+| 2 | PT-310 | Microsservo MG90S | 1 | C | braço plástico de uma ponta cortado a 7 mm do eixo |
+| 2 | PT-320 | Braço da biela com pino | 1 | F | `V4-6_braco`, preso com o parafuso pequeno do servo |
+| 1 | PT-400 | **Indicação** | 1 | C | |
+| 2 | PT-410 | Módulo semáforo LED 8 mm | 1 | C | preso no corpo por 2 presilhas |
+| 1 | PT-500 | **Controle e energia** | 1 | C | |
+| 2 | PT-510 | ESP32 DevKit V1, 30 pinos, com o firmware | 1 | C | `PT-500_controle_e_energia/firmware` |
+| 2 | PT-520 | Expansor do ESP32 | 1 | C | preso no corpo por 4 presilhas |
+| 2 | PT-530 | Módulo chave fim de curso | 1 | C | preso no pedestal por 2 presilhas |
+| 2 | PT-540 | Capacitor eletrolítico 1000 µF 16 V | 1 | C | |
+| 2 | PT-550 | Jumper fêmea-fêmea 20 cm | 6 | C | 2 da chave e 4 do semáforo |
+| 2 | PT-560 | Power bank 10.000 mAh | 1 | C | |
+| 2 | PT-570 | Receptor Qi | 1 | C | no rebaixo do fundo da base |
+| 2 | PT-580 | Cabo USB-A 90° para micro-USB 90°, ~25 cm | 1 | C | **compra nova**: o cabo reto da v3 não cabe na zona de 14 mm |
 
-Consumível, fora da lista: super bonder em gel para as 2 juntas da lingueta e do braço. Na opção P, uma gota na junta das metades da caixa.
+## v3 → v4
 
-## Correspondência com o produto do relatório
-
-| Sistema do protótipo | Sistema do produto (seção 17) | O que mudou de princípio |
+| | v3 (carcaça 100% PLA) | v4 |
 |---|---|---|
-| PT-100 Estrutura e fechamento | TG-100 | carcaça impressa ou de MDF, no lugar da injetada |
-| PT-200 Retenção | TG-200 | garra com dentes e lingueta, no lugar de pino com embreagem de esferas |
-| PT-300 Liberação | TG-300 | servo com biela recua a lingueta, no lugar do microatuador que leva os ímãs à embreagem |
-| PT-400 Indicação | TG-400 | módulo semáforo pronto, no lugar de 3 LEDs na placa |
-| PT-500 Controle e energia | TG-500 | ESP32 com expansor e power bank com receptor Qi, no lugar da placa dedicada, da célula e da bobina |
+| Peças impressas | 49 (+ 2 cunhas) | 6 (+ 1 lingueta e 1 braço de reserva) |
+| Parafusos | 4 (tampa) | 5 (4 da base, 1 do eixo da garra) |
+| Juntas coladas | 3 | 0 |
+| Caixa | ~230 × 92 × 80 mm (~1.690 cm³, aproximado pelas medidas internas da v3) | 174,5 × 76 × 58 mm (768 cm³) |
+| PLA (volume das peças) | 531 cm³ | 194 cm³ |
+| Mesas de impressão | 5 | 4 |
+| Suporte de impressão | 1 mesa com suporte | nenhuma |
 
-## Pendências da estrutura
+## Pendências
 
-- **Servo:** o grupo adotou o MG90S (commit `c62b00c`, de 01/12), e a maquete já desenha esse modelo. Ainda aparece "SG90" no texto de `LIGACOES.md`, em `ligacoes.py` e nos rótulos da maquete. A pinagem dos dois é a mesma, então falta só corrigir os nomes.
-- **Cunhas da dobradiça:** as duas carcaças vigentes pedem 2 cunhas (PT-135). A `MESA_2` não as traz, mas a mesa `ESSENCIAL_SO_O_BASICO` traz. Quem imprimir pela `MESA_2` precisa tirá-las do Lote 5.
-- **Colunas M3 na `MESA_2`:** a mesa traz as 5 colunas, que só servem à opção M. Na opção P elas já estão fundidas na caixa e sobram.
-- **Semáforo:** `LIGACOES.md` diz que ele é preso por "2 pinos impressos (C6)". A montagem e a maquete usam o trilho C10 e um pino C14.
-- **Carcaça P sem teste de colisão:** o gerador só confere se a malha fecha e cabe na mesa. A ausência de colisão com o power bank está anotada no commit, mas nenhum teste a repete.
-- **Quantidades a conferir na bancada:** jumpers, parafusos M3 e calços do servo.
+- **Alavanca da chave:** o modelo da chave é uma caixa. O fundo do gancho fecha 1,4 mm abaixo do topo do corpo da chave, mas a posição exata da alavanca precisa ser medida. O ajuste fino é dobrar a alavanca metálica.
+- **Braço plástico do servo:** medir a altura dele acima da orelha no servo comprado. O projeto aceita de 14,0 a 16,7 mm.
+- **Furos dos LEDs:** o passo de 12,5 mm entre os LEDs do semáforo é estimado. Os furos são de 9,5 mm para dar folga.
+- **Cabo USB de 90°:** é compra nova. Confirmar qual entrada do expansor o grupo usa (micro-USB ou USB-C) e comprar o cabo com a ponta certa.
+- **Primeira impressão:** imprimir antes a `MESA_4`, com as peças pequenas. Ela confere as folgas da lingueta e do pino antes das peças grandes.

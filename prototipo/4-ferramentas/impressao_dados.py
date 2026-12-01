@@ -1,5 +1,5 @@
 """Dados da aba "Arquivos para imprimir" da maquete: cada mesa da Ender (peças na posição de impressão)
-e as chapas do laser. Lê os arquivos de ../2-fabricacao/mecanismo_PLA/lotes, então mostra exatamente o que vai para a impressora.
+e as chapas do laser. Lê os arquivos de ../9-historico/v3_versao_A_MDF_e_PLA/2-fabricacao/mecanismo_PLA/lotes, então mostra exatamente o que vai para a impressora.
 
 Rodar depois de gerar as mesas: python impressao_dados.py  (gera impressao.js)
 """
