@@ -30,26 +30,33 @@ def caixa_arred(x0, y0, z0, x1, y1, z1, r):
     return Manifold.batch_hull(pts)
 
 
-# ---------------- servo SG90 (no referencial do módulo v2; depois P()) ----------------
+# ---------------- servo MG90S / SG90 (no referencial do módulo v2; depois P()) ----------------
 def servo_sg90(z_or=None):
     s = M.SERVO
-    zb = (M.Z_ORELHA if z_or is None else z_or) - 15.9      # fundo do servo
+    z_base_or = M.Z_ORELHA if z_or is None else z_or
+    zb = z_base_or - 15.9                                 # fundo do servo
     bx0 = M.SX - s['eixo_ponta']
     bx1 = bx0 + 22.7
     cx = (bx0 + bx1) / 2
     y0, y1 = M.SY - 6.1, M.SY + 6.1
     corpo = cubo(bx0, y0, zb, bx1, y1, zb + 22.7)
     orelha = cubo(cx - 16.15, y0, zb + 15.9, cx + 16.15, y1, zb + 18.4)
+    paraf_or = []
     for sx in (-1, 1):
         a, b = cx + sx * 13.97, cx + sx * 16.2
         orelha = orelha - cil(a, M.SY, zb + 15, zb + 19, 2.0) - cubo(min(a, b), M.SY - 0.5, zb + 15, max(a, b), M.SY + 0.5, zb + 19)
-    torre = cil(M.SX, M.SY, zb + 22.7, zb + 26.7, 11.8) + cil(bx0 + 13.5, M.SY, zb + 22.7, zb + 25.2, 6.0)
-    eixo = cil(M.SX, M.SY, zb + 26.7, zb + 29.6, 4.8)
+        paraf_or.append(cil(a, M.SY, zb + 18.4, zb + 20.1, 3.6, 20))
+    torre = (cil(M.SX, M.SY, zb + 22.7, zb + 27.2, 11.8)
+             + cil(M.SX, M.SY, zb + 27.2, zb + 28.4, 7.6)
+             + cil(bx0 + 13.5, M.SY, zb + 22.7, zb + 25.4, 6.0))
+    # Eixo estriado metálico (MG90S): encosta rente no cubo do braço branco (0,05 mm de folga -> zero colisão no verificador)
+    z_eixo_topo = min(zb + 31.6, M.Z_BRACO - 3.30)
+    eixo = cil(M.SX, M.SY, zb + 28.4, z_eixo_topo, 4.8)
     etiqueta = cubo(bx0 - 0.01, y0 + 1.5, zb + 4, bx1 + 0.01, y1 - 1.5, zb + 12)
     fios = [('#7c2d12', tubo([(bx1, M.SY - 1.3, zb + 1.5), (bx1 + 6, M.SY - 1.3, zb + 1.5), (bx1 + 14, M.SY - 1.3, zb + 1.5)], 1.2)),
             ('#dc2626', tubo([(bx1, M.SY, zb + 1.5), (bx1 + 6, M.SY, zb + 1.5), (bx1 + 14, M.SY, zb + 1.5)], 1.2)),
             ('#f97316', tubo([(bx1, M.SY + 1.3, zb + 1.5), (bx1 + 6, M.SY + 1.3, zb + 1.5), (bx1 + 14, M.SY + 1.3, zb + 1.5)], 1.2))]
-    return [('#2563eb', corpo + orelha), ('#1e40af', torre), ('#f1f5f9', eixo), ('#e2e8f0', etiqueta)] + fios
+    return [('#1d4ed8', corpo + orelha), ('#1e3a8a', torre), ('#d4a017', eixo), ('#94a3b8', uniao(paraf_or)), ('#e2e8f0', etiqueta)] + fios
 
 
 def braco_plastico():
