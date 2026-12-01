@@ -61,6 +61,10 @@ Dois scripts geram parte do conteúdo. Para mudar uma medida, uma tolerância ou
 
 **Premissa do R4:** a partir desta entrega, o produto é tratado como se fosse para produção em série, numa planta de 20 mil dispositivos por mês em dois turnos. A configuração adota as mudanças M1 a M8 do DFMA.
 
+### Protótipo
+
+O protótipo físico (peças, fabricação, firmware e software) fica em [`prototipo/`](prototipo/README.md), organizado pela estrutura de produto do protótipo (códigos PT). Ele não entra no PDF.
+
 ## Índice
 1. [O que é o Overleaf](#1-o-que-é-o-overleaf)
 2. [Primeiros passos](#2-primeiros-passos)
